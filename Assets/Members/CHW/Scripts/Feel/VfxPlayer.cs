@@ -38,12 +38,14 @@ namespace CellGame
         }
 
         /// <summary>그 자리에서 터진다. radius만큼을 채운다.</summary>
-        public void Burst(VfxClip clip, Vector2 at, float radius, Color color)
+        /// <param name="flash">처음에 하얗게 번쩍인다. 설정에서 반짝임을 끄면 언제나 제 색으로 시작한다</param>
+        public void Burst(VfxClip clip, Vector2 at, float radius, Color color, bool flash = true)
         {
+            flash &= GameFlow.Instance.Save.flash;
             float dot = CameraRig.Instance.DotSize, want = radius / (clip.reach * dot);
             if (clip.single || want <= Stretch)
             {
-                Add(clip.Pick(), at, at, Tidy(want), 0f, color, 1f, true, BurstOrder);
+                Add(clip.Pick(), at, at, Tidy(want), 0f, color, 1f, flash, BurstOrder);
                 return;
             }
 
@@ -55,7 +57,7 @@ namespace CellGame
                 // 가운데부터 바깥으로 이어서 터진다
                 float far = Mathf.Sqrt(i / (float)count), a = turn + i * 2.4f;
                 Vector2 spot = at + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * (room * far);
-                Add(clip.Pick(), spot, spot, i == 0 ? Stretch : Random.Range(0.8f, Stretch), far * 0.14f, color, Random.Range(0.85f, 1.15f), true, BurstOrder);
+                Add(clip.Pick(), spot, spot, i == 0 ? Stretch : Random.Range(0.8f, Stretch), far * 0.14f, color, Random.Range(0.85f, 1.15f), flash, BurstOrder);
             }
         }
 

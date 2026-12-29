@@ -35,28 +35,35 @@ MonoBehaviour:
   look: {fileID: 11400000, guid: eb907f9a3dd817a4da7876ec8fb0c658, type: 2}
   color: {r: 0.60784316, g: 0.8862745, b: 0.2901961, a: 1}
   baseStats:
+  - stat: 12
+    mode: 1
+    value: -50
+  - stat: 87
+    mode: 0
+    value: 110
   - stat: 88
     mode: 0
-    value: 10
+    value: 35
   - stat: 89
     mode: 0
-    value: 2
+    value: 8
   - stat: 30
     mode: 0
-    value: 6
+    value: 8
   - stat: 31
     mode: 0
     value: 3
   - stat: 1
     mode: 1
-    value: 10
+    value: 36
   - stat: 95
     mode: 0
     value: 2.5
   - stat: 96
     mode: 0
-    value: 20
-  baseAbilities: []
+    value: 90
+  baseAbilities:
+  - {fileID: 11400000, guid: 8f1b2381e7d9662fffdac568875d9ff6, type: 2}
   nodes:
   - id: plague
     displayName: "\uB9F9\uB3C5"
@@ -81,7 +88,7 @@ MonoBehaviour:
     stats:
     - stat: 88
       mode: 0
-      value: 8
+      value: 12
   - id: runz
     displayName: "\uB6F0\uB294 \uC880\uBE44"
     description: 
@@ -129,4 +136,4 @@ MonoBehaviour:
     stats:
     - stat: 96
       mode: 0
-      value: 8
+      value: 18

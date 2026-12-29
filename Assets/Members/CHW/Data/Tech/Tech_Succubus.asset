@@ -20,17 +20,17 @@ MonoBehaviour:
     stat: 98
     format: "{0}\uAC1C"
     loss: 0
-  - label: "\uCD09\uC218 \uD558\uB098\uAC00 \uCD08\uB2F9"
+  - label: "\uD558\uB098\uAC00 \uCD08\uB2F9"
     stat: 99
-    format: "{0}%"
+    format: '{0}%'
     loss: 0
   - label: "\uCD5C\uB300 \uD06C\uAE30"
     stat: 23
-    format: "{0}"
+    format: '{0}'
     loss: 0
   - label: "\uBA48\uCD94\uBA74 \uCD08\uB2F9"
     stat: 26
-    format: "-{0}%"
+    format: -{0}%
     loss: 1
   look: {fileID: 11400000, guid: 098d6317d24b49d4285198aebcb4b937, type: 2}
   color: {r: 1, g: 0.30980393, b: 0.627451, a: 1}

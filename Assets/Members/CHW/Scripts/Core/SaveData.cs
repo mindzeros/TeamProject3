@@ -23,10 +23,15 @@ namespace CellGame
         public float masterVolume = 1f;
         public float bgmVolume = 0.7f;
         public float sfxVolume = 0.8f;
+        /// <summary>카메라 흔들림을 켜 두었는지.</summary>
+        public bool shake = true;
+        /// <summary>빛 반짝임을 켜 두었는지.</summary>
+        public bool flash = true;
 
         public static SaveData Load()
         {
             string json = PlayerPrefs.GetString(Key, "");
+            if (string.IsNullOrEmpty(json)) json = OldNameSave.Read();
             if (string.IsNullOrEmpty(json)) return new SaveData();
             var save = JsonUtility.FromJson<SaveData>(json) ?? new SaveData();
             save.RefundOldResearch();
@@ -66,10 +71,18 @@ namespace CellGame
             return false;
         }
 
-        /// <summary>연구를 전부 처음으로 되돌리고, 쓴 연구 데이터를 돌려준다.</summary>
-        public void ResetResearch(List<MetaUpgradeData> all)
+        /// <summary>무엇인지 짐작할 수 있는지. 열린 노드의 바로 다음 노드까지만 보이고, 그 너머는 아직 알 수 없다.</summary>
+        public bool IsSeen(MetaUpgradeData data)
         {
-            foreach (var data in all) if (data != null && Has(data)) currency += data.cost;
+            if (IsOpen(data)) return true;
+            foreach (var r in data.requires) if (r != null && IsOpen(r)) return true;
+            return false;
+        }
+
+        /// <summary>연구를 전부 처음으로 되돌리고, 연구 데이터도 0으로 비운다. 미리 사 둔 뽑기권은 남는다.</summary>
+        public void ResetResearch()
+        {
+            currency = 0;
             research.Clear();
             Save();
         }

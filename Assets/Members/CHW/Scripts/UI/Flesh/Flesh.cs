@@ -39,6 +39,9 @@ namespace CellGame
         /// <summary>아직 먹을 수 없는 것.</summary>
         public static Skin Dead(float thick, float depth) => new Skin { light = 4, middle = 3, dark = 2, fill = 1, shade = 0, line = 0, thick = thick, depth = depth };
 
+        /// <summary>아직 열지 않은 시작 노드. 붉은 조직에 묻히지 않게 차가운 청록이다.</summary>
+        public static Skin Asleep(float thick, float depth, bool lit) => new Skin { light = lit ? 27 : 26, middle = lit ? 26 : 25, dark = 25, fill = 24, shade = -1, line = 0, thick = thick, depth = depth };
+
         /// <summary>누를 수 없고 보기만 하는 것. 어두운 뼈 색이다.</summary>
         public static Skin Still(float thick, float depth) => new Skin { light = 4, middle = 3, dark = 2, fill = 0, shade = -1, line = 0, thick = thick, depth = depth };
         /// <summary>보기만 하는 DNA. 막까지 등급 색이라 목록에서 한눈에 갈린다.</summary>

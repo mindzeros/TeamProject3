@@ -15,6 +15,7 @@ MonoBehaviour:
   isPlaceholder: 0
   displayName: "\uB300\uC774\uB3D9"
   icon: {fileID: 21300000, guid: 176122a4e3b3a1e40b7dca12adbe68fa, type: 3}
+  description: "{interval}\uCD08\uB9C8\uB2E4 \uC801 {count}\uB9C8\uB9AC\uAC00 \uD55C \uC904\uB85C \uC9C0\uB098\uAC04\uB2E4"
   runner: {fileID: 11400000, guid: 0d0c51d11979af048b9b50a313860bca, type: 2}
   interval: 9
   warning: 1.4

@@ -12,7 +12,7 @@ namespace CellGame
         protected override void Fire(AbilityEvent e, Vector2 from)
         {
             CellWorld.Instance.Freeze(seconds);
-            CellWorld.Instance.ForEachEnemy(enemy => { if (enemy.OnScreen) enemy.Visual.Flash(color, seconds); });
+            CellWorld.Instance.ForEachEnemy(enemy => { if (enemy.OnScreen) enemy.Visual.Signal(color, seconds); });
             Feel.Instance.Shockwave(from, CameraRig.Instance.HalfDiagonal, color, 0.5f);
             Feel.Instance.Play(FeelEvent.TeleportOut, from, 1.2f, color, 0.7f);
         }

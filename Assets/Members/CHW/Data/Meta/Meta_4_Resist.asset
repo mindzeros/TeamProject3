@@ -17,7 +17,7 @@ MonoBehaviour:
   displayName: "\uAC15\uCCA0 \uBCBD"
   scene: Meta.Resist
   icon: {fileID: 21300000, guid: f0d8a58800fe7be438fdd611e2754707, type: 3}
-  place: {x: 33, y: -129}
+  place: {x: 22, y: -122}
   requires:
   - {fileID: 11400000, guid: 132b2b871ce42184a1ae04fdec040977, type: 2}
   cost: 270

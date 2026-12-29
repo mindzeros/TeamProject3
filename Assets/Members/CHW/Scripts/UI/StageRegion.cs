@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace CellGame
 {
-    /// <summary>맵 고르기 왼쪽의 막 하나. 그 맵의 조직이 그대로 차 있고, 보스와 맵 이름이 들어 있다. 누르면 그 맵으로 간다.</summary>
+    /// <summary>맵 고르기 왼쪽의 막 하나. 그 맵의 조직이 그대로 차 있고, 보스와 맵 이름, 위험도가 들어 있다. 누르면 그 맵으로 간다.</summary>
     public class StageRegion : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, ICanvasRaycastFilter
     {
         const float Square = 4.6f;
@@ -69,13 +69,14 @@ namespace CellGame
             Flesh.Sac(c, x, 0f, half.x, half.y, Grade.C, skin, 0.6f, _phase, 1f, false, Square);
 
             // 보스와 이름 뒤만 어둡게 누른다. 막과 바깥은 건드리지 않는다
-            float edge = nameText.rectTransform.anchoredPosition.x + Mathf.Ceil(nameText.preferredWidth) + c.Left;
+            float edge = nameText.rectTransform.anchoredPosition.x + Mathf.Max(62f, Mathf.Ceil(nameText.preferredWidth)) + c.Left;
             for (int j = c.Top; j <= c.Bottom; j++)
                 for (int i = c.Left; i <= c.Right; i++)
                 {
                     int at = (j - c.Top) * c.Width + i - c.Left;
                     if (c.Dots[at] == DotCanvas.None && 1f - (i - edge) / 34f > DotCanvas.Gate(i, j)) c.Dots[at] = 0;
                 }
+            FleshSigns.Danger(c, c.Left + nameText.rectTransform.anchoredPosition.x + 7f, 24f, Stage.danger);
             wall.End();
         }
 

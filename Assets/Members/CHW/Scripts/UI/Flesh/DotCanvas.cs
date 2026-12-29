@@ -153,6 +153,39 @@ namespace CellGame
                 }
         }
 
+        static byte[] _light;
+        static readonly byte[] Night = { 0, 24, 25, 26 };
+
+        /// <summary>이 번호의 색이 얼마나 밝은지. 0(검다)부터 3(밝다)까지다.</summary>
+        public static int LightOf(int color)
+        {
+            if (_light == null)
+            {
+                _light = new byte[Palette.Dots.Length];
+                for (int i = 0; i < _light.Length; i++)
+                {
+                    Color c = Palette.Dots[i];
+                    float light = c.r * 0.3f + c.g * 0.59f + c.b * 0.11f;
+                    _light[i] = (byte)(light < 0.06f ? 0 : light < 0.16f ? 1 : light < 0.45f ? 2 : 3);
+                }
+            }
+            return color < _light.Length ? _light[color] : 0;
+        }
+
+        /// <summary>동그라미 안의 그림을 어두운 청록 세 단계로 바꾼다. 무엇이 그려졌는지는 보이지만 아직 내 것이 아닌 것에 쓴다.</summary>
+        public void Dusk(float x, float y, float r)
+        {
+            for (int j = Mathf.FloorToInt(y - r); j <= y + r; j++)
+                for (int i = Mathf.FloorToInt(x - r); i <= x + r; i++)
+                {
+                    float a = i + 0.5f - x, b = j + 0.5f - y;
+                    int u = i + _ox, v = j + _oy;
+                    if (a * a + b * b > r * r || (uint)u >= (uint)Width || (uint)v >= (uint)Height) continue;
+                    int at = v * Width + u;
+                    if (Dots[at] != None) Dots[at] = Night[LightOf(Dots[at])];
+                }
+        }
+
         /// <summary>먹이 알갱이.</summary>
         public void Pellet(float x, float y, float r, int c, int light)
         {

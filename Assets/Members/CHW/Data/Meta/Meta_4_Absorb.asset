@@ -17,7 +17,7 @@ MonoBehaviour:
   displayName: "\uB179\uC774\uB294 \uD6A8\uC18C"
   scene: Meta.Absorb
   icon: {fileID: 21300000, guid: d23c485705f052345b078b26c4733cca, type: 3}
-  place: {x: 230, y: 22}
+  place: {x: 119, y: 104}
   requires:
   - {fileID: 11400000, guid: 2539b8fb3f8f28de7fbed228e9718261, type: 2}
   cost: 270

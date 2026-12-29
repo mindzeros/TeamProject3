@@ -137,7 +137,7 @@ namespace CellGame
 
         public void Flash(Color color, float alpha)
         {
-            if (alpha < _flash) return;
+            if (alpha < _flash || !GameFlow.Instance.Save.flash) return;
             _flash = alpha;
             flashImage.color = color.WithAlpha(alpha);
         }
@@ -315,10 +315,26 @@ namespace CellGame
         public void PlayerCellDied(PlayerCell cell, Cell killer)
         {
             Color color = CellWorld.Instance.Player.CellColor;
+            if (cell.Stats.Has(StatType.LastBurst) && CellWorld.Instance.Player.Cells.Count > 1) { SplitCellDied(cell, killer, color); return; }
             Play(FeelEvent.PlayerCellDied, cell.Position, 1f, color, 1f, cell.Radius * 1.3f);
             Chunks(cell.Position, color, 22, cell.Radius + 0.4f);
             if (killer != null) Drops(cell.Position, Vector2.zero, killer, color, 9, 0.3f);
             Hurt(1f);
+        }
+
+        /// <summary>나뉘어 있는 더 좀비의 세포 하나가 죽었다. 수십 개가 잇따라 죽으므로 화면은 건드리지 않고 그 자리에서만 작게 터진다.</summary>
+        void SplitCellDied(PlayerCell cell, Cell killer, Color color)
+        {
+            float k = _settings.splitDeath;
+            var s = _settings.Find(FeelEvent.PlayerCellDied);
+            if (s != null)
+            {
+                sfx.Play(s.clip, s.volume * Mathf.Lerp(0.3f, 1f, k), s.pitch * Random.Range(1.15f, 1.35f), s.skip, s.length);
+                if (s.effect != null) _vfx.Burst(s.effect, cell.Position, cell.Radius, color, false);
+            }
+            Chunks(cell.Position, color, Mathf.RoundToInt(22f * k), cell.Radius);
+            if (killer != null) Drops(cell.Position, Vector2.zero, killer, color, Mathf.RoundToInt(9f * k), 0.2f);
+            Hurt(k);
         }
 
         public void InfectTick(Cell cell, float lost)

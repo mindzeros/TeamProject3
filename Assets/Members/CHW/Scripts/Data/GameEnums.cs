@@ -55,10 +55,10 @@ namespace CellGame
         [InspectorName("던지기 피해 (1 이상이면 던지기 켜짐)")] ThrowPower = 40,
         [InspectorName("던지기 사거리")] ThrowRange = 41,
         [InspectorName("던질 수 있는 적 크기 (내 세포 대비 %)")] ThrowSizeLimit = 42,
-        [InspectorName("한 번에 더 던지는 수")] ThrowCount = 43,
-        [InspectorName("던진 것이 꿰뚫는 적 수")] ThrowPierce = 44,
+        [InspectorName("던지는 수")] ThrowCount = 43,
+        [InspectorName("꿰뚫는 적 수")] ThrowPierce = 44,
         [InspectorName("힘 모아 던지기 피해")] ThrowCharge = 45,
-        [InspectorName("던진 덩어리가 튕기는 횟수")] ThrowBounce = 46,
+        [InspectorName("튕기는 횟수")] ThrowBounce = 46,
         [InspectorName("던진 덩어리가 되돌아옴 (1 이상이면 켜짐)")] ThrowReturn = 47,
         [InspectorName("거대 적 던지기 (1 이상이면 켜짐)")] ThrowGiant = 48,
 
@@ -72,7 +72,7 @@ namespace CellGame
         [InspectorName("첫 맵을 깰 때 더 받는 뽑기권 (연구에만)")] StageTickets = 64,
         [InspectorName("연구 데이터 획득량 (연구에만)")] RewardGain = 65,
 
-        [InspectorName("대쉬 공격력")] DashPower = 70,
+        [InspectorName("대쉬 피해")] DashPower = 70,
         [InspectorName("대쉬 거리")] DashDistance = 71,
         [InspectorName("대쉬 대기시간 (줄이려면 음수 %)")] DashCooldown = 72,
         [InspectorName("대쉬 차징 속도")] DashChargeSpeed = 73,
@@ -95,7 +95,7 @@ namespace CellGame
         // 94는 예전의 '떼 방어'였다. 번호를 다시 쓰지 않는다
         [InspectorName("썩는 속도 (나뉘어 있을 때 초당 줄어드는 크기 %)")] Rot = 95,
         [InspectorName("죽을 때 터지는 피해 (그 세포 크기의 %)")] LastBurst = 96,
-        [InspectorName("특수 능력 피해")] AbilityPower = 97,
+        [InspectorName("DNA 특수 능력 피해")] AbilityPower = 97,
 
         [InspectorName("촉수 수 (서큐버스)")] TendrilCount = 98,
         [InspectorName("촉수 피해")] TendrilPower = 99,
@@ -103,7 +103,6 @@ namespace CellGame
         [InspectorName("촉수에 잡힌 적 속도 감소 (%)")] TendrilSlow = 101,
         [InspectorName("촉수 갈래 (잡힌 적 옆의 적까지 더 뻗는 수)")] TendrilFork = 102,
         [InspectorName("촉수가 작은 적을 끌어옴 (1 이상이면 켜짐)")] TendrilPull = 103,
-        [InspectorName("광란 중 큰 적 선공 (1 이상이면 켜짐)")] FuryGnaw = 104,
     }
 
     /// <summary>특수 능력이 언제 터지는지. 새 항목은 맨 아래에 추가한다.</summary>

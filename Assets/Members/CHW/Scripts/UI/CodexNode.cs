@@ -15,12 +15,12 @@ namespace CellGame
         public RectTransform Rect => (RectTransform)transform;
         /// <summary>차지하는 높이. 효과가 길면 늘어난다.</summary>
         public float Height { get; private set; }
-        /// <summary>데이터에 적힌 차례.</summary>
-        public int Order { get; private set; }
+        /// <summary>도감에서 함께 묶일 갈래.</summary>
+        public StatGroup Group { get; private set; }
 
-        public void Bind(TechNode node, TechTreeData tech, CellLook onlyLook, int order)
+        public void Bind(TechNode node, TechTreeData tech, CellLook onlyLook)
         {
-            Order = order;
+            Group = StatGroups.Of(node);
             var pick = new NodePick(node);
             picture.Show(pick, tech, 12f);
             nameText.text = node.displayName;

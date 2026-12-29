@@ -22,19 +22,12 @@ namespace CellGame
         [SerializeField] Sprite disc;
         [SerializeField] Sprite ring;
         [SerializeField] Sprite warnCircle;
-        [SerializeField] Shader warningShader;
         [SerializeField] Sprite puddle;
         [Tooltip("가운데가 뚫린 안개")] [SerializeField] Sprite fog;
         [Tooltip("안개 그림에서 뚫린 구멍의 반지름: 그림 절반 크기의 배수")] [SerializeField] float fogHole = 0.2f;
 
         readonly List<SpriteRenderer> _items = new List<SpriteRenderer>();
         int _used;
-        readonly List<SpriteRenderer> _warnings = new List<SpriteRenderer>();
-        MaterialPropertyBlock _warningProps;
-        Material _warningMaterial;
-        int _warningsUsed;
-        static readonly int ShapeId = Shader.PropertyToID("_Shape");
-        static readonly int InkId = Shader.PropertyToID("_Ink");
         readonly Dictionary<long, BallItem> _balls = new Dictionary<long, BallItem>();
         readonly Stack<BallItem> _ballPool = new Stack<BallItem>();
         readonly List<long> _dead = new List<long>();
@@ -42,18 +35,12 @@ namespace CellGame
         readonly List<Stain> _stains = new List<Stain>();
 
         void Awake() => Instance = this;
-        void OnDestroy()
-        {
-            if (_warningMaterial != null) Destroy(_warningMaterial);
-            if (Instance == this) Instance = null;
-        }
+        void OnDestroy() { if (Instance == this) Instance = null; }
 
         public void Clear()
         {
             _bolts.Clear();
             _stains.Clear();
-            foreach (var r in _warnings) r.enabled = false;
-            _warningsUsed = 0;
         }
 
         SpriteRenderer Next(Sprite sprite, Color color, int order)
@@ -114,55 +101,22 @@ namespace CellGame
             t.localScale = new Vector3((length + width * 0.5f) / size.x, width / size.y, 1f);
         }
 
-        // Warning.shader와 같은 순서. 길이가 0인 캡슐은 원이다.
-        enum Mark { Fill, Rush, Landing, Aim }
-
-        public void WarnCircle(Vector2 center, float radius, Color color, float progress) =>
-            Warning(center, center, radius, color, progress, Mark.Fill);
-
-        // 내 낙하 공격은 적의 시간이 멈춰 있어도 진행된다. 별도 색과 그리기 목록을 쓴다.
-        public void DropCircle(Vector2 center, float radius, Color color, float progress)
+        /// <summary>곧 위험해질 원. progress가 1이 되면 안쪽이 가득 찬다.</summary>
+        public void WarnCircle(Vector2 center, float radius, Color color, float progress)
         {
             float blink = 0.45f + 0.25f * Mathf.Sin(Time.time * (8f + 18f * progress));
             Round(warnCircle, center, radius, color.WithAlpha(blink), -50);
             Round(disc, center, radius * Mathf.Clamp01(progress), color.WithAlpha(0.22f), -52);
         }
 
-        public void WarnLanding(Vector2 center, float radius, Color color, float progress) =>
-            Warning(center, center, radius, color, progress, Mark.Landing);
-
-        public void WarnLine(Vector2 a, Vector2 b, float width, Color color, float progress) =>
-            Warning(a, b, width * 0.5f, color, progress, Mark.Aim);
-
-        /// <summary>끝점은 몸 중심이 도착하는 곳. 양 끝에는 반지름만큼 둥근 부분이 붙는다.</summary>
-        public void WarnRush(Vector2 a, Vector2 b, float radius, Color color, float progress) =>
-            Warning(a, b, radius, color, progress, Mark.Rush);
-
-        void Warning(Vector2 a, Vector2 b, float radius, Color color, float progress, Mark mark)
+        /// <summary>곧 위험해질 길. progress가 1이 되면 폭이 가득 찬다.</summary>
+        public void WarnLine(Vector2 a, Vector2 b, float width, Color color, float progress)
         {
-            if (radius <= 0f) return;
-            if (_warningsUsed == _warnings.Count)
-            {
-                if (_warningMaterial == null)
-                {
-                    _warningMaterial = new Material(warningShader);
-                    _warningProps = new MaterialPropertyBlock();
-                }
-                var item = Instantiate(prefab, transform);
-                item.sprite = square;
-                item.sharedMaterial = _warningMaterial;
-                item.sortingOrder = -50;
-                _warnings.Add(item);
-            }
-            var r = _warnings[_warningsUsed++];
-            r.enabled = true;
-            Vector2 delta = b - a, size = square.bounds.size;
-            float length = delta.magnitude, dot = Mathf.Max(0.0001f, CameraRig.Instance.DotSize);
-            r.transform.SetPositionAndRotation((a + b) * 0.5f, Quaternion.Euler(0f, 0f, Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg));
-            r.transform.localScale = new Vector3((length + radius * 2f) / size.x, radius * 2f / size.y, 1f);
-            _warningProps.SetVector(ShapeId, new Vector4(length * 0.5f / dot, radius / dot, Mathf.Clamp01(progress), (int)mark));
-            _warningProps.SetColor(InkId, Color.Lerp(Palette.Dots[11], color, 0.18f));
-            r.SetPropertyBlock(_warningProps);
+            Vector2 dir = (b - a).normalized, side = new Vector2(-dir.y, dir.x) * (width * 0.5f);
+            float blink = 0.4f + 0.25f * Mathf.Sin(Time.time * (8f + 18f * progress));
+            Line(a, b, width * Mathf.Clamp01(progress), color.WithAlpha(0.2f), -52);
+            Line(a + side, b + side, 0.08f, color.WithAlpha(blink), -50);
+            Line(a - side, b - side, 0.08f, color.WithAlpha(blink), -50);
         }
 
         public void Image(Sprite sprite, Vector2 center, float height, float angle, bool flip, Color color, int order)
@@ -213,10 +167,6 @@ namespace CellGame
 
         void LateUpdate()
         {
-            // 시간 정지 중에는 적의 패턴도 멈추므로 마지막 경계를 그대로 둔다.
-            if (!CellWorld.Instance.Frozen || _warningsUsed > 0)
-                for (int i = _warningsUsed; i < _warnings.Count && _warnings[i].enabled; i++) _warnings[i].enabled = false;
-            _warningsUsed = 0;
             float dt = Time.deltaTime;
             for (int i = _bolts.Count - 1; i >= 0; i--)
             {

@@ -17,7 +17,7 @@ MonoBehaviour:
   displayName: "\uC544\uBB34\uB294 \uB9C9"
   scene: Meta.Recover
   icon: {fileID: 21300000, guid: d8551eb2275c54743a4521bac8561d2d, type: 3}
-  place: {x: 131, y: 69}
+  place: {x: 171, y: 12}
   requires:
   - {fileID: 11400000, guid: 2efb180a792780e115f894cae0b5cda6, type: 2}
   cost: 160

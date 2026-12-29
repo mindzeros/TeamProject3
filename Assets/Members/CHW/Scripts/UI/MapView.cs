@@ -6,28 +6,39 @@ using UnityEngine.UI;
 namespace CellGame
 {
     /// <summary>
-    /// 다음 맵 고르기. 왼쪽에는 갈 수 있는 맵이 막 하나씩으로 놓이고, 오른쪽에는 올려 둔 맵이 크게 펼쳐진다:
-    /// 보스 이름과 모습, 맵 특징이 벌어지는 장면, 나오는 적. 고르면 그 조직이 화면을 덮는다.
+    /// 다음 맵 고르기. 왼쪽에는 갈 수 있는 맵이 막 하나씩으로 놓이고, 오른쪽에는 올려 둔 맵이 크게 펼쳐진다.
+    /// 가운데 글 칸에는 보스의 이름, 맵 특징, 위험도, 나오는 적, 보상이 늘 같은 자리에 적히고, 그 오른쪽에 보스와 맵 특징의 장면이 보인다.
+    /// 고르면 그 조직이 화면을 덮는다.
     /// </summary>
     public class MapView : UiScreen
     {
         [Tooltip("오른쪽에 펼쳐지는 조직")] [SerializeField] TissueGraphic tissue;
-        [Tooltip("보스 둘레만 남기고 조직을 어둠으로 녹이는 그늘")] [SerializeField] DotPicture shade;
+        [Tooltip("그림 둘레만 남기고 조직을 어둠으로 녹이는 그늘")] [SerializeField] DotPicture shade;
         [SerializeField] StageRegion[] regions;
         [Tooltip("몇 번째 맵인지")] [SerializeField] DotPicture steps;
 
         [Header("보고 있는 맵")]
         [SerializeField] Text bossName;
         [SerializeField] CellPortrait boss;
-        [Tooltip("맵 특징이 벌어지는 장면. 이름은 적지 않는다")] [SerializeField] DotPicture scene;
+        [Tooltip("맵 특징이 벌어지는 장면")] [SerializeField] DotPicture scene;
         [Tooltip("장면이 없는 특징일 때만 보인다")] [SerializeField] Image traitIcon;
         [SerializeField] DotPicture foes;
+
+        [Header("맵 정보")]
+        [Tooltip("글 칸 전체. 맵을 고르면 사라진다")] [SerializeField] GameObject info;
+        [Tooltip("맵 특징의 이름과 글. 특징이 없는 맵에서는 사라진다")] [SerializeField] GameObject traitBlock;
+        [SerializeField] Text traitName;
+        [SerializeField] Text traitText;
+        [Tooltip("위험도 이빨")] [SerializeField] DotPicture danger;
+        [Tooltip("보상 그림. 뽑기권, 성장 포인트, 연구 데이터")] [SerializeField] DotPicture rewards;
+        [Tooltip("보상 그림 곁의 수. 같은 순서")] [SerializeField] Text[] rewardCounts;
+        [Tooltip("글이 차지하는 폭 (도트)")] [SerializeField] float infoWidth = 184f;
 
         [Header("자리")]
         [Tooltip("막 사이의 거리 (도트)")] [SerializeField] float gap = 98f;
         [Tooltip("막들의 가운데 높이 (도트)")] [SerializeField] float middle = 186f;
 
-        [Tooltip("조직이 보이는 둥근 자리. 화면 가운데에서 잰 중심과, 다 어두워지는 반지름 (도트)")] [SerializeField] Rect glow = new Rect(140f, -26f, 196f, 158f);
+        [Tooltip("조직이 보이는 둥근 자리. 화면 가운데에서 잰 중심과, 다 어두워지는 반지름 (도트)")] [SerializeField] Rect glow = new Rect(232f, -14f, 130f, 190f);
 
         readonly List<EnemyData> _kinds = new List<EnemyData>();
         StageRegion _shown;
@@ -54,6 +65,7 @@ namespace CellGame
             FleshSigns.Steps(c, c.Left + 8f + (total - 1) * 7.5f, 0f, total, GameFlow.Instance.Run.cleared.Count);
             steps.End();
             steps.gameObject.SetActive(true);
+            info.SetActive(true);
             Darken(0f);
             if (_count > 0) Turn(regions[0]);
         }
@@ -84,8 +96,41 @@ namespace CellGame
                 foreach (var s in round.spawns)
                     if (s.enemy != null && !_kinds.Contains(s.enemy)) _kinds.Add(s.enemy);
             _kinds.Sort((a, b) => b.playerSizeRatio.y.CompareTo(a.playerSizeRatio.y));
+            Write(stage);
             _time = _wait = 0f;
             Paint();
+        }
+
+        // ───────────────────────── 맵 정보 ─────────────────────────
+
+        void Write(StageData stage)
+        {
+            traitBlock.SetActive(stage.trait != null);
+            if (stage.trait != null)
+            {
+                traitName.text = stage.trait.displayName;
+                traitText.Fit(stage.trait.Detail(CellWorld.Instance.Level), infoWidth);
+            }
+
+            var c = danger.Begin();
+            FleshSigns.Danger(c, c.Left + 8f, 0f, stage.danger);
+            danger.End();
+
+            var reward = GameFlow.Instance.RewardOf(stage);
+            int[] values = { reward.tickets, reward.points, reward.data };
+            c = rewards.Begin();
+            for (int i = 0; i < values.Length; i++)
+            {
+                rewardCounts[i].enabled = values[i] > 0;
+                rewardCounts[i].text = values[i].ToString();
+                if (values[i] <= 0) continue;
+                // 그림은 제 수의 바로 왼쪽에 붙는다
+                float x = rewardCounts[i].rectTransform.anchoredPosition.x - rewards.rectTransform.anchoredPosition.x;
+                if (i == 0) FleshSigns.Ticket(c, x - 15f, 0f);
+                else if (i == 1) FleshSigns.Growth(c, x - 11f, 0f, 5f);
+                else FleshSigns.Research(c, x - 13f, 0f);
+            }
+            rewards.End();
         }
 
         void Paint()
@@ -94,7 +139,7 @@ namespace CellGame
             var c = foes.Begin();
             int n = Mathf.Min(4, _kinds.Count);
             for (int i = 0; i < n; i++)
-                CellSprite.Draw(c, _kinds[i].look, (i - (n - 1) * 0.5f) * 32f, 0f, _kinds[i].giant ? 13f : 10f, new CellSprite.Pose { time = 0.6f + i + _time, phase = i });
+                CellSprite.Draw(c, _kinds[i].look, c.Left + 14f + i * 30f, 0f, _kinds[i].giant ? 12f : 9f, new CellSprite.Pose { time = 0.6f + i + _time, phase = i });
             foes.End();
 
             c = scene.Begin();
@@ -142,6 +187,7 @@ namespace CellGame
             if (region != _shown) Turn(region);
             _taken = true;
             steps.gameObject.SetActive(false);
+            info.SetActive(false);
             foreach (var r in regions) if (r != region) r.gameObject.SetActive(false);
             Feel.Instance.Ui(FeelEvent.NodeBuy, 0.8f);
             GameFlow.Instance.EnterStage(region.Stage);

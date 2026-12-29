@@ -5,8 +5,8 @@ using UnityEngine.UI;
 namespace CellGame
 {
     /// <summary>
-    /// 도감. 메인 화면과 설정창에서 연다. "DNA"에는 모든 DNA가 등급끼리 모여 있고 등급과 세포로 거를 수 있다.
-    /// "성장"에는 시작 노드마다 고를 수 있는 수치 강화가 놓인다.
+    /// 도감. 메인 화면과 설정창에서 연다. "DNA"에는 모든 DNA가 등급끼리 모여 있고, 이름이나 능력으로 찾거나 등급과 세포로 거를 수 있다.
+    /// "성장"에는 시작 노드마다 고를 수 있는 수치 강화가 비슷한 능력끼리 묶여 놓인다.
     /// </summary>
     public class CodexView : UiScreen
     {
@@ -28,6 +28,9 @@ namespace CellGame
         [SerializeField] int dnaColumns = 2;
 
         [Header("DNA 거르기")]
+        [SerializeField] SearchBox search;
+        [Tooltip("검색어와 고른 것을 모두 푼다")] [SerializeField] FleshButton allButton;
+        [Tooltip("맞는 DNA가 하나도 없을 때 나오는 글")] [SerializeField] GameObject nothing;
         [Tooltip("S, A, B, C 순서")] [SerializeField] FleshButton[] gradeFilters;
         [Tooltip("시작 노드 순서. 마지막은 어느 세포에나 맞는 것이다")] [SerializeField] FleshButton[] cellFilters;
 
@@ -35,12 +38,18 @@ namespace CellGame
         [Tooltip("시작 노드 다섯 자리. 마지막은 공용 변이다")] [SerializeField] PreySlot[] techSlots;
         [SerializeField] ScrollRect nodeScroll;
         [SerializeField] CodexNode nodePrefab;
-        [Tooltip("노드 사이 간격")] [SerializeField] Vector2 nodeGap = new Vector2(12f, 36f);
-        [SerializeField] int columns = 4;
+        [Tooltip("묶음의 이름. 묶음마다 하나씩 베껴 쓴다. 첫 자식은 묶음을 잇는 세로줄이다")] [SerializeField] Text groupSign;
+        [Tooltip("노드가 시작하는 가로 자리 (도트). 그 왼쪽에 묶음의 이름이 선다")] [SerializeField] float nodeGutter = 100f;
+        [Tooltip("노드 사이 간격")] [SerializeField] Vector2 nodeGap = new Vector2(18f, 14f);
+        [Tooltip("묶음과 묶음 사이")] [SerializeField] float groupGap = 30f;
+        [SerializeField] int columns = 3;
 
         readonly List<DnaPrey> _dnas = new List<DnaPrey>();
         readonly List<TechTreeData> _techs = new List<TechTreeData>();
         readonly List<CodexNode> _nodes = new List<CodexNode>();
+        readonly List<Text> _groups = new List<Text>();
+        readonly List<string> _words = new List<string>();
+        readonly HashSet<DnaPrey> _found = new HashSet<DnaPrey>();
         readonly HashSet<Grade> _grades = new HashSet<Grade>();
         readonly HashSet<TechType> _cells = new HashSet<TechType>();
         readonly Vector2[] _spans = new Vector2[4];
@@ -55,6 +64,14 @@ namespace CellGame
             dnaTab.GetComponent<Button>().onClick.AddListener(() => OpenTab(true));
             growthTab.GetComponent<Button>().onClick.AddListener(() => OpenTab(false));
             closeButton.onClick.AddListener(Hide);
+            allButton.GetComponent<Button>().onClick.AddListener(ShowAll);
+            search.Changed += Find;
+        }
+
+        /// <summary>ESC. 검색하던 것이 있으면 그것부터 지운다.</summary>
+        public void Back()
+        {
+            if (!search.Back()) Hide();
         }
 
         protected override void OnShow()
@@ -64,9 +81,7 @@ namespace CellGame
             Reach(dnaScroll);
             Reach(nodeScroll);
             OpenTab(true);
-            _grades.Clear();
-            _cells.Clear();
-            Filter();
+            ShowAll();
             // 판 도중에 열면 지금 고른 시작 노드부터 보여 준다
             var run = GameFlow.Instance.Run;
             Select(run != null && run.tech != null ? run.tech : _techs[0]);
@@ -100,6 +115,11 @@ namespace CellGame
             }
             // 같은 등급 안에서는 키가 비슷한 것끼리 놓아야 빈자리가 남지 않는다
             _dnas.Sort((a, b) => a.Data.grade != b.Data.grade ? b.Data.grade.CompareTo(a.Data.grade) : a.Height != b.Height ? a.Height.CompareTo(b.Height) : string.CompareOrdinal(a.Data.name, b.Data.name));
+            foreach (var row in _dnas)
+            {
+                var fits = row.Data.recommended != TechType.None ? Db.Tech(row.Data.recommended) : null;
+                _words.Add(HangulSearch.Ready(row.Data.displayName + "\n" + StatText.Describe(row.Data.description, row.Data.stats, row.Data.abilities) + "\n" + (fits != null ? fits.displayName : "공용") + "\n" + row.Data.grade + "급"));
+            }
 
             _techs.AddRange(Db.StartNodes());
             _cellOrder = new TechType[cellFilters.Length];
@@ -134,11 +154,30 @@ namespace CellGame
 
         // ───────────────────────── DNA ─────────────────────────
 
-        bool Fits(DnaData dna, Grade? grade, TechType? cell) =>
-            (grade.HasValue ? dna.grade == grade : _grades.Count == 0 || _grades.Contains(dna.grade)) &&
-            (cell.HasValue ? dna.recommended == cell : _cells.Count == 0 || _cells.Contains(dna.recommended));
+        bool Fits(DnaPrey row, Grade? grade, TechType? cell) => _found.Contains(row) &&
+            (grade.HasValue ? row.Data.grade == grade : _grades.Count == 0 || _grades.Contains(row.Data.grade)) &&
+            (cell.HasValue ? row.Data.recommended == cell : _cells.Count == 0 || _cells.Contains(row.Data.recommended));
 
-        bool Any(Grade? grade, TechType? cell) => _dnas.Exists(d => Fits(d.Data, grade, cell));
+        bool Any(Grade? grade, TechType? cell) => _dnas.Exists(d => Fits(d, grade, cell));
+
+        /// <summary>검색어와 고른 등급, 세포를 전부 푼다.</summary>
+        void ShowAll()
+        {
+            _grades.Clear();
+            _cells.Clear();
+            search.Clear();
+            Find();
+        }
+
+        /// <summary>검색어에 맞는 DNA를 추린다. 그대로 맞는 것이 없으면 덜 쓴 글자로 보고 한 번 더 찾는다.</summary>
+        void Find()
+        {
+            string[] words = HangulSearch.Words(search.Query);
+            _found.Clear();
+            for (int pass = 0; pass < 2 && _found.Count == 0; pass++)
+                for (int i = 0; i < _dnas.Count; i++) if (HangulSearch.Match(_words[i], words, pass > 0)) _found.Add(_dnas[i]);
+            Filter();
+        }
 
         /// <summary>여러 개를 함께 고를 수 있고, 다시 누르면 풀린다. 아무것도 고르지 않으면 전부 보인다.</summary>
         void Toggle<T>(HashSet<T> set, T value, System.Action clearOther)
@@ -150,6 +189,7 @@ namespace CellGame
 
         void Filter()
         {
+            Mark(allButton, _grades.Count == 0 && _cells.Count == 0 && string.IsNullOrWhiteSpace(search.Query), true);
             for (int i = 0; i < gradeFilters.Length; i++) Mark(gradeFilters[i], _grades.Contains(GradeAt(i)), Any(GradeAt(i), null));
             for (int i = 0; i < cellFilters.Length; i++) Mark(cellFilters[i], _cells.Contains(_cellOrder[i]), Any(null, _cellOrder[i]));
 
@@ -165,7 +205,7 @@ namespace CellGame
                 for (; at < _dnas.Count && _dnas[at].Data.grade == GradeAt(g); at++)
                 {
                     var row = _dnas[at];
-                    bool on = Fits(row.Data, null, null);
+                    bool on = Fits(row, null, null);
                     row.gameObject.SetActive(on);
                     if (!on) continue;
                     if (n == 0 && y > 0f) { y += dnaGap.x; top = y; }
@@ -179,6 +219,7 @@ namespace CellGame
                 _spans[g] = new Vector2(top, y + tall);
                 y += tall;
             }
+            nothing.SetActive(y <= 0f);
             if (y > 0f) y += dnaGap.y;
             dnaScroll.content.sizeDelta = new Vector2(dnaScroll.content.sizeDelta.x, y);
             dnaScroll.StopMovement();
@@ -217,20 +258,43 @@ namespace CellGame
                 _nodes[i].gameObject.SetActive(i < tech.nodes.Count);
                 if (i >= tech.nodes.Count) continue;
                 var only = tech.nodes[i].only != TechType.None ? Db.Tech(tech.nodes[i].only) : null;
-                _nodes[i].Bind(tech.nodes[i], tech.type == TechType.None ? null : tech, only != null ? only.look : null, i);
+                _nodes[i].Bind(tech.nodes[i], tech.type == TechType.None ? null : tech, only != null ? only.look : null);
             }
-            _nodes.Sort(0, tech.nodes.Count, Comparer<CodexNode>.Create((a, b) => a.Height != b.Height ? a.Height.CompareTo(b.Height) : a.Order.CompareTo(b.Order)));
-
-            float y = 0f, tall = 0f;
-            for (int i = 0; i < tech.nodes.Count; i++)
-            {
-                if (i > 0 && i % columns == 0) { y += tall + nodeGap.y; tall = 0f; }
-                _nodes[i].Rect.anchoredPosition = new Vector2(i % columns * (_nodes[i].Rect.sizeDelta.x + nodeGap.x), -y - 3f);
-                tall = Mathf.Max(tall, _nodes[i].Height);
-            }
-            nodeScroll.content.sizeDelta = new Vector2(nodeScroll.content.sizeDelta.x, y + tall + 6f);
+            Group(tech.nodes.Count);
             nodeScroll.StopMovement();
             nodeScroll.verticalNormalizedPosition = 1f;
+        }
+
+        /// <summary>비슷한 능력끼리 모아 놓는다. 묶음마다 왼쪽에 이름이 서고 세로줄 하나가 그 묶음을 잇는다.</summary>
+        void Group(int count)
+        {
+            float y = 0f;
+            int used = 0;
+            for (int g = 0; g < StatGroups.Count; g++)
+            {
+                float top = y, tall = 0f;
+                int n = 0;
+                for (int i = 0; i < count; i++)
+                {
+                    if (_nodes[i].Group != (StatGroup)g) continue;
+                    if (n == 0 && y > 0f) { y += groupGap; top = y; }
+                    if (n > 0 && n % columns == 0) { y += tall + nodeGap.y; tall = 0f; }
+                    _nodes[i].Rect.anchoredPosition = new Vector2(nodeGutter + n % columns * (_nodes[i].Rect.sizeDelta.x + nodeGap.x), -y - 3f);
+                    tall = Mathf.Max(tall, _nodes[i].Height);
+                    n++;
+                }
+                if (n == 0) continue;
+                y += tall;
+                if (used == _groups.Count) _groups.Add(Instantiate(groupSign, groupSign.transform.parent));
+                var sign = _groups[used++];
+                sign.gameObject.SetActive(true);
+                sign.text = StatGroups.NameOf((StatGroup)g);
+                sign.rectTransform.anchoredPosition = new Vector2(sign.rectTransform.anchoredPosition.x, -top - 10f);
+                var line = (RectTransform)sign.transform.GetChild(0);
+                line.sizeDelta = new Vector2(line.sizeDelta.x, y - top - 6f);
+            }
+            for (int i = used; i < _groups.Count; i++) _groups[i].gameObject.SetActive(false);
+            nodeScroll.content.sizeDelta = new Vector2(nodeScroll.content.sizeDelta.x, y + 12f);
         }
     }
 }

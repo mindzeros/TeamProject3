@@ -17,6 +17,7 @@ MonoBehaviour:
   mapPosition: {x: 0.58125, y: 0.5817308}
   isFinal: 0
   trait: {fileID: 11400000, guid: efff67fbf8ccba8448c69890cde3b89f, type: 2}
+  danger: 3
   rounds:
   - duration: 40
     spawns:

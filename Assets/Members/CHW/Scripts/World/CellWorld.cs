@@ -248,8 +248,8 @@ namespace CellGame
             Vector2 point = mine.Position + dir * (mine.Radius - overlap * 0.5f);
 
             if (ratio >= Config.evenRatio) { Bite(mine, enemy, dir, point, ratio, 1f); return; }
-            // 광란 인자가 있어야 크기 차이를 무시하고 먼저 한 입 뜯는다.
-            if (mine.Fury > 0f && mine.Stats.Has(StatType.FuryGnaw))
+            // 광란하는 세포는 먹을 수 없는 적에게도 한 입 물어뜯고 나서 당한다
+            if (mine.Fury > 0f)
             {
                 Gnaw(mine, enemy, dir, point);
                 if (!mine.Alive || !enemy.Alive) return;
@@ -599,6 +599,8 @@ namespace CellGame
             float power = cell.Stats.Get(StatType.LastBurst) / 100f, size = cell.PeakSize;
             float radius = cell.Radius + Config.lastBurstRadius * ViewScale;
             Vector2 at = cell.Position;
+            // 나뉜 세포가 잇따라 터질 때는 번쩍임과 물결을 빼고 숫자도 띄엄띄엄 띄운다
+            bool many = player.Cells.Count > 1;
             ForEnemiesNear(at, radius, enemy =>
             {
                 float damage = size * power;
@@ -607,10 +609,13 @@ namespace CellGame
                 enemy.Knock += (enemy.Position - at).normalized * (enemy is BossCell || enemy.Giant ? 2f : 9f);
                 if (lost <= 0f) return;
                 player.GainXp(enemy.XpFor(lost));
-                enemy.Visual.Flash(Color.white, 0.16f);
-                enemy.Visual.Punch(-0.4f);
-                Feel.Instance.Number(enemy.Position, "-" + Mathf.CeilToInt(lost), VenomColor, 1.2f);
+                enemy.Visual.Punch(many ? -0.2f : -0.4f);
+                if (!many) enemy.Visual.Flash(Color.white, 0.16f);
+                else if (_numberTimer > 0f) return;
+                _numberTimer = 0.12f;
+                Feel.Instance.Number(enemy.Position, "-" + Mathf.CeilToInt(lost), VenomColor, many ? 0.8f : 1.2f);
             });
+            if (many) return;
             Feel.Instance.Shockwave(at, radius, VenomColor, 0.35f);
             Feel.Instance.Play(FeelEvent.Explode, at, 0.8f, VenomColor);
         }
@@ -626,7 +631,7 @@ namespace CellGame
             for (float t = 0f; t < delay; t += Running ? Time.deltaTime : 0f)
             {
                 float k = t / delay;
-                WorldDraw.Instance.DropCircle(at, radius, color, k);
+                WorldDraw.Instance.WarnCircle(at, radius, color, k);
                 WorldDraw.Instance.Ball(key, at + sky * (1f - k * k), radius * Mathf.Lerp(0.9f, 0.6f, k), look, 710);
                 yield return null;
             }

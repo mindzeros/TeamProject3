@@ -57,10 +57,12 @@ namespace CellGame
                 }
 
                 var at = new Vector2[users.Count];
+                var shadow = new SpriteRenderer[users.Count];
                 for (int i = 0; i < users.Count; i++)
                 {
                     users[i].Visual.SetAlpha(0f);
                     at[i] = users.Count == 1 ? Vector2.Lerp(users[i].Position, boss.PlayerPosition, 0.7f) : users[i].Position;
+                    shadow[i] = boss.ShowCircle(at[i], users[i].Radius);
                 }
                 float track = boss.Quick(trackTime), wait = boss.Warn(lockTime), all = track + wait;
                 for (float t = 0f; t < all; t += Time.deltaTime)
@@ -69,13 +71,13 @@ namespace CellGame
                     for (int i = 0; i < users.Count; i++)
                     {
                         if (t < track) at[i] = Vector2.MoveTowards(at[i], boss.PlayerPosition, speed * (users.Count == 1 ? 1f : 0.8f) * Time.deltaTime);
-                        if (!users[i].Alive) continue;
-                        float radius = users[i].Radius;
-                        at[i] = world.ClampToArena(at[i], radius);
-                        WorldDraw.Instance.WarnLanding(at[i], radius * hitShare, boss.Ink, t / all);
+                        at[i] = world.ClampToArena(at[i], users[i].Radius);
+                        shadow[i].transform.position = at[i];
+                        WorldDraw.Instance.WarnCircle(at[i], users[i].Radius * hitShare, boss.Ink, t / all);
                     }
                     yield return null;
                 }
+                boss.HideTelegraphs();
 
                 for (int i = 0; i < users.Count; i++)
                 {

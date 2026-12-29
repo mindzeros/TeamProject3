@@ -17,7 +17,7 @@ MonoBehaviour:
   displayName: "\uCD18\uCD18\uD55C \uCCB4"
   scene: Meta.Luck
   icon: {fileID: 21300000, guid: 716b893701506314388f3643fb98cc23, type: 3}
-  place: {x: -56, y: 97}
+  place: {x: -78, y: 82}
   requires:
   - {fileID: 11400000, guid: b024dc6da4d348bd43b4d99abe96077a, type: 2}
   cost: 190

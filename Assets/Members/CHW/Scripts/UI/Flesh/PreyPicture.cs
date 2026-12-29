@@ -26,6 +26,12 @@ namespace CellGame
         float _hot, _time, _wait, _scale = 1f;
         bool _dirty, _dead, _shown;
 
+        /// <summary>Asleep은 아직 열지 않은 것이다. 장면까지 어둡게 한다.</summary>
+        public enum Mood { Plain, Asleep }
+
+        Mood _mood;
+        public Mood Look { set { if (_mood == value) return; _mood = value; _dirty = true; } }
+
         public Grade Grade { get; private set; }
         public float Radius { get; private set; } = 25f;
         /// <summary>마우스를 올렸는지.</summary>
@@ -137,11 +143,18 @@ namespace CellGame
                     Flesh.Body(c, 0f, 0f, r, Grade, Flesh.Dead(thick, r * 0.3f), 0.3f, (int)Grade * 2);
                     inner = r - thick - 1f;
                 }
+                else if (_mood == Mood.Asleep)
+                {
+                    float size = r * (1f + _hot * 0.07f), thick = Mathf.Max(1.5f, size * 0.12f), depth = size * 0.3f;
+                    Flesh.Body(c, 0f, 0f, size, Grade, Flesh.Asleep(thick, depth, _hot > 0.4f), 0.3f);
+                    inner = size - thick - 1f;
+                }
                 else inner = Flesh.PreyBody(c, 0f, 0f, Grade, r, _hot, _time, still);
                 c.Clip(0f, 0f, inner);
                 if (_key != null) AbilityScene.Draw(c, _key, GameFlow.Instance.Database.sceneCast, _me, _tech, _count, 0f, 0f, inner * (Grade == Grade.S ? 0.92f : 0.96f), _time, Hot && _hot > 0.4f);
                 else if (_cell != null) CellSprite.Draw(c, _cell, 0f, 0f, inner * 0.72f, new CellSprite.Pose { time = 0.6f + _time });
                 c.Unclip();
+                if (_mood == Mood.Asleep) c.Dusk(0f, 0f, inner);
             }
             Picture.End();
         }

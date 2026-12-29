@@ -206,10 +206,10 @@ namespace CellGame
                 _lastPoints = run.nodePoints;
                 pointText.text = _lastPoints.ToString();
             }
-            if (run.tickets != _lastTickets)
+            if (run.Tickets != _lastTickets)
             {
                 if (_lastTickets >= 0) ticketText.Hop(8f);
-                _lastTickets = run.tickets;
+                _lastTickets = run.Tickets;
                 ticketText.text = _lastTickets.ToString();
             }
         }

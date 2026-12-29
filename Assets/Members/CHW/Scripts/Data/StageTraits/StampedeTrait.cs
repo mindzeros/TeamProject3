@@ -26,7 +26,7 @@ namespace CellGame
                 Feel.Instance.Play(FeelEvent.Warning, middle, 0.8f, color);
                 for (float t = 0f; t < warning; t += world.Dt)
                 {
-                    WorldDraw.Instance.WarnRush(middle - dir * far, middle + dir * far, width * 0.5f, color, t / warning);
+                    WorldDraw.Instance.WarnLine(middle - dir * far, middle + dir * far, width, color, t / warning);
                     yield return null;
                 }
                 for (int i = 0; i < count; i++)

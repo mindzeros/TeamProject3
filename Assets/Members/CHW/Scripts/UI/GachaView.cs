@@ -9,17 +9,24 @@ namespace CellGame
     /// <summary>
     /// DNA 뽑기. 가운데 막 안에서 DNA가 돌고, 등급이 한 단계씩 오를 때마다 막에서 섬모, 혹, 뿔이 차례로 돋는다.
     /// S급은 돋기 직전에 모든 것이 멈췄다가 터진다. 빈 곳이나 스페이스를 누르면 빨리 감는다.
+    /// A급이 돋는 순간부터는 빨리 감을 수 없다. 그 전까지는 등급이 들통나지 않게 똑같이 빨리 감긴다.
+    /// 좋은 뽑기권부터 쓰고, 그 뽑기권이 보장하는 등급의 모습에서 시작한다.
     /// 전부 뽑기는 가장 높은 등급까지 한 번만 자란 뒤 터지고, 뽑은 DNA가 낮은 등급부터 차례로 맺힌다.
     /// </summary>
     public class GachaView : UiScreen
     {
+        /// <summary>뽑은 DNA의 반지름 (도트). 아래에 이름과 효과가 들어가야 해서 크게 하지 않는다.</summary>
         static readonly float[] Sizes = { 54f, 59f, 64f, 69f };
+        /// <summary>돌아가는 막의 반지름 (도트). 등급이 오를 때마다 눈에 띄게 커진다. S의 뿔이 다 들어가려면 막 그림판이 이것의 세 배보다 넓어야 한다.</summary>
+        static readonly float[] Grown = { 54f, 70f, 86f, 98f };
 
         [SerializeField] TissueGraphic tissue;
         [Tooltip("조직을 누르면 빨리 감는다")] [SerializeField] Button skipArea;
         [SerializeField] GachaVessel vessel;
         [Tooltip("뽑은 DNA")] [SerializeField] DnaPrey hero;
         [SerializeField] Droplets droplets;
+
+        [Tooltip("DNA가 하나도 없을 때 화면 위에 뜨는 안내")] [SerializeField] GameObject guide;
 
         [Header("지금까지 뽑은 것")]
         [SerializeField] RectTransform slotRoot;
@@ -43,6 +50,10 @@ namespace CellGame
         CanvasGroup _gridGroup;
         Sequence _sequence;
         bool _rolling;
+        /// <summary>A급 이상이 나오는 중이라 빨리 감을 수 없다.</summary>
+        bool _locked;
+        /// <summary>마지막 결과가 다 나온 때와 스페이스를 마지막으로 누른 때 중 늦은 쪽.</summary>
+        float _quietSince;
 
         RunState Run => GameFlow.Instance.Run;
         RectTransform Vessel => (RectTransform)vessel.transform;
@@ -51,13 +62,20 @@ namespace CellGame
         {
             base.Awake();
             _gridGroup = grid.GetComponent<CanvasGroup>();
-            pullButton.GetComponent<Button>().onClick.AddListener(() => { if (Run.tickets > 0) Pull(); else Close(); });
+            pullButton.GetComponent<Button>().onClick.AddListener(() => { if (Run.Tickets > 0) Pull(); else Close(); });
             allButton.GetComponent<Button>().onClick.AddListener(PullAll);
             closeButton.GetComponent<Button>().onClick.AddListener(Close);
             skipArea.onClick.AddListener(Hurry);
         }
 
-        void Hurry() { if (_rolling) _sequence.timeScale = 5f; }
+        void Hurry() { if (_rolling && !_locked) _sequence.timeScale = 5f; }
+
+        /// <summary>여기서부터는 제 속도로 끝까지 본다. 앞에서 빨리 감고 있었어도 멈춘다.</summary>
+        void Savor()
+        {
+            _locked = true;
+            _sequence.timeScale = 1f;
+        }
 
         public void Open()
         {
@@ -72,7 +90,7 @@ namespace CellGame
             hero.gameObject.SetActive(false);
             grid.gameObject.SetActive(false);
             droplets.Stop();
-            Rest();
+            Rest(Run.NextTicket);
             RefreshSlots();
             RefreshButtons();
             Feel.Instance.Sound.MusicOver(Feel.Instance.Settings.gachaMusic);
@@ -93,26 +111,36 @@ namespace CellGame
             GameFlow.Instance.RefreshMaintenance();
         }
 
-        /// <summary>뽑기 전. 매끈한 막 안에 DNA가 멈춰 있다.</summary>
-        void Rest()
+        /// <summary>뽑기 전. 막 안에 DNA가 멈춰 있다. S급 뽑기권도 S의 뿔은 터지는 순간까지 아껴 둔다.</summary>
+        void Rest(Grade floor)
         {
-            _rolling = false;
+            _rolling = _locked = false;
+            _quietSince = Time.unscaledTime;
             vessel.gameObject.SetActive(true);
-            vessel.Look = Grade.C;
-            vessel.Radius = Sizes[0];
+            vessel.Look = StartOf(floor);
+            vessel.Radius = Grown[(int)StartOf(floor)];
             vessel.Speed = vessel.Shake = vessel.Split = 0f;
             vessel.Dark = false;
             tissue.Shade = 0.3f;
         }
+
+        static Grade StartOf(Grade floor) => floor == Grade.S ? Grade.A : floor;
 
         void Update()
         {
             var keyboard = Keyboard.current;
             if (keyboard != null && keyboard.spaceKey.wasPressedThisFrame && !GameFlow.Instance.Paused)
             {
-                // 연달아 누르다가 마지막 결과를 못 보고 닫히면 안 되므로, 스페이스는 뽑기만 한다
+                // 연달아 누르다가 마지막 결과를 못 보고 닫히면 안 되므로, 확인은 손을 잠깐 뗀 뒤에 눌러야 된다
+                bool calm = Time.unscaledTime - _quietSince > 0.3f;
+                _quietSince = Time.unscaledTime;
                 if (_rolling) Hurry();
-                else if (Run.tickets > 0) Pull();
+                else if (Run.Tickets > 0) Pull();
+                else if (calm)
+                {
+                    Feel.Instance.Ui(FeelEvent.UiClick);
+                    Close();
+                }
             }
             // 뽑기 버튼에 마우스를 올리면 DNA가 돌기 시작한다
             if (!_rolling && vessel.isActiveAndEnabled) vessel.Speed = pullButton.Inside || allButton.Inside ? 3f : 0f;
@@ -120,16 +148,21 @@ namespace CellGame
 
         void RefreshButtons()
         {
-            bool more = Run.tickets > 0;
+            bool more = Run.Tickets > 0;
             pullButton.Dead = allButton.Dead = closeButton.Dead = _rolling;
             pullButton.Mark = more ? FleshButton.Sign.Ticket : FleshButton.Sign.None;
+            pullButton.Ticket = Run.NextTicket;
             pullButton.Label.text = more ? "뽑기" : "확인";
             pullButton.Label.rectTransform.anchoredPosition = new Vector2(more ? 15f : 0f, pullButton.Label.rectTransform.anchoredPosition.y);
             foreach (var b in new[] { pullButton, allButton, closeButton }) b.GetComponent<Button>().interactable = !_rolling;
-            allButton.gameObject.SetActive(Run.tickets > 1);
-            allCount.text = Run.tickets.ToString();
+            allButton.gameObject.SetActive(Run.Tickets > 1);
+            allCount.text = Run.Tickets.ToString();
             allCount.color = Palette.Dots[_rolling ? 3 : 0];
             closeButton.gameObject.SetActive(more);
+            // 아직 아무것도 뽑지 않았으면 무엇을 하는 화면인지 알려 주고 뽑기 버튼으로 부른다
+            bool none = !_rolling && Run.dna.Count == 0;
+            guide.SetActive(none);
+            pullButton.Call = none && more;
         }
 
         // ───────────────────────── 뽑기 ─────────────────────────
@@ -137,12 +170,14 @@ namespace CellGame
         public void Pull()
         {
             if (_rolling) return;
+            var ticket = Run.NextTicket;
             var dna = Run.Pull(GameFlow.Instance.Database);
             if (dna == null) { Feel.Instance.Ui(FeelEvent.Denied); return; }
 
-            float t = Roll(dna.grade);
+            float t = Roll(dna.grade, ticket);
             _sequence.InsertCallback(t, () => Reveal(dna));
-            _sequence.AppendInterval(dna.grade == Grade.S ? 0.9f : dna.grade == Grade.A ? 0.55f : 0.3f);
+            // 높은 등급은 버튼을 연타해도 바로 넘어가지 않게 결과를 더 오래 붙잡아 둔다
+            _sequence.AppendInterval(dna.grade == Grade.S ? 1.6f : dna.grade == Grade.A ? 1f : 0.3f);
         }
 
         /// <summary>가진 뽑기권을 전부 써서 한꺼번에 뽑는다.</summary>
@@ -150,8 +185,10 @@ namespace CellGame
         {
             if (_rolling) return;
             var got = new List<DnaData>();
-            while (Run.tickets > 0)
+            var lowest = Run.NextTicket;
+            while (Run.Tickets > 0)
             {
+                lowest = Run.NextTicket;
                 var dna = Run.Pull(GameFlow.Instance.Database);
                 if (dna == null) break;
                 got.Add(dna);
@@ -160,7 +197,7 @@ namespace CellGame
             got.Sort((a, b) => a.grade != b.grade ? b.grade.CompareTo(a.grade) : string.CompareOrdinal(a.name, b.name));
             _results.AddRange(got);
 
-            float t = Roll(got[0].grade);
+            float t = Roll(got[0].grade, lowest);
             _sequence.InsertCallback(t, () => LayOut(got));
             // 낮은 등급부터 맺혀서 가장 좋은 것이 마지막에 나온다
             float step = Mathf.Min(0.11f, 1.6f / got.Count);
@@ -174,20 +211,23 @@ namespace CellGame
                 _sequence.InsertCallback(t, () => Hatch(index, dna));
                 t += step;
             }
-            _sequence.InsertCallback(t + 0.35f, () => { });
+            _sequence.InsertCallback(t + (got[0].grade >= Grade.A ? 1f : 0.35f), () => { });
         }
 
         /// <summary>막이 이 등급까지 자라 터지는 데까지의 연출. 결과가 나올 시각을 돌려준다.</summary>
-        float Roll(Grade grade)
+        /// <param name="floor">뽑기권이 보장하는 등급. 막이 이 모습에서 자라기 시작한다</param>
+        float Roll(Grade grade, Grade floor)
         {
             _sequence?.Kill();
             grid.gameObject.SetActive(false);
             hero.gameObject.SetActive(false);
-            Rest();
+            Rest(floor);
             _rolling = true;
             RefreshButtons();
             var s = _sequence = DOTween.Sequence().SetUpdate(true);
             float t = 0f, wind = 0.7f;
+            // A급 이상이 보장된 뽑기권은 숨길 것이 없으니 처음부터 제 속도로 돈다
+            if (floor >= Grade.A) Savor();
 
             // 감아 올리기
             s.InsertCallback(0f, () => Feel.Instance.Ui(FeelEvent.DashCharge, 0.8f));
@@ -200,7 +240,7 @@ namespace CellGame
             t += wind;
 
             // 등급이 한 칸씩 오른다. 어디서 멈출지 모르는 것이 재미다
-            for (int g = 1; g <= (int)grade; g++)
+            for (int g = (int)StartOf(floor) + 1; g <= (int)grade; g++)
             {
                 var now = (Grade)g;
                 if (now == Grade.S)
@@ -211,7 +251,11 @@ namespace CellGame
                     t += 1.5f;
                     continue;
                 }
-                s.InsertCallback(t, () => StepUp(now));
+                s.InsertCallback(t, () =>
+                {
+                    if (now >= Grade.A) Savor();
+                    StepUp(now);
+                });
                 t += 0.42f + 0.1f * g;
             }
 
@@ -228,7 +272,7 @@ namespace CellGame
                 Feel.Instance.Ui(FeelEvent.Split, 1.2f);
             });
             s.Insert(t, DOTween.To(() => vessel.Split, v => vessel.Split = v, 1f, 0.16f).SetEase(Ease.InCubic));
-            s.OnComplete(() => { _rolling = false; _gridGroup.blocksRaycasts = true; RefreshButtons(); });
+            s.OnComplete(() => { _rolling = _locked = false; _quietSince = Time.unscaledTime; _gridGroup.blocksRaycasts = true; RefreshButtons(); });
             return t + 0.16f;
         }
 
@@ -236,7 +280,7 @@ namespace CellGame
         void Grow(Grade grade)
         {
             vessel.Look = grade;
-            float to = Sizes[(int)grade];
+            float to = Grown[(int)grade];
             DOTween.To(() => vessel.Radius, v => vessel.Radius = v, to, 0.3f).From(to * 0.8f).SetEase(Ease.OutBack, 2.4f).SetUpdate(true).SetLink(vessel.gameObject);
         }
 
@@ -263,8 +307,8 @@ namespace CellGame
 
         void Beat()
         {
-            float r = Sizes[(int)Grade.A];
-            DOTween.To(() => vessel.Radius, v => vessel.Radius = v, r, 0.4f).From(r * 1.14f).SetEase(Ease.OutElastic).SetUpdate(true).SetLink(vessel.gameObject);
+            float r = Grown[(int)Grade.A];
+            DOTween.To(() => vessel.Radius, v => vessel.Radius = v, r, 0.4f).From(r * 1.1f).SetEase(Ease.OutElastic).SetUpdate(true).SetLink(vessel.gameObject);
             vessel.Speed += 1.5f;
         }
 

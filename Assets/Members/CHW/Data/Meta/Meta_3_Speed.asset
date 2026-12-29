@@ -17,7 +17,7 @@ MonoBehaviour:
   displayName: "\uACB9 \uC12C\uBAA8"
   scene: Meta.Speed
   icon: {fileID: 21300000, guid: c51a3a75ea59fd34b95e41ef8edcdf67, type: 3}
-  place: {x: 176, y: 24}
+  place: {x: 133, y: 57}
   requires:
   - {fileID: 11400000, guid: 2efb180a792780e115f894cae0b5cda6, type: 2}
   cost: 160

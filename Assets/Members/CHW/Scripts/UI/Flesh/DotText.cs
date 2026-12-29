@@ -27,7 +27,8 @@ namespace CellGame
             return lines;
         }
 
-        static float WidthOf(Text text, string plain) =>
+        /// <summary>색 표시가 없는 글 한 줄의 폭 (도트).</summary>
+        public static float WidthOf(Text text, string plain) =>
             text.cachedTextGeneratorForLayout.GetPreferredWidth(plain, text.GetGenerationSettings(Vector2.zero)) / text.pixelsPerUnit;
 
         static int Break(Text text, string value, float width, System.Text.StringBuilder sb)

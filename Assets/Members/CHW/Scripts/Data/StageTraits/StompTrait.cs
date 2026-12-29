@@ -36,7 +36,7 @@ namespace CellGame
                     for (float t = 0f; t < wait; t += world.Dt)
                     {
                         float k = t / wait;
-                        WorldDraw.Instance.WarnLanding(at, radius, color, k);
+                        WorldDraw.Instance.WarnCircle(at, radius, color, k);
                         // 멀리 있는 발일수록 그림자가 크고 흐리다
                         WorldDraw.Instance.Image(foot, at, radius * Mathf.Lerp(4.2f, 2.3f, k * k), angle, left, Color.black.WithAlpha(0.15f + 0.45f * k), 700);
                         yield return null;

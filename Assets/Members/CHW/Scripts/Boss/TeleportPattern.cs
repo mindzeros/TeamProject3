@@ -46,14 +46,10 @@ namespace CellGame
                     body.Visual.SetAlpha(0f);
                     Vector2 offset = Random.insideUnitCircle.normalized * (distance * CellWorld.Instance.ViewScale + body.Radius);
                     body.Position = CellWorld.Instance.ClampToArena(boss.PlayerPosition + offset, body.Radius);
+                    boss.ShowCircle(body.Position, body.Radius);
                 }
-                float warn = boss.Warn(warnTime);
-                for (float t = 0f; t < warn; t += Time.deltaTime)
-                {
-                    foreach (var body in users)
-                        if (body.Alive) WorldDraw.Instance.WarnLanding(body.Position, body.Radius, boss.Ink, t / warn);
-                    yield return null;
-                }
+                yield return new Pause(boss.Warn(warnTime));
+                boss.HideTelegraphs();
 
                 foreach (var body in users)
                 {

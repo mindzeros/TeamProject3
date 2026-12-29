@@ -7,12 +7,14 @@ using UnityEngine.UI;
 namespace CellGame
 {
     /// <summary>
-    /// 내 세포. 정비 화면에서는 왼쪽 아래에 작게 있고 지금까지 삼킨 노드가 그 옆에 늘어선다.
+    /// 내 세포. 정비 화면에서는 왼쪽 아래에 작게 있고 지금까지 삼킨 노드가 그 옆에 늘어선다. 몸에 마우스를 올리면 그 세포의 고유 능력이 나온다.
     /// 결과 화면에서는 크게 나오고 삼킨 노드가 배 속에 보인다.
     /// </summary>
     public class MyCell : MonoBehaviour, IPointerExitHandler, IPointerMoveHandler, ICanvasRaycastFilter
     {
         const float Golden = 2.39996f;
+        /// <summary>마우스가 올라간 것. 0부터는 삼킨 노드의 순서다.</summary>
+        const int Nothing = -1, Body = -2;
 
         [SerializeField] CellPortrait portrait;
         [Tooltip("배 속의 먹이")] [SerializeField] DotPicture belly;
@@ -28,11 +30,13 @@ namespace CellGame
         struct Food { public Vector2 at; public float r; public NodePick pick; }
 
         readonly List<Food> _food = new List<Food>();
-        int _over = -1;
+        int _over = Nothing;
 
         RunState Run => GameFlow.Instance.Run;
         PlayerController Player => CellWorld.Instance.Player;
         RectTransform Rect => (RectTransform)transform;
+
+        void Awake() { if (beside) portrait.raycastTarget = true; }
 
         /// <summary>왼쪽 위를 0으로 본 자리 (도트, 아래가 +y).</summary>
         public Vector2 Center => new Vector2(Rect.anchoredPosition.x, -Rect.anchoredPosition.y);
@@ -176,24 +180,48 @@ namespace CellGame
             if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(Rect, screen, eye, out var at)) return false;
             if (!beside) return at.magnitude < radius;
             at.y = -at.y;
-            return belly.enabled && _food.Exists(f => (f.at - at).magnitude < f.r + 3f);
+            return OnBody(at) || belly.enabled && _food.Exists(f => (f.at - at).magnitude < f.r + 3f);
+        }
+
+        /// <summary>정비 화면의 내 몸 위인지. 시작 노드를 고르기 전에는 아직 고유 능력이 없다.</summary>
+        bool OnBody(Vector2 at) => beside && Run != null && Run.tech != null && at.magnitude < radius;
+
+        /// <summary>고른 세포가 처음부터 가진 능력. 시작 노드를 고를 때 본 것과 같은 말, 같은 색으로 적는다.</summary>
+        string Core()
+        {
+            var config = GameFlow.Instance.Database.config;
+            var sb = new System.Text.StringBuilder();
+            foreach (var figure in Run.tech.figures)
+            {
+                if (sb.Length > 0) sb.Append('\n');
+                string hex = ColorUtility.ToHtmlStringRGB(figure.loss ? (Color)Palette.Dots[11] : Palette.Figure);
+                sb.Append(figure.label).Append(" <color=#").Append(hex).Append('>').Append(Run.tech.ValueOf(figure, config, Player.TotalSize)).Append("</color>");
+            }
+            return sb.ToString();
         }
 
         public void OnPointerMove(PointerEventData e)
         {
             if (Busy || Run == null || !RectTransformUtility.ScreenPointToLocalPointInRectangle(Rect, e.position, e.enterEventCamera, out var at)) return;
             at.y = -at.y;
-            int over = -1;
+            int over = OnBody(at) ? Body : Nothing;
             float near = 3f;
-            for (int i = 0; i < _food.Count; i++) { float d = (_food[i].at - at).magnitude - _food[i].r; if (d < near) { near = d; over = i; } }
+            for (int i = 0; over != Body && (belly.enabled || !beside) && i < _food.Count; i++) { float d = (_food[i].at - at).magnitude - _food[i].r; if (d < near) { near = d; over = i; } }
             if (over == _over) return;
             Forget();
             _over = over;
-            if (over < 0) return;
+            if (over == Nothing) return;
+            Feel.Instance.Ui(FeelEvent.UiHover);
+            if (over == Body)
+            {
+                pin.anchoredPosition = Vector2.zero;
+                pin.sizeDelta = Vector2.one * Mathf.Round(radius * 2f + 4f);
+                InfoTip.Instance.Show(pin, Run.tech.displayName + " 고유 능력", Core(), true);
+                return;
+            }
             var f = _food[over];
             pin.anchoredPosition = new Vector2(Mathf.Round(f.at.x), -Mathf.Round(f.at.y));
             pin.sizeDelta = Vector2.one * Mathf.Round(f.r * 2f + 4f);
-            Feel.Instance.Ui(FeelEvent.UiHover);
             InfoTip.Instance.Show(pin, f.pick.Title, StatText.Describe(f.pick.node.description, f.pick.stats), true);
         }
 
@@ -202,8 +230,8 @@ namespace CellGame
 
         void Forget()
         {
-            if (_over < 0) return;
-            _over = -1;
+            if (_over == Nothing) return;
+            _over = Nothing;
             if (InfoTip.Instance != null) InfoTip.Instance.Hide(pin);
         }
     }

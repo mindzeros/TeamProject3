@@ -15,7 +15,8 @@ namespace CellGame
     {
         static readonly Dictionary<StatType, string> Names = new Dictionary<StatType, string>();
         static readonly Regex Token = new Regex(@"\{(s|a)(\d)(?:\.(\w+))?\}");
-        static readonly Regex Figure = new Regex(@"[+\-]?\d+(?:\.\d+)?(?:%|초|배|개|번|발|마리)?");
+        static readonly Regex Field = new Regex(@"\{(\w+)\}");
+        static readonly Regex Figure = new Regex(@"[+\-]?\d+(?:\.\d+)?(?:~\d+)?(?:%|초|배|개|번|발|마리|줄)?");
 
         public static string NameOf(StatType stat)
         {
@@ -74,9 +75,18 @@ namespace CellGame
             return value is float f ? Number(f) : value != null ? value.ToString() : "?";
         }
 
+        /// <summary>글 속의 {칸 이름}을 from에 적힌 값으로 바꾼다. 두 값짜리 칸은 "2~4"가 된다.</summary>
+        /// <param name="tune">적기 전에 값을 고친다. 칸 이름과 원래 값이 들어온다</param>
+        public static string Fill(string text, object from, System.Func<string, float, float> tune) => string.IsNullOrEmpty(text) ? "" : Field.Replace(text, m =>
+        {
+            string name = m.Groups[1].Value;
+            var value = from.GetType().GetField(name)?.GetValue(from);
+            return value is float f ? Number(tune(name, f)) : value is int n ? Number(tune(name, n)) : value is Vector2Int two ? two.x + "~" + two.y : "?";
+        });
+
         public static string Number(float value) => value.ToString("0.##");
 
-        public static bool IsSwitch(StatType s) => s == StatType.PelletBlock || s == StatType.ThrowReturn || s == StatType.ThrowGiant || s == StatType.TendrilPull || s == StatType.FuryGnaw;
+        public static bool IsSwitch(StatType s) => s == StatType.PelletBlock || s == StatType.ThrowReturn || s == StatType.ThrowGiant || s == StatType.TendrilPull;
         /// <summary>더하기로 적어도 단위가 %인 능력치.</summary>
         static bool IsPercent(StatType s) => s == StatType.DamageResist || s == StatType.BulletResist || s == StatType.SoloSize || s == StatType.Recover || s == StatType.ThrowSizeLimit || s == StatType.ThrowCharge || s == StatType.InfectPower || s == StatType.IdleDrain
             || s == StatType.Venom || s == StatType.FuryPower || s == StatType.CritChance || s == StatType.Dodge || s == StatType.KillHeal || s == StatType.Rot || s == StatType.LastBurst || s == StatType.TendrilSlow;

@@ -38,6 +38,9 @@ namespace CellGame
         [Header("특징")]
         [Tooltip("맵 특징. 비워 두면 아무 일도 일어나지 않는다")] public StageTrait trait;
 
+        [Header("맵 고르기에 적는 것")]
+        [Tooltip("위험도. 이빨 다섯 개 중 몇 개가 차는지. 다른 맵과 견준 값이라 맵 순서에 따른 난이도는 넣지 않는다")] [Range(1, 5)] public int danger = 3;
+
         [Header("전투")]
         public List<RoundData> rounds = new List<RoundData>();
         public BossData boss;

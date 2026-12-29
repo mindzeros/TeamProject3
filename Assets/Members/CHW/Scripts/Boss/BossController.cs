@@ -8,6 +8,9 @@ namespace CellGame
     public class BossController : MonoBehaviour
     {
         [SerializeField] BossCell bodyPrefab;
+        [SerializeField] SpriteRenderer telegraphPrefab;
+        [SerializeField] Sprite circleTelegraph;
+        [SerializeField] Sprite lineTelegraph;
 
         public BossData Data { get; private set; }
         public readonly List<BossCell> Bodies = new List<BossCell>();
@@ -21,6 +24,8 @@ namespace CellGame
         public float StartSize { get; private set; }
 
         readonly Stack<BossCell> _pool = new Stack<BossCell>();
+        readonly Stack<SpriteRenderer> _telegraphPool = new Stack<SpriteRenderer>();
+        readonly List<SpriteRenderer> _telegraphs = new List<SpriteRenderer>();
         int _phase;
         float _fightTime;
         readonly List<BossScript> _scripts = new List<BossScript>();
@@ -283,6 +288,7 @@ namespace CellGame
             StopScripts();
             foreach (var b in Bodies) { b.RemoveQuietly(); b.gameObject.SetActive(false); _pool.Push(b); }
             Bodies.Clear();
+            HideTelegraphs();
             Active = Reviving = false;
         }
 
@@ -355,6 +361,7 @@ namespace CellGame
             Feel.Instance.BossBodyDied(body, last);
             if (!last || !Active) return;
             StopScripts();
+            HideTelegraphs();
             World.Bullets.TurnIntoPellets();
             if (Data.nextForm != null)
             {
@@ -426,6 +433,7 @@ namespace CellGame
                 b.Ghost = b.Rolling = false;
                 b.Visual.SetAlpha(1f);
             }
+            HideTelegraphs();
         }
 
         /// <summary>패턴을 쓸 몸들을 복사해서 돌려준다. 도는 도중 몸이 죽어도 안전하다.</summary>
@@ -483,6 +491,49 @@ namespace CellGame
             var target = World.Player.Nearest(from.Position, out _);
             Vector2 to = (target != null ? target.Position : PlayerPosition) - from.Position;
             return Mathf.Atan2(to.y, to.x) * Mathf.Rad2Deg;
+        }
+
+        /// <summary>곧 위험해질 원을 바닥에 표시한다.</summary>
+        public SpriteRenderer ShowCircle(Vector2 position, float radius)
+        {
+            var t = GetTelegraph(circleTelegraph);
+            t.transform.position = position;
+            t.transform.rotation = Quaternion.identity;
+            t.transform.localScale = Vector3.one * (radius * 2f / circleTelegraph.bounds.size.x);
+            return t;
+        }
+
+        /// <summary>곧 위험해질 직선을 바닥에 표시한다.</summary>
+        public SpriteRenderer ShowLine(Vector2 from, float angle, float length, float width)
+        {
+            var t = GetTelegraph(lineTelegraph);
+            t.transform.rotation = Quaternion.Euler(0f, 0f, angle);
+            t.transform.position = from + (Vector2)(t.transform.right * (length * 0.5f));
+            t.transform.localScale = new Vector3(length / lineTelegraph.bounds.size.x, width / lineTelegraph.bounds.size.y, 1f);
+            return t;
+        }
+
+        SpriteRenderer GetTelegraph(Sprite sprite)
+        {
+            var t = _telegraphPool.Count > 0 ? _telegraphPool.Pop() : Instantiate(telegraphPrefab, transform);
+            t.gameObject.SetActive(true);
+            t.sprite = sprite;
+            t.color = Ink.WithAlpha(0.35f);
+            _telegraphs.Add(t);
+            return t;
+        }
+
+        public void HideTelegraphs()
+        {
+            foreach (var t in _telegraphs) { t.gameObject.SetActive(false); _telegraphPool.Push(t); }
+            _telegraphs.Clear();
+        }
+
+        void LateUpdate()
+        {
+            if (_telegraphs.Count == 0) return;
+            float a = 0.28f + Mathf.PingPong(Time.time * 2.6f, 0.3f);
+            foreach (var t in _telegraphs) t.color = Ink.WithAlpha(a);
         }
     }
 }

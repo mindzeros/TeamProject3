@@ -112,7 +112,14 @@ namespace CellGame
             _bulgeVel = Vector2.zero;
         }
 
+        /// <summary>맞았을 때처럼 손맛으로만 번쩍인다. 설정에서 반짝임을 끄면 나오지 않는다.</summary>
         public void Flash(Color color, float seconds)
+        {
+            if (GameFlow.Instance.Save.flash) Signal(color, seconds);
+        }
+
+        /// <summary>공격 예고나 얼어붙은 상태처럼 꼭 보여야 하는 빛. 반짝임을 꺼도 나온다.</summary>
+        public void Signal(Color color, float seconds)
         {
             _flash = color;
             _flashFade = 1f / Mathf.Max(0.02f, seconds);

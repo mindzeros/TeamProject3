@@ -17,7 +17,7 @@ MonoBehaviour:
   displayName: "\uB300\uD615 \uC0AC\uB0E5"
   scene: Meta.Boss
   icon: {fileID: 21300000, guid: e01c845f78f5a39459bae24e1654b760, type: 3}
-  place: {x: -35, y: 127}
+  place: {x: -31, y: 106}
   requires:
   - {fileID: 11400000, guid: 430e2ada579444be0a392a3a7b791f5e, type: 2}
   cost: 270

@@ -6,17 +6,17 @@ namespace CellGame
 {
     /// <summary>
     /// 정비 화면의 "성장" 쪽. 고를 수 있는 노드가 내 세포 앞에 먹이로 떠 있다. 하나를 삼키면 나머지는 달아나고 다음 먹이가 흘러온다.
-    /// 첫 먹이는 시작 노드 넷이고, 하나를 고르면 그 가지로만 이어진다.
+    /// 첫 먹이는 시작 노드 넷이고, 하나를 고르면 그 가지로만 이어진다. 연구에서 열지 않은 시작 노드는 어둡게 잠들어 있다.
     /// </summary>
     public class TechPage : MonoBehaviour
     {
         [SerializeField] MyCell me;
         [SerializeField] NodePrey preyPrefab;
         [Tooltip("막의 가운데 높이 (도트)")] [SerializeField] float middle = 166f;
-        [Tooltip("노드 막의 반너비와 반높이")] [SerializeField] Vector2 half = new Vector2(93f, 112f);
-        [Tooltip("노드 막 사이의 거리")] [SerializeField] float step = 208f;
-        [Tooltip("시작 노드 넷은 조금 좁다")] [SerializeField] Vector2 startHalf = new Vector2(73f, 112f);
-        [SerializeField] float startStep = 157f;
+        [Tooltip("노드 막의 반너비와 반높이")] [SerializeField] Vector2 half = new Vector2(86f, 112f);
+        [Tooltip("노드 막 사이의 거리")] [SerializeField] float step = 190f;
+        [Tooltip("시작 노드 넷은 조금 좁다")] [SerializeField] Vector2 startHalf = new Vector2(70f, 112f);
+        [SerializeField] float startStep = 148f;
 
         readonly List<NodePrey> _preys = new List<NodePrey>();
         MaintenanceView _owner;
@@ -72,7 +72,8 @@ namespace CellGame
 
         void Bind()
         {
-            var starts = Run.tech == null ? GameFlow.Instance.Database.StartNodes() : null;
+            var flow = GameFlow.Instance;
+            var starts = Run.tech == null ? flow.Database.StartNodes() : null;
             int count = starts != null ? starts.Count : Run.choices.Count;
             bool can = Run.nodePoints > 0;
             while (_preys.Count < count) _preys.Add(Instantiate(preyPrefab, transform));
@@ -83,7 +84,7 @@ namespace CellGame
             float gap = start ? startStep : step;
             for (int i = 0; i < count; i++)
             {
-                if (start) _preys[i].BindStart(starts[i], Run, can, startHalf, Pick);
+                if (start) _preys[i].BindStart(starts[i], Run, can, !flow.Database.IsUnlocked(starts[i].type, flow.Save), startHalf, Pick);
                 else _preys[i].BindNode(Run.choices[i], Run.tech, can, half, Pick);
                 _preys[i].Place(new Vector2(320f + (i - (count - 1) * 0.5f) * gap, middle));
             }
@@ -100,6 +101,12 @@ namespace CellGame
         void Pick(NodePrey prey)
         {
             if (_moving != null) return;
+            if (prey.Locked)
+            {
+                Feel.Instance.Ui(FeelEvent.Denied);
+                prey.Refuse();
+                return;
+            }
             var db = GameFlow.Instance.Database;
             bool start = Run.tech == null;
             bool ok = start ? Run.TryStart(prey.Tech, db) : Run.TryPick(prey.Pick, db);
@@ -145,7 +152,7 @@ namespace CellGame
         /// <summary>고르지 않고 나가려 할 때 먹이들이 차례로 튄다.</summary>
         public void CallPreys()
         {
-            for (int i = 0; i < _preys.Count; i++) if (_preys[i].gameObject.activeInHierarchy) _preys[i].Call(i * 0.07f);
+            for (int i = 0; i < _preys.Count; i++) if (_preys[i].gameObject.activeInHierarchy && !_preys[i].Locked) _preys[i].Call(i * 0.07f);
         }
     }
 }

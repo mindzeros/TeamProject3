@@ -15,6 +15,7 @@ MonoBehaviour:
   isPlaceholder: 0
   displayName: "\uC548\uAC1C"
   icon: {fileID: 21300000, guid: 9119d2950fd660e42b76cb993f1b8edb, type: 3}
+  description: "\uAC00\uAE4C\uC6B4 \uACF3\uB9CC \uBCF4\uC778\uB2E4\n{breath}\uCD08\uB9C8\uB2E4 \uC2DC\uC57C\uAC00 \uB113\uC5B4\uC84C\uB2E4 \uC881\uC544\uC9C4\uB2E4"
   view: {x: 0.62, y: 1.15}
   breath: 7
   wind: 1.2

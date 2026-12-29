@@ -17,7 +17,7 @@ MonoBehaviour:
   displayName: "\uB0C9\uB3D9 \uD45C\uBCF8"
   scene: Meta.Ticket
   icon: {fileID: 21300000, guid: 746bb6e106a917d41b6b7642c18348ca, type: 3}
-  place: {x: 51, y: -95}
+  place: {x: 73, y: -115}
   requires:
   - {fileID: 11400000, guid: d45d2c04686818da3e5a1e602a994058, type: 2}
   cost: 190

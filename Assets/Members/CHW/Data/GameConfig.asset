@@ -41,8 +41,14 @@ MonoBehaviour:
   giantGrowth: 0.3
   giantMaxScreen: 0.7
   biteBossMaxPercent: 1.1
+  bossSoftness: 0.55
+  fleshPieces: 100
+  fleshPercent: 95
+  fleshOvergrow: 35
   bossTirePercent: 3
   bossTireFloor: 12
+  bossTireFade: 30
+  bossLossLeak: 25
   bossMinionLimit: 14
   bulletMaxPercent: 9
   bulletGrowth: 0.8
@@ -62,6 +68,7 @@ MonoBehaviour:
   dashChargeTime: 0.8
   dashChargeSlow: 0.55
   dashCooldown: 1.2
+  dashCooldownMin: 0.4
   dashDistanceMin: 2.5
   dashDistanceMax: 6.5
   dashDistancePerRadius: 1
@@ -79,6 +86,18 @@ MonoBehaviour:
   gatherTime: 2.5
   gatherSpeed: 13
   gatherBeat: 0.06
+  furySpeed: 35
+  furyBitePercent: 12
+  venomSickSeconds: 1
+  venomBossMaxPercent: 5
+  rotFresh: 1.6
+  rotPerCell: 7
+  rotWorst: 3
+  lastBurstRadius: 2.4
+  lastBurstBossPercent: 20
+  bossWallPercent: 5
+  critPower: 2.2
+  maxDodge: 60
   fieldRadius: 26
   leaveMargin: 9
   bossCatchUp: 0.8
@@ -88,30 +107,33 @@ MonoBehaviour:
   weightS: 1
   startPulls: 5
   ticketsPerRound: 1
-  fuseGrade: 0
+  fuseTickets: 000000000100000003000000i
   fuseCost: 2
+  nodeChoices: 3
+  commonNodeWeight: 0.55
   stagesPerRun: 5
   stageChoices: 3
   levels:
   - enemySize: 12
+    enemyCount: 15
     enemySpeed: 7
     enemyAttack: 20
     giants: 1
     extra: []
     damage: 20
+    bossDamage: 6
+    hitMaxPercent: 24
     growth: 100
     bulletSpeed: 0
     bossBullets: 0
     bossSize: 600
     bossEase: 1.4
+    bossLossPerSecond: 5
     bossTempo: 0
     bossShotCost: 1
     bossTireAfter: 50
-    bossLossPerSecond: 5
-    hitMaxPercent: 24
-    enemyCount: 15
-    bossDamage: 6
   - enemySize: 28
+    enemyCount: 30
     enemySpeed: 17
     enemyAttack: 62
     giants: 1
@@ -123,19 +145,19 @@ MonoBehaviour:
       count: 1
       maxAlive: 2
     damage: 72
+    bossDamage: 28
+    hitMaxPercent: 25
     growth: 84
     bulletSpeed: 10
     bossBullets: 8
     bossSize: 1500
     bossEase: 1.15
+    bossLossPerSecond: 4.2
     bossTempo: 14
     bossShotCost: 0.7
     bossTireAfter: 65
-    bossLossPerSecond: 4.2
-    hitMaxPercent: 25
-    enemyCount: 30
-    bossDamage: 28
   - enemySize: 62
+    enemyCount: 50
     enemySpeed: 27
     enemyAttack: 165
     giants: 2
@@ -153,19 +175,19 @@ MonoBehaviour:
       count: 1
       maxAlive: 1
     damage: 185
+    bossDamage: 95
+    hitMaxPercent: 26
     growth: 60
     bulletSpeed: 18
     bossBullets: 16
     bossSize: 3000
     bossEase: 0.95
+    bossLossPerSecond: 3.5
     bossTempo: 30
     bossShotCost: 0.4
     bossTireAfter: 80
-    bossLossPerSecond: 3.5
-    hitMaxPercent: 26
-    enemyCount: 50
-    bossDamage: 95
   - enemySize: 108
+    enemyCount: 75
     enemySpeed: 37
     enemyAttack: 305
     giants: 2
@@ -189,19 +211,19 @@ MonoBehaviour:
       count: 1
       maxAlive: 1
     damage: 340
+    bossDamage: 185
+    hitMaxPercent: 28
     growth: 38
     bulletSpeed: 26
     bossBullets: 28
     bossSize: 5200
     bossEase: 0.75
+    bossLossPerSecond: 2.8
     bossTempo: 52
     bossShotCost: 0.2
     bossTireAfter: 95
-    bossLossPerSecond: 2.8
-    hitMaxPercent: 28
-    enemyCount: 75
-    bossDamage: 185
   - enemySize: 160
+    enemyCount: 100
     enemySpeed: 46
     enemyAttack: 470
     giants: 3
@@ -225,18 +247,17 @@ MonoBehaviour:
       count: 1
       maxAlive: 1
     damage: 520
+    bossDamage: 285
+    hitMaxPercent: 30
     growth: 22
     bulletSpeed: 34
     bossBullets: 45
     bossSize: 8500
     bossEase: 0.6
+    bossLossPerSecond: 2.2
     bossTempo: 80
     bossShotCost: 0.1
     bossTireAfter: 120
-    bossLossPerSecond: 2.2
-    hitMaxPercent: 30
-    enemyCount: 100
-    bossDamage: 285
   startNodePoints: 3
   pointsPerStage: 2
   firstPointXp: 45
@@ -248,11 +269,16 @@ MonoBehaviour:
   maxEnemies: 48
   debrisThrowSpeed: 26
   debrisSizeDamage: 0.25
+  throwSizeLimit: 60
   throwOwnPercent: 14
   throwBossMaxPercent: 2.2
+  guardWear: 3
+  returnWear: 20
+  returnTimes: 3
   thrownEnemySelfDamage: 0.6
   cameraBaseSize: 6.4
   cameraPerRadius: 1.55
+  cameraPerBossRadius: 0.5
   cameraMaxSize: 30
   rewardPerStage: 30
   rewardPerBoss: 20
@@ -262,28 +288,3 @@ MonoBehaviour:
   ticketCost: 40
   ticketCostIncrease: 20
   ticketStock: 2
-  furySpeed: 35
-  furyBitePercent: 12
-  venomBossMaxPercent: 5
-  critPower: 2.2
-  maxDodge: 60
-  bossWallPercent: 5
-  bossTireFade: 30
-  bossLossLeak: 25
-  nodeChoices: 3
-  commonNodeWeight: 0.55
-  venomSickSeconds: 1
-  bossSoftness: 0.55
-  fleshPieces: 100
-  fleshPercent: 95
-  fleshOvergrow: 35
-  dashCooldownMin: 0.4
-  rotFresh: 1.6
-  rotPerCell: 7
-  rotWorst: 3
-  lastBurstRadius: 2.4
-  lastBurstBossPercent: 20
-  cameraPerBossRadius: 0.5
-  guardWear: 3
-  returnWear: 20
-  returnTimes: 3

@@ -69,7 +69,7 @@ namespace CellGame
         void Back()
         {
             if (ui.Fader.Closing) return;
-            if (ui.Codex.Visible) ui.Codex.Hide();
+            if (ui.Codex.Visible) ui.Codex.Back();
             else if (State == GameState.Title) ui.Title.Back();
             else TogglePause();
         }
@@ -155,7 +155,7 @@ namespace CellGame
                 Feel.Instance.ClearWorldEffects();
                 world.Player.BeginRun();
                 Run.nodePoints = database.config.startNodePoints + Mathf.RoundToInt(world.Player.SharedStats.Get(StatType.StartNodePoints));
-                Run.tickets = database.config.startPulls + Mathf.RoundToInt(world.Player.SharedStats.Get(StatType.StartTickets)) + Save.TakeTickets();
+                Run.AddTickets(database.config.startPulls + Mathf.RoundToInt(world.Player.SharedStats.Get(StatType.StartTickets)) + Save.TakeTickets());
                 Prepare();
                 ui.Gacha.Open();
             });
@@ -170,6 +170,28 @@ namespace CellGame
             Feel.Instance.Sound.Music(database.feel.menuMusic);
             ui.ShowOnly(ui.Maintenance);
         }
+
+        /// <summary>맵 하나를 끝까지 깼을 때 받는 것. 맵 고르기 화면에 적는다.</summary>
+        public struct Reward { public int tickets, points, data; }
+
+        public Reward RewardOf(StageData stage)
+        {
+            var c = database.config;
+            var stats = world.Player.SharedStats;
+            var reward = new Reward { tickets = stage.rounds.Count * c.ticketsPerRound };
+            float data = c.rewardPerStage + (stage.boss != null ? c.rewardPerBoss : 0);
+            // 마지막 맵을 깨면 판이 끝나서 뽑기권과 성장 포인트를 쓸 곳이 없다
+            if (stage.isFinal) data += c.rewardForClear;
+            else
+            {
+                reward.points = c.pointsPerStage;
+                reward.tickets += TicketsFor(stage, Run.cleared.Count == 0);
+            }
+            reward.data = Mathf.RoundToInt(data * stats.Multiplier(StatType.RewardGain));
+            return reward;
+        }
+
+        int TicketsFor(StageData stage, bool first) => stage.clearTickets + (first ? Mathf.RoundToInt(world.Player.SharedStats.Get(StatType.StageTickets)) : 0);
 
         void OpenMap()
         {
@@ -224,7 +246,7 @@ namespace CellGame
                 world.Player.CancelActions();
                 world.Running = false;
                 Feel.Instance.Play(FeelEvent.RoundEnd, world.Player.Center, 1f, Palette.Amber);
-                Run.tickets += database.config.ticketsPerRound;
+                Run.AddTickets(database.config.ticketsPerRound);
                 State = GameState.Maintenance;
                 Feel.Instance.Sound.Music(database.feel.menuMusic);
                 // 시간이 끝나면 곧장 정비로 넘어간다. 남은 적과 탄은 화면이 덮인 사이에 조용히 치운다
@@ -240,7 +262,7 @@ namespace CellGame
             Run.cleared.Add(stage);
             Run.nodePoints += database.config.pointsPerStage;
             world.Player.RebuildStats();
-            Run.tickets += stage.clearTickets + (Run.cleared.Count == 1 ? Mathf.RoundToInt(world.Player.SharedStats.Get(StatType.StageTickets)) : 0);
+            Run.AddTickets(TicketsFor(stage, Run.cleared.Count == 1));
             Feel.Instance.Play(FeelEvent.StageClear, world.Player.Center, 1f, Palette.Amber);
             ui.Banner.Show(stage.displayName + " 정복", 2.6f);
             yield return new WaitForSeconds(3.2f);

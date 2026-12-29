@@ -17,7 +17,7 @@ MonoBehaviour:
   displayName: "\uAF3C\uAF3C\uD55C \uAE30\uB85D"
   scene: Meta.Reward
   icon: {fileID: 21300000, guid: f9d585b71a7a4d048bc399c8c4240202, type: 3}
-  place: {x: 48, y: -65}
+  place: {x: 58, y: -71}
   requires:
   - {fileID: 11400000, guid: 0b78b448b2bf2da33e037029633cb75c, type: 2}
   cost: 90

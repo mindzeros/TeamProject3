@@ -24,7 +24,7 @@ MonoBehaviour:
     stat: 1
     format: +{0}%
     loss: 0
-  - label: "\uB300\uC26C \uACF5\uACA9\uB825"
+  - label: "\uB300\uC26C \uD53C\uD574"
     stat: 70
     format: +{0}%
     loss: 0

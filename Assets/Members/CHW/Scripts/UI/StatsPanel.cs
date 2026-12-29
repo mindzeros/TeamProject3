@@ -16,6 +16,8 @@ namespace CellGame
         [SerializeField] Text nameColumn;
         [SerializeField] Text valueColumn;
         [Tooltip("화면에 들어가는 최대 줄 수")] [SerializeField] int maxRows = 23;
+        [Tooltip("값의 오른쪽 끝 (도트). 이름이 길면 더 오른쪽으로 밀린다")] [SerializeField] float valueEdge = 138f;
+        [Tooltip("이름과 값 사이에 늘 비워 두는 틈")] [SerializeField] float gutter = 10f;
 
         readonly StringBuilder _names = new StringBuilder(), _values = new StringBuilder();
         StatSheet _stats;
@@ -43,6 +45,22 @@ namespace CellGame
             if (cell != null) Fill(player, config, cell);
             nameColumn.text = _names.ToString();
             valueColumn.text = _values.ToString();
+            Arrange();
+        }
+
+        /// <summary>가장 긴 줄도 이름과 값이 겹치지 않게 값 칸을 밀고, 줄이 몇이든 표 전체를 화면 높이의 가운데에 놓는다.</summary>
+        void Arrange()
+        {
+            var names = nameColumn.rectTransform;
+            string[] left = nameColumn.text.Split('\n'), right = valueColumn.text.Split('\n');
+            float edge = valueEdge;
+            for (int i = 0; i < left.Length && i < right.Length; i++)
+                edge = Mathf.Max(edge, names.anchoredPosition.x + Mathf.Ceil(DotText.WidthOf(nameColumn, left[i]) + DotText.WidthOf(valueColumn, right[i])) + gutter);
+            valueColumn.rectTransform.anchoredPosition = new Vector2(edge, valueColumn.rectTransform.anchoredPosition.y);
+
+            var rect = (RectTransform)transform;
+            float top = -portrait.rectTransform.anchoredPosition.y - 17f, bottom = -names.anchoredPosition.y + nameColumn.preferredHeight;
+            rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, -Mathf.Round((rect.rect.height - top - bottom) * 0.5f));
         }
 
         void Fill(PlayerController player, GameConfig config, PlayerCell cell)

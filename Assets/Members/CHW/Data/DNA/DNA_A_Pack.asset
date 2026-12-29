@@ -23,9 +23,6 @@ MonoBehaviour:
   inGacha: 1
   weight: 1.6
   scene: Zombie.pack
-  stats:
-  - stat: 12
-    mode: 1
-    value: -25
+  stats: []
   abilities:
   - {fileID: 11400000, guid: 49afee5baf62d4c44b695132a1be20e5, type: 2}

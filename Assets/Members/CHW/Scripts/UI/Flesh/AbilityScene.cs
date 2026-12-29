@@ -169,9 +169,14 @@ namespace CellGame
             ["Meta.Point"] = a => { a.Me(0f, 0f, 0.86f); a.Disc(0f, 0.02f, 0.52f, 19); FleshSigns.Growth(a.c, a.x, a.y + (a.on ? Sin(a.t * 6f) * a.s * 0.06f : 0f), a.s * 0.36f); },
             ["Meta.Luck"] = a => { Flesh.PreyBody(a.c, a.x, a.y, Grade.S, a.s * 0.64f, a.on ? 1f : 0f, a.t); FleshSigns.Helix(a.c, a.x, a.y, a.s * 0.44f, a.s * 0.2f, a.on ? a.t * 4f : 0.6f); },
             ["Meta.Reward"] = a => { float up = a.on ? Sin(a.t * 6f) * 1.4f : 0f; FleshSigns.Research(a.c, a.x - a.s * 0.4f, a.y + 1f - up, a.s / 17f); FleshSigns.Research(a.c, a.x + a.s * 0.34f, a.y - 1f + up, a.s / 17f); },
-            ["Meta.Ticket"] = a => { float up = a.on ? Sin(a.t * 6f) * 1.5f : 0f; FleshSigns.Ticket(a.c, a.x - a.s * 0.2f, a.y - a.s * 0.36f - up); FleshSigns.Ticket(a.c, a.x + a.s * 0.2f, a.y + a.s * 0.36f + up); },
+            ["Meta.Ticket"] = a => { float up = a.on ? Sin(a.t * 6f) * 1.5f : 0f; float u = Mathf.Max(4f, a.s * 0.2f), v = Mathf.Max(7f, a.s * 0.36f); FleshSigns.Ticket(a.c, a.x - u, a.y - v - up); FleshSigns.Ticket(a.c, a.x + u, a.y + v + up); },
             ["Meta.StageTicket"] = a => { float p = a.Beat(0.9f, 0.45f); a.Boom(0f, 0.1f, 0.95f, Mathf.Clamp(p, 0.05f, 0.95f)); FleshSigns.Ticket(a.c, a.x, a.y + a.s * (0.1f - 0.3f * Sin(Mathf.Clamp01(p) * Pi))); },
-            ["Meta.Buy"] = a => { for (int i = 0; i < 5; i++) { float k = i - 2f, up = a.on ? Sin(a.t * 6f + i) * 2f : 0f; FleshSigns.Ticket(a.c, a.x + (i % 2 == 0 ? -1f : 1f) * a.s * 0.24f, a.y + k * a.s * 0.3f + up); } },
+            // 합성에서 나올 뽑기권. 아직 아무것도 넣지 않았으면 빈 자리만 보인다
+            ["Ticket.None"] = a => FleshSigns.Ticket(a.c, a.x, a.y, true),
+            ["Ticket.C"] = a => FleshSigns.Ticket(a.c, a.x, a.y),
+            ["Ticket.B"] = a => FleshSigns.Ticket(a.c, a.x, a.y, false, Grade.B),
+            ["Ticket.A"] = a => FleshSigns.Ticket(a.c, a.x, a.y, false, Grade.A),
+            ["Ticket.S"] = a => FleshSigns.Ticket(a.c, a.x, a.y, false, Grade.S),
 
             // ───────────────────────── 백혈구 ─────────────────────────
             ["White.devour"] = a => { float p = a.Beat(1.3f, 0.35f), open = Mix(0.95f, 0.35f, Ease((p - 0.5f) * 4f)); float u = Mix(0.75f, 0.12f, Ease(p * 2f)); a.Me(-0.18f, 0f, 0.74f, open); if (p < 0.62f) a.Foe(0, u, 0f, 0.27f); },

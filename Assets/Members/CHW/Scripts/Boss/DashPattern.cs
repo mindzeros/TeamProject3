@@ -37,19 +37,10 @@ namespace CellGame
                     users[i].Scripted = true;
                     users[i].ScriptedVelocity = -dirs[i] * 1.2f;
                     users[i].Visual.Pull(-dirs[i], 0.35f);
+                    boss.ShowLine(users[i].Position, angle, dashSpeed * dashTime + users[i].Radius, users[i].Radius * 2f);
                 }
-                float warn = boss.Warn(warnTime);
-                for (float t = 0f; t < warn; t += Time.deltaTime)
-                {
-                    for (int i = 0; i < users.Count; i++)
-                    {
-                        var body = users[i];
-                        if (!body.Alive) continue;
-                        Vector2 end = body.Position + dirs[i] * (dashSpeed * dashTime);
-                        WorldDraw.Instance.WarnRush(body.Position, end, body.Radius, boss.Ink, t / warn);
-                    }
-                    yield return null;
-                }
+                yield return new Pause(boss.Warn(warnTime));
+                boss.HideTelegraphs();
 
                 for (int i = 0; i < users.Count; i++)
                 {

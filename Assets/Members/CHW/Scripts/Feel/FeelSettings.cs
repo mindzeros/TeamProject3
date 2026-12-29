@@ -103,6 +103,7 @@ namespace CellGame
         [Range(0f, 2f)] public float particleScale = 1f;
         [Tooltip("연속으로 먹을 때 음이 한 단계씩 올라가는 폭")] public float comboPitchStep = 0.06f;
         public float comboWindow = 1.1f;
+        [Tooltip("나뉘어 있는 더 좀비의 세포 하나가 죽을 때 튀는 정도. 1이면 마지막 세포가 죽을 때와 같다. 수십 개가 잇따라 죽으므로 작게 둔다. 번쩍임, 흔들림, 멈춤은 나오지 않는다")] [Range(0f, 1f)] public float splitDeath = 0.2f;
 
         [Header("배경음")]
         public AudioClip menuMusic;

@@ -17,7 +17,7 @@ MonoBehaviour:
   displayName: "\uC791\uC740 \uBC1C\uD1B1"
   scene: Meta.Strike
   icon: {fileID: 21300000, guid: e6b4013fa0fa9744fbed0f5ab938fa2b, type: 3}
-  place: {x: -48, y: -27}
+  place: {x: -39, y: -32}
   requires:
   - {fileID: 11400000, guid: 63cc762adf5d6e990ab96bc9afc2ec41, type: 2}
   cost: 45

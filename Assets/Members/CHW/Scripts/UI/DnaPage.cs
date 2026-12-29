@@ -7,14 +7,19 @@ namespace CellGame
 {
     /// <summary>
     /// 정비 화면의 "DNA" 쪽. 지금까지 뽑은 DNA가 등급 순으로 놓이고, 뽑은 것은 전부 늘 적용된다.
-    /// 합성을 켜면 C급만 남고 위에 막 둘이 열린다. 둘을 채우면 녹아서 가운데의 뽑기권 한 장이 된다.
+    /// 합성을 켜면 짝이 있는 등급만 남고 위에 막 둘이 열린다. 하나를 넣으면 그 등급끼리만 넣을 수 있고,
+    /// 둘을 채우면 녹아서 가운데의 뽑기권 한 장이 된다. 높은 등급을 녹일수록 좋은 뽑기권이 나온다.
     /// </summary>
     public class DnaPage : MonoBehaviour
     {
         [SerializeField] ScrollRect scroll;
         [SerializeField] RectTransform scrollbar;
         [SerializeField] DnaPrey rowPrefab;
+        [Tooltip("DNA 줄과 줄 사이 (도트). 합성 중에는 목록이 좁아서 띄우지 않는다")] [SerializeField] float rowGap = 43f;
         [SerializeField] FleshButton rollButton;
+
+        [Tooltip("가진 DNA가 없을 때만 보이는 안내")] [SerializeField] GameObject emptyNote;
+        [SerializeField] DotPicture emptySign;
 
         [Header("합성")]
         [SerializeField] FleshButton fuseButton;
@@ -49,7 +54,7 @@ namespace CellGame
             _barSize = scrollbar.sizeDelta;
             rollButton.GetComponent<Button>().onClick.AddListener(() =>
             {
-                if (Run.tickets > 0) { GameFlow.Instance.OpenGacha(); return; }
+                if (Run.Tickets > 0) { GameFlow.Instance.OpenGacha(); return; }
                 Feel.Instance.Ui(FeelEvent.Denied);
                 rollButton.Refuse();
             });
@@ -70,44 +75,6 @@ namespace CellGame
 
         void OnDisable() => _melt?.Kill();
 
-        const int SumColumns = 3;
-        Text _sumTitle;
-        readonly Text[] _sums = new Text[SumColumns];
-
-        /// <summary>목록 맨 위에 가진 DNA의 숫자를 전부 더해서 적고, 차지한 높이를 돌려준다.</summary>
-        float ShowSum()
-        {
-            var sum = _fusing ? new List<StatModifier>() : Run.SumOfDna();
-            if (_sumTitle == null)
-            {
-                _sumTitle = Line(0f, 0f);
-                for (int i = 0; i < SumColumns; i++) _sums[i] = Line(i * 200f, 19f);
-            }
-            bool any = sum.Count > 0;
-            _sumTitle.text = any ? "DNA 합계" : "";
-            _sumTitle.color = Palette.Dots[7];
-            int rows = Mathf.CeilToInt(sum.Count / (float)SumColumns);
-            for (int i = 0; i < SumColumns; i++)
-            {
-                int from = i * rows;
-                _sums[i].text = any && from < sum.Count ? StatText.Describe("", sum.GetRange(from, Mathf.Min(rows, sum.Count - from))) : "";
-            }
-            return any ? 19f + rows * 15f + 14f : 0f;
-        }
-
-        Text Line(float x, float y)
-        {
-            var text = Instantiate(rowPrefab.EffectText, scroll.content);
-            var r = text.rectTransform;
-            r.anchorMin = r.anchorMax = r.pivot = new Vector2(0f, 1f);
-            r.anchoredPosition = new Vector2(x + 4f, -y);
-            r.sizeDelta = new Vector2(150f, 15f);
-            text.raycastTarget = false;
-            text.verticalOverflow = VerticalWrapMode.Overflow;
-            text.horizontalOverflow = HorizontalWrapMode.Overflow;
-            return text;
-        }
-
         public void Refresh()
         {
             _sorted.Clear();
@@ -120,25 +87,41 @@ namespace CellGame
                 _rows[i].gameObject.SetActive(i < _sorted.Count);
                 if (i < _sorted.Count && _rows[i].Data != _sorted[i]) _rows[i].Bind(_sorted[i]);
                 _rows[i].Clicked = _fusing ? PutIn : null;
+                if (i < _sorted.Count) _rows[i].Dim = _given.Count > 0 && _given[0].grade != _sorted[i].grade;
             }
-            DnaPrey.LayOut(_rows, _sorted.Count, scroll, 2, false, ShowSum());
-            rollButton.Dead = Run.tickets <= 0;
+            DnaPrey.LayOut(_rows, _sorted.Count, scroll, 2, false, _fusing ? 0f : rowGap);
+            rollButton.Dead = Run.Tickets <= 0;
+            rollButton.Ticket = Run.NextTicket;
             rollButton.Quiet = _fusing;
+            bool none = Run.dna.Count == 0;
+            emptyNote.SetActive(none);
+            rollButton.Call = none && Run.Tickets > 0;
+            rollButton.Alert = Run.Tickets > 0;
+            if (none)
+            {
+                var c = emptySign.Begin();
+                FleshSigns.Helix(c, 0f, 0f, 34f, 15f, 0.4f, 0f, true);
+                emptySign.End();
+            }
             fuseButton.Chosen = _fusing;
-            fuseButton.Dead = !_fusing && Pairs == 0;
-            allButton.Dead = Pairs == 0;
-            allCount.text = Pairs.ToString();
-            allCount.color = Palette.Dots[Pairs == 0 ? 3 : 18];
+            fuseButton.Dead = !_fusing && !CanFuse;
+            int pairs = Run.Pairs(AllGrade, Config);
+            allButton.Dead = pairs == 0;
+            allCount.text = pairs.ToString();
+            allCount.color = Palette.Dots[pairs == 0 ? 3 : AllGrade == Grade.C ? 18 : DnaPrey.TintOf(AllGrade)];
         }
 
         // ───────────────────────── 합성 ─────────────────────────
 
-        /// <summary>지금 가진 것을 전부 녹이면 나오는 뽑기권 수.</summary>
-        int Pairs => Run.Fusable(Config).Count / Config.fuseCost;
+        /// <summary>같은 등급끼리 짝이 하나라도 있는지.</summary>
+        bool CanFuse => Run.Fusable(Config).Count > 0;
+
+        /// <summary>전부 버튼이 녹이는 등급. 좋은 DNA가 실수로 녹지 않게, 먼저 하나를 넣어 등급을 정하지 않으면 C급만 녹인다.</summary>
+        Grade AllGrade => _given.Count > 0 ? _given[0].grade : Grade.C;
 
         void ToggleFuse()
         {
-            if (!_fusing && Pairs == 0)
+            if (!_fusing && !CanFuse)
             {
                 Feel.Instance.Ui(FeelEvent.Denied);
                 fuseButton.Refuse();
@@ -168,9 +151,15 @@ namespace CellGame
         void Reset()
         {
             for (int i = 0; i < sockets.Length; i++) { sockets[i].gameObject.SetActive(i < Config.fuseCost); Clear(sockets[i].Picture); }
-            ticket.Show("Meta.Buy", null, Grade.C, TicketRadius);
-            ticket.SetDead(true);
+            ShowTicket();
             DrawVessels();
+        }
+
+        /// <summary>넣은 것을 녹이면 나올 뽑기권을 미리 보여 준다.</summary>
+        void ShowTicket()
+        {
+            ticket.Show("Ticket." + (_given.Count > 0 ? Config.TicketFrom(_given[0].grade).ToString() : "None"), null, Grade.C, TicketRadius);
+            ticket.SetDead(true);
         }
 
         static void Clear(PreyPicture socket)
@@ -187,6 +176,7 @@ namespace CellGame
                 sockets[i].Picture.Show(_given[i], SocketRadius);
                 sockets[i].Picture.SetDead(false);
             }
+            ShowTicket();
             DrawVessels();
         }
 
@@ -196,6 +186,11 @@ namespace CellGame
             var data = row.Data;
             if (_melt != null) Finish();
             if (!_fusing || _given.Count >= Config.fuseCost) return;
+            if (_given.Count > 0 && _given[0].grade != data.grade)
+            {
+                Feel.Instance.Ui(FeelEvent.Denied);
+                return;
+            }
             _given.Add(data);
             ShowGiven();
             Swell(sockets[_given.Count - 1].Picture, 0.4f, 0.16f);
@@ -221,15 +216,18 @@ namespace CellGame
         void FuseAll()
         {
             if (_melt != null) Finish();
-            if (!_fusing || Pairs == 0)
+            var grade = AllGrade;
+            int cost = Config.fuseCost, count = Run.Pairs(grade, Config);
+            if (!_fusing || count == 0)
             {
                 Feel.Instance.Ui(FeelEvent.Denied);
                 allButton.Refuse();
                 return;
             }
+            var all = Run.dna.FindAll(d => d.grade == grade);
+            // 수가 홀수여도 막에 넣어 둔 것은 꼭 녹는다
+            foreach (var d in _given) { all.Remove(d); all.Insert(0, d); }
             _given.Clear();
-            var all = Run.Fusable(Config);
-            int cost = Config.fuseCost, count = all.Count / cost;
             for (int i = 0; i < count; i++) Run.Fuse(all.GetRange(i * cost, cost), Config);
             for (int i = 0; i < cost; i++) _given.Add(all[i]);
             ShowGiven();
@@ -264,7 +262,7 @@ namespace CellGame
             _melt = null;
             _view.RefreshAll();
             // 더 넣을 것이 없으면 목록으로 돌아간다
-            if (Pairs == 0) SetFusing(false); else Reset();
+            if (!CanFuse) SetFusing(false); else Reset();
         }
 
         static void Swell(PreyPicture picture, float from, float seconds)

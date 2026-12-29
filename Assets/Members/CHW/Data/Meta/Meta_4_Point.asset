@@ -17,7 +17,7 @@ MonoBehaviour:
   displayName: "\uC608\uC815\uB41C \uC9C4\uD654"
   scene: Meta.Point
   icon: {fileID: 21300000, guid: 7b00eff064b2f2846acf4b50a867ce55, type: 3}
-  place: {x: -34, y: -126}
+  place: {x: -31, y: -126}
   requires:
   - {fileID: 11400000, guid: 4708ef8cffa592f0951f35beea49a808, type: 2}
   cost: 330

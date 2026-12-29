@@ -222,7 +222,7 @@ namespace CellGame
             var config = World.Config;
             if (p.ticket)
             {
-                GameFlow.Instance.Run.tickets++;
+                GameFlow.Instance.Run.AddTickets(1);
                 Feel.Instance.TicketPicked(p.position);
             }
             else

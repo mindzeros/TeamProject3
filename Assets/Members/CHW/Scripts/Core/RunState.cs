@@ -23,7 +23,8 @@ namespace CellGame
         public int nodePoints;
         public int pointsEarned;
         public float xp;
-        public int tickets;
+        /// <summary>가진 뽑기권. 보장하는 가장 낮은 등급마다 따로 센다. 보통 뽑기권은 C 칸이다.</summary>
+        readonly int[] _tickets = new int[4];
         /// <summary>지금까지 뽑은 횟수.</summary>
         public int pulls;
         public int kills;
@@ -134,14 +135,31 @@ namespace CellGame
 
         // ───────────────────────── 뽑기 ─────────────────────────
 
-        /// <summary>뽑기권 한 장으로 DNA를 뽑는다. 뽑자마자 모든 세포에 적용된다.</summary>
+        /// <summary>모든 뽑기권을 합친 수.</summary>
+        public int Tickets { get { int n = 0; foreach (int count in _tickets) n += count; return n; } }
+
+        /// <summary>다음에 쓸 뽑기권이 보장하는 등급. 늘 높은 것부터 쓴다.</summary>
+        public Grade NextTicket
+        {
+            get
+            {
+                for (int g = _tickets.Length - 1; g > 0; g--) if (_tickets[g] > 0) return (Grade)g;
+                return Grade.C;
+            }
+        }
+
+        /// <param name="floor">이 등급 이상만 나오는 뽑기권. 비우면 보통 뽑기권이다</param>
+        public void AddTickets(int count, Grade floor = Grade.C) => _tickets[(int)floor] += count;
+
+        /// <summary>가장 높은 뽑기권 한 장으로 DNA를 뽑는다. 뽑자마자 모든 세포에 적용된다.</summary>
         public DnaData Pull(GameDatabase db)
         {
-            if (tickets <= 0) return null;
+            if (Tickets <= 0) return null;
+            var ticket = NextTicket;
             var player = CellWorld.Instance.Player;
-            var got = db.RollDna(dna, tech != null ? tech.type : TechType.None, player.SharedStats.Multiplier(StatType.GachaLuck));
+            var got = db.RollDna(dna, tech != null ? tech.type : TechType.None, player.SharedStats.Multiplier(StatType.GachaLuck), ticket);
             if (got == null) { Debug.LogWarning("뽑기에 넣을 DNA가 하나도 없습니다."); return null; }
-            tickets--;
+            _tickets[(int)ticket]--;
             pulls++;
             dna.Add(got);
             player.RebuildStats();
@@ -150,15 +168,18 @@ namespace CellGame
 
         // ───────────────────────── 합성 ─────────────────────────
 
-        /// <summary>합성에 넣을 수 있는 DNA. 지금 가진 순서대로다.</summary>
-        public List<DnaData> Fusable(GameConfig config) => dna.FindAll(d => d.grade == config.fuseGrade);
+        /// <summary>이 등급을 전부 녹이면 나오는 뽑기권 수.</summary>
+        public int Pairs(Grade grade, GameConfig config) => config.CanFuse(grade) ? dna.FindAll(d => d.grade == grade).Count / config.fuseCost : 0;
 
-        /// <summary>DNA를 녹여 뽑기권 한 장을 만든다. 녹인 DNA의 효과는 바로 사라진다.</summary>
+        /// <summary>합성에 넣을 수 있는 DNA. 같은 등급끼리만 녹으므로 짝이 없는 등급은 빠진다. 지금 가진 순서대로다.</summary>
+        public List<DnaData> Fusable(GameConfig config) => dna.FindAll(d => Pairs(d.grade, config) > 0);
+
+        /// <summary>같은 등급의 DNA를 녹여 뽑기권 한 장을 만든다. 높은 등급을 녹일수록 좋은 뽑기권이 나온다. 녹인 DNA의 효과는 바로 사라진다.</summary>
         public bool Fuse(List<DnaData> given, GameConfig config)
         {
-            if (given.Count != config.fuseCost || given.Exists(d => d.grade != config.fuseGrade)) return false;
+            if (given.Count != config.fuseCost || !config.CanFuse(given[0].grade) || given.Exists(d => d.grade != given[0].grade)) return false;
             foreach (var d in given) dna.Remove(d);
-            tickets++;
+            AddTickets(1, config.TicketFrom(given[0].grade));
             CellWorld.Instance.Player.RebuildStats();
             return true;
         }
@@ -196,21 +217,6 @@ namespace CellGame
             sheet.Add(tech.baseStats);
             foreach (var pick in picked) sheet.Add(pick.stats);
             sheet.Add(new StatModifier(StatType.SizeLimit, ModifierMode.Percent, db.config.sizeLimitPerStage), cleared.Count);
-        }
-
-        /// <summary>가진 DNA의 숫자를 능력치마다 하나로 더한 목록. 화면에 'DNA 합계'로 적는다.</summary>
-        public List<StatModifier> SumOfDna()
-        {
-            var sum = new List<StatModifier>();
-            foreach (var d in dna)
-                foreach (var m in d.stats)
-                {
-                    int i = sum.FindIndex(s => s.stat == m.stat && s.mode == m.mode);
-                    if (i < 0) sum.Add(m);
-                    else sum[i] = new StatModifier(m.stat, m.mode, sum[i].value + m.value);
-                }
-            sum.Sort((a, b) => a.stat != b.stat ? ((int)a.stat).CompareTo((int)b.stat) : a.mode.CompareTo(b.mode));
-            return sum;
         }
 
         public void CollectAbilities(List<CellAbility> result)

@@ -109,6 +109,13 @@ namespace CellGame
             _punch = Mathf.Lerp(_punch, 0f, 1f - Mathf.Exp(-9f * dt));
             _kick = Vector2.Lerp(_kick, Vector2.zero, 1f - Mathf.Exp(-13f * dt));
 
+            // 설정에서 흔들림을 끄면 흔들리지도, 밀리지도, 훅 다가오지도 않는다
+            if (GameFlow.Instance != null && !GameFlow.Instance.Save.shake)
+            {
+                _trauma = _punch = 0f;
+                _kick = Vector2.zero;
+            }
+
             float shake = _trauma * _trauma;
             float time = Time.unscaledTime * 27f;
             Vector2 noise = new Vector2(Mathf.PerlinNoise(_seed, time) - 0.5f, Mathf.PerlinNoise(_seed + 9f, time) - 0.5f) * 2f;

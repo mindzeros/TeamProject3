@@ -78,9 +78,10 @@ namespace CellGame
             var corners = new Vector3[4];
             _target.GetWorldCorners(corners);
             Vector2 low = area.InverseTransformPoint(corners[0]), high = area.InverseTransformPoint(corners[2]);
+            float middle = (low.x + high.x) * 0.5f;
             Vector2 size = box.sizeDelta;
             Rect screen = area.rect;
-            float x = Mathf.Clamp((low.x + high.x) * 0.5f, screen.xMin + size.x * 0.5f + 3f, screen.xMax - size.x * 0.5f - 3f);
+            float x = Mathf.Clamp(middle, screen.xMin + size.x * 0.5f + 3f, screen.xMax - size.x * 0.5f - 3f);
             float under = low.y - 4f, over = high.y + 4f + size.y;
             bool fitsUnder = under - size.y >= screen.yMin + 3f, fitsOver = over <= screen.yMax - 3f;
             float y = above ? (fitsOver ? over : under) : (fitsUnder ? under : over);

@@ -15,7 +15,7 @@ MonoBehaviour:
   isPlaceholder: 0
   displayName: "\uBD80\uCC44 \uB358\uC9C0\uAE30"
   grade: 2
-  description: "\uD55C \uBC88\uC5D0 {s0}\uAC1C \uB354 \uB358\uC9C4\uB2E4"
+  description: 
   icon: {fileID: 21300000, guid: eccf2a1e55c404d43af8725b775a6f44, type: 3}
   recommended: 2
   only: 2

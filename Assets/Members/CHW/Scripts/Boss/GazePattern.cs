@@ -35,7 +35,7 @@ namespace CellGame
                     for (int i = 0; i < lines; i++)
                     {
                         var (a, b) = Ray(body, angle + Fan(i));
-                        draw.WarnLine(a, b, 0.08f * world.ViewScale, boss.Ink, 0f);
+                        draw.Line(a, b, 0.08f * world.ViewScale, boss.Ink.WithAlpha(0.75f), true);
                     }
                     yield return null;
                 }
@@ -46,7 +46,7 @@ namespace CellGame
                     for (int i = 0; i < lines; i++)
                     {
                         var (a, b) = Ray(body, angle + Fan(i));
-                        draw.WarnLine(a, b, w * 0.9f, boss.Ink, t / lockTime);
+                        draw.WarnLine(a, b, w, boss.Ink, t / lockTime);
                     }
                     yield return null;
                 }

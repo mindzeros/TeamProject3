@@ -17,7 +17,7 @@ MonoBehaviour:
   displayName: "\uC9C4\uD55C \uBC30\uC591\uC561"
   scene: Meta.Growth
   icon: {fileID: 21300000, guid: 099008d6da5484b45a252f455a9c77d4, type: 3}
-  place: {x: -54, y: -95}
+  place: {x: -81, y: -113}
   requires:
   - {fileID: 11400000, guid: 528e0b5e739247c12ca65db42012163a, type: 2}
   cost: 160

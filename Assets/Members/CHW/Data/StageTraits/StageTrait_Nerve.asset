@@ -15,6 +15,7 @@ MonoBehaviour:
   isPlaceholder: 0
   displayName: "\uC2E0\uACBD \uBC88\uAC1C"
   icon: {fileID: 21300000, guid: f517aa1b928f872409cf6d1b62352ba6, type: 3}
+  description: "{interval}\uCD08\uB9C8\uB2E4 \uBC88\uAC1C {lines}\uC904\n\uB9DE\uC73C\uBA74 \uD06C\uAE30 -{hurtPercent}%"
   interval: 5
   warning: 1.2
   lines: {x: 2, y: 4}

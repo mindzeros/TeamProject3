@@ -41,17 +41,24 @@ namespace CellGame
         /// <summary>왼쪽 위를 0으로 본 자리 (도트, 아래가 +y).</summary>
         public Vector2 At => new Vector2(Sac.Rect.anchoredPosition.x, -Sac.Rect.anchoredPosition.y);
         public bool Inside { get; private set; }
+        /// <summary>아직 연구에서 열지 않은 시작 노드.</summary>
+        public bool Locked { get; private set; }
 
-        public void BindStart(TechTreeData tech, RunState run, bool can, Vector2 half, Action<NodePrey> click)
+        /// <param name="locked">연구에서 열기 전이면 누구인지 짐작만 되게 어둡게 하고, 수치 대신 여는 곳을 적는다</param>
+        public void BindStart(TechTreeData tech, RunState run, bool can, bool locked, Vector2 half, Action<NodePrey> click)
         {
+            Locked = locked;
+            can &= !locked;
             Tech = tech;
             Pick = null;
             _click = click;
             Sac.Show(half, Grade.C, transform.GetSiblingIndex() * 2.1f);
             picture.Show(tech.look, sceneRadius - 3f);
-            Write(tech.displayName, "", can, half.x * 2f - 26f, 20f);
+            picture.Look = locked ? PreyPicture.Mood.Asleep : PreyPicture.Mood.Plain;
+            Write(tech.displayName, locked ? "연구에서 해금" : "", can, half.x * 2f - 26f, 24f);
             picture.Rect.anchoredPosition = new Vector2(0f, sceneUp + 6f);
-            ShowFigures(tech, can);
+            ShowFigures(locked ? null : tech, can, half.x - 10f);
+            if (locked) { ShowMatch(null); return; }
             var list = run.dna.FindAll(d => d.recommended == tech.type);
             list.Sort((a, b) => b.grade.CompareTo(a.grade));
             ShowMatch(list);
@@ -59,13 +66,15 @@ namespace CellGame
 
         public void BindNode(NodePick pick, TechTreeData tech, bool can, Vector2 half, Action<NodePrey> click)
         {
+            Locked = false;
             Tech = tech;
             Pick = pick;
             _click = click;
             Sac.Show(half, NodePick.Look, transform.GetSiblingIndex() * 2.1f);
             picture.Show(pick, tech, sceneRadius);
+            picture.Look = PreyPicture.Mood.Plain;
             Write(pick.Title, StatText.Describe(pick.node.description, pick.stats), can, Sac.Half.x * 2f - 30f, 5f);
-            ShowFigures(null, can);
+            ShowFigures(null, can, 0f);
             ShowMatch(null);
         }
 
@@ -101,10 +110,12 @@ namespace CellGame
             effectText.rectTransform.sizeDelta = new Vector2(width, lines * 15f);
         }
 
-        void ShowFigures(TechTreeData tech, bool can)
+        /// <param name="reach">막 가운데에서 글이 닿아도 되는 데까지의 거리</param>
+        void ShowFigures(TechTreeData tech, bool can, float reach)
         {
             var player = CellWorld.Instance.Player;
             var config = GameFlow.Instance.Database.config;
+            float edge = 54f;
             for (int i = 0; i < rowNames.Length; i++)
             {
                 bool on = tech != null && i < tech.figures.Count;
@@ -114,6 +125,14 @@ namespace CellGame
                 rowNames[i].color = Palette.Dots[can ? 5 : 4];
                 rowValues[i].text = tech.ValueOf(tech.figures[i], config, player.Cells.Count > 0 ? player.TotalSize : config.startSize);
                 rowValues[i].color = Palette.Dots[!can ? 4 : tech.figures[i].loss ? 11 : 18];
+                edge = Mathf.Max(edge, Mathf.Ceil((DotText.WidthOf(rowNames[i], rowNames[i].text) + DotText.WidthOf(rowValues[i], rowValues[i].text)) * 0.5f) + 4f);
+            }
+            // 이름과 값이 맞닿을 만큼 길면 줄을 양옆으로 넓힌다
+            edge = Mathf.Min(edge, reach);
+            for (int i = 0; tech != null && i < rowNames.Length; i++)
+            {
+                rowNames[i].rectTransform.anchoredPosition = new Vector2(-edge, rowNames[i].rectTransform.anchoredPosition.y);
+                rowValues[i].rectTransform.anchoredPosition = new Vector2(edge, rowValues[i].rectTransform.anchoredPosition.y);
             }
         }
 

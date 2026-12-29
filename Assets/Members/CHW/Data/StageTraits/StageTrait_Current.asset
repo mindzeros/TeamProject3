@@ -15,6 +15,7 @@ MonoBehaviour:
   isPlaceholder: 0
   displayName: "\uAFC8\uD2C0\uC6B4\uB3D9"
   icon: {fileID: 21300000, guid: bcd913e6e699e8242998d85bd72afb3a, type: 3}
+  description: "\uBB3C\uACB0\uC774 \uBAA8\uB450\uB97C \uB5A0\uBBFC\uB2E4\n{turnEvery}\uCD08\uB9C8\uB2E4 \uBC29\uD5A5\uC774 \uBC14\uB010\uB2E4"
   speed: 2.3
   turnEvery: 7
   wave: 2.4

@@ -51,7 +51,7 @@ namespace CellGame
                     {
                         if (!users[i].Alive) continue;
                         Vector2 a = users[i].Position;
-                        WorldDraw.Instance.WarnRush(a, a + dirs[i] * far[i], users[i].Radius * hitShare, boss.Ink, t / warn);
+                        WorldDraw.Instance.WarnLine(a, a + dirs[i] * far[i], users[i].Radius * 2f * hitShare, boss.Ink, t / warn);
                     }
                     yield return null;
                 }

@@ -15,7 +15,7 @@ MonoBehaviour:
   isPlaceholder: 0
   type: 0
   displayName: "\uACF5\uC6A9 \uBCC0\uC774"
-  description: 
+  figures: []
   look: {fileID: 0}
   color: {r: 1, g: 1, b: 1, a: 1}
   baseStats: []
@@ -125,7 +125,7 @@ MonoBehaviour:
       value: 6
   - id: c_pulse
     displayName: "\uAE68\uC5B4\uB09C \uD575"
-    description: "DNA\uC758 \uD2B9\uC218 \uB2A5\uB825\uC774 \uC138\uC9C4\uB2E4"
+    description: 
     icon: {fileID: 21300000, guid: 5fc8cd605d459d54f9ba14ca588ea6a6, type: 3}
     only: 0
     weight: 1

@@ -24,6 +24,9 @@ namespace CellGame
         [Tooltip("위에서 커진 피해가 한 방에 깎을 수 있는 최대치: 지금 크기의 %. 100보다 작으면 아무리 뒤쪽 맵이라도 한 방에 죽지는 않는다")] public float hitMaxPercent = 50f;
         [Tooltip("먹어서 커지거나 되찾는 양 (%). 100이면 그대로")] public float growth = 100f;
 
+        /// <summary>필드에서 이만큼(%) 다치게 하는 것에 맞았을 때 실제로 잃는 양 (%). 피해 감소는 넣지 않은 값이다.</summary>
+        public float HurtOf(float percent) => Mathf.Max(percent, Mathf.Min(percent * (1f + damage / 100f), hitMaxPercent));
+
         [Header("탄")]
         [Tooltip("적과 보스의 탄이 빨라지는 정도 (%)")] public float bulletSpeed;
         [Tooltip("보스가 한 번에 쏘는 탄이 많아지는 정도 (%)")] public float bossBullets;
@@ -163,8 +166,8 @@ namespace CellGame
         [Tooltip("시작할 때 뽑는 횟수")] public int startPulls = 5;
         [Tooltip("라운드 하나를 버틸 때마다 받는 뽑기권. 보스전은 맵의 클리어 뽑기권을 따로 받는다")] public int ticketsPerRound = 1;
 
-        [Header("합성 (DNA를 녹여 뽑기권 만들기)")]
-        [Tooltip("이 등급의 DNA만 넣을 수 있다")] public Grade fuseGrade = Grade.C;
+        [Header("합성 (같은 등급의 DNA를 녹여 뽑기권 만들기)")]
+        [Tooltip("녹인 등급마다 나오는 뽑기권. 위에서부터 C, B, A를 녹였을 때다. 적힌 등급 이상만 나오는 뽑기권이 된다. 줄이 없는 등급은 녹일 수 없다")] public Grade[] fuseTickets = { Grade.C, Grade.B, Grade.S };
         [Tooltip("뽑기권 한 장에 들어가는 DNA 수. 화면의 칸이 둘이라서 1이나 2만 된다")] [Range(1, 2)] public int fuseCost = 2;
 
         [Header("성장 노드의 선택지")]
@@ -223,6 +226,10 @@ namespace CellGame
 
         public int TicketCostAt(int owned) => ticketCost + ticketCostIncrease * owned;
 
+        public bool CanFuse(Grade grade) => (int)grade < fuseTickets.Length;
+        /// <summary>이 등급을 녹이면 나오는 뽑기권이 보장하는 가장 낮은 등급.</summary>
+        public Grade TicketFrom(Grade grade) => fuseTickets[(int)grade];
+
         public float SizeOf(float radius) => radius * radius / (radiusScale * radiusScale);
         public float RadiusOf(float size) => radiusScale * Mathf.Sqrt(Mathf.Max(0f, size));
 
@@ -247,8 +254,9 @@ namespace CellGame
             }
         }
 
-        /// <param name="hasS">이미 S급을 가졌으면 S급은 더 나오지 않는다</param>
-        public Grade RollGrade(float luck, bool hasS) => Roll(weightC, weightB, weightA * luck, hasS ? 0f : weightS * luck);
+        /// <param name="floor">이보다 낮은 등급은 나오지 않는다. 남은 등급끼리의 비율은 그대로다</param>
+        public Grade RollGrade(float luck, Grade floor) =>
+            Roll(floor > Grade.C ? 0f : weightC, floor > Grade.B ? 0f : weightB, floor > Grade.A ? 0f : weightA * luck, weightS * luck);
         static Grade Roll(float c, float b, float a, float s)
         {
             float roll = UnityEngine.Random.value * (c + b + a + s);

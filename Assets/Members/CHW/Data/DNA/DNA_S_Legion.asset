@@ -23,9 +23,6 @@ MonoBehaviour:
   inGacha: 1
   weight: 2
   scene: Zombie.army
-  stats:
-  - stat: 12
-    mode: 1
-    value: -25
+  stats: []
   abilities:
   - {fileID: 11400000, guid: 0a2bfc20d4e5b13469dd8d936a8e8813, type: 2}

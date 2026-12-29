@@ -17,7 +17,7 @@ MonoBehaviour:
   displayName: "\uBE60\uB978 \uBD84\uC11D"
   scene: Meta.Xp
   icon: {fileID: 21300000, guid: 90a34c31f9ac10843b8cbaf8606c5f83, type: 3}
-  place: {x: -115, y: -28}
+  place: {x: -119, y: -38}
   requires:
   - {fileID: 11400000, guid: 64a526586dab6fe127f7dcb2b78519ff, type: 2}
   cost: 90

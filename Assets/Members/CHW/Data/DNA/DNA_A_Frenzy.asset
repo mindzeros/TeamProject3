@@ -15,7 +15,7 @@ MonoBehaviour:
   isPlaceholder: 0
   displayName: "\uAD11\uB780 \uC778\uC790"
   grade: 2
-  description: "\uAD11\uB780 \uC911 \uD070 \uC801\uB3C4 \uBA3C\uC800 \uB72F\uB294\uB2E4\n\uAD11\uB780 \uD53C\uD574 +{s0}%, \uC2DC\uAC04 +{s1}\uCD08"
+  description: "\uAC13 \uB098\uB25C \uC138\uD3EC\uC758 \uD53C\uD574\uAC00 {s1}\uCD08 \uB354 \uC624\uB798, {s0}% \uB354 \uC138\uC9C4\uB2E4"
   icon: {fileID: 21300000, guid: df181989771732743b1eba29f3cfbcd2, type: 3}
   recommended: 3
   only: 3
@@ -29,8 +29,5 @@ MonoBehaviour:
     value: 120
   - stat: 89
     mode: 0
-    value: 4
-  - stat: 104
-    mode: 0
-    value: 1
+    value: 3
   abilities: []

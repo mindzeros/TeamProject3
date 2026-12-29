@@ -16,17 +16,20 @@ namespace CellGame
 
         /// <summary>뽑기권. 맵에 떨어져 있는 것과 같은 생김새다.</summary>
         /// <param name="used">다 쓴 자리는 테두리만 남는다</param>
-        public static void Ticket(DotCanvas c, float x, float y, bool used = false)
+        /// <param name="floor">이 등급 이상만 나오는 뽑기권. 등급의 색을 띠고, DNA 대신 "B+"나 "S"가 찍힌다</param>
+        public static void Ticket(DotCanvas c, float x, float y, bool used = false, Grade floor = Grade.C)
         {
+            int[] paper = Papers[(int)floor];
             int l = Mathf.RoundToInt(x) - 10, t = Mathf.RoundToInt(y) - 6;
             for (int j = -1; j <= 12; j++)
                 for (int i = -1; i <= 21; i++)
                 {
                     if (!Inside(i, j, 1)) continue;
                     bool body = Inside(i, j, 0);
-                    c.Px(l + i, t + j, !body ? 0 : used ? 2 : j < 2 ? 18 : j > 9 ? 16 : 17);
+                    c.Px(l + i, t + j, !body ? 0 : used ? 2 : paper[j < 2 ? 0 : j > 9 ? 2 : 1]);
                 }
             if (used) return;
+            if (floor != Grade.C) { Stamp(c, l + 10, t + 2, floor); return; }
             // 두 가닥이 꼬인 DNA
             for (int j = 2; j <= 9; j++)
             {
@@ -35,6 +38,29 @@ namespace CellGame
                 c.Px(l + 10 - Mathf.RoundToInt(a), t + j, 9);
                 if (j % 2 == 1) for (int i = -Mathf.RoundToInt(Mathf.Abs(a)) + 1; i < Mathf.RoundToInt(Mathf.Abs(a)); i++) c.Px(l + 10 + i, t + j, 15);
             }
+        }
+
+        /// <summary>등급마다의 종이 색. 위, 가운데, 아래.</summary>
+        static readonly int[][] Papers = { new[] { 18, 17, 16 }, new[] { 33, 32, 31 }, new[] { 43, 42, 41 }, new[] { 7, 18, 17 } };
+        static readonly string[][] Letters =
+        {
+            null,
+            new[] { "1111.", "1...1", "1...1", "1111.", "1...1", "1...1", "1111." },
+            new[] { ".111.", "1...1", "1...1", "11111", "1...1", "1...1", "1...1" },
+            new[] { ".1111", "1....", "1....", ".111.", "....1", "....1", "1111." },
+        };
+
+        /// <summary>뽑기권 가운데에 찍는 등급 글자. 더 높은 등급도 나올 수 있으면 +가 붙는다.</summary>
+        static void Stamp(DotCanvas c, int x, int top, Grade floor)
+        {
+            string[] letter = Letters[(int)floor];
+            bool plus = floor < Grade.S;
+            int left = x - (plus ? 4 : 2);
+            for (int j = 0; j < letter.Length; j++)
+                for (int i = 0; i < letter[j].Length; i++)
+                    if (letter[j][i] == '1') c.Px(left + i, top + j, 0);
+            if (!plus) return;
+            for (int k = -1; k <= 1; k++) { c.Px(left + 7 + k, top + 3, 0); c.Px(left + 7, top + 3 + k, 0); }
         }
 
         static bool Inside(int i, int j, int grow)
@@ -99,6 +125,20 @@ namespace CellGame
                 c.Line(x - 4f * s, y + 5f * s, x + 1f * s, y - 1f * s, 27, 4.4f * s);
                 c.Line(x - 4.6f * s, y + 3.6f * s, x + 1f * s, y - 3.6f * s, 7, 1f);
                 c.Line(x + 2f * s, y - 8f * s, x + 7f * s, y - 4f * s, 5, 2.4f * s);
+            }
+        }
+
+        /// <summary>위험도. 찬 이빨이 많을수록 위험하다.</summary>
+        /// <param name="x">첫 이빨의 가운데</param>
+        public static void Danger(DotCanvas c, float x, float y, int level, int total = 5, float gap = 12f)
+        {
+            for (int i = 0; i < total; i++)
+            {
+                float u = x + i * gap;
+                bool on = i < level;
+                c.Tri(u - 6f, y - 6f, u + 6f, y - 6f, u, y + 8f, 0);
+                c.Tri(u - 4f, y - 5f, u + 4f, y - 5f, u, y + 5f, on ? 10 : 2);
+                if (on) c.Tri(u - 4f, y - 5f, u, y - 5f, u, y + 5f, 11);
             }
         }
 

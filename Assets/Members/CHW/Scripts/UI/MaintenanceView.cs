@@ -40,7 +40,7 @@ namespace CellGame
             me.Refresh();
             techPage.Forget();
             // 막 뽑은 DNA를 보고 시작 노드를 고르게, 할 일이 있는 쪽을 먼저 연다
-            OpenTab(Run.nodePoints > 0 || Run.tickets == 0);
+            OpenTab(Run.nodePoints > 0 || Run.Tickets == 0);
         }
 
         public void RefusePoints() => pointText.Refuse();
@@ -87,13 +87,15 @@ namespace CellGame
             growthTab.Quiet = !_growth;
             dnaTab.Chosen = !_growth;
             dnaTab.Quiet = _growth;
+            // DNA 쪽을 열고 나면 그 안의 뽑기 버튼이 이어서 알린다
+            dnaTab.Alert = _growth && Run.Tickets > 0;
             Count(pointText, Run.nodePoints, _growth);
-            Count(ticketText, Run.tickets, !_growth);
+            Count(ticketText, Run.Tickets, !_growth);
 
             fightButton.Label.text = GameFlow.Instance.State == GameState.Preparing ? "맵 고르기" : "전투";
             fightButton.Dead = Run.tech == null;
             // 아직 고를 것이 남아 있으면 나가는 버튼이 먼저 눈에 띄지 않게 한다
-            fightButton.Quiet = _growth ? Run.nodePoints > 0 : Run.tickets > 0;
+            fightButton.Quiet = _growth ? Run.nodePoints > 0 : Run.Tickets > 0;
         }
 
         /// <param name="full">밝게 찬 버튼 위라서 글자가 어두워야 한다</param>

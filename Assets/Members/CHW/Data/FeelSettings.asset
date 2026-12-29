@@ -20,6 +20,7 @@ MonoBehaviour:
   particleScale: 1
   comboPitchStep: 0.06
   comboWindow: 1.1
+  splitDeath: 0.2
   menuMusic: {fileID: 8300000, guid: 5d235ea56a2e3ea4ebb4c341c8590e19, type: 3}
   battleMusic: {fileID: 8300000, guid: 36e1f1566dd36fe4ababc7e0d3c15cf0, type: 3}
   bossMusic: {fileID: 8300000, guid: bcd5fe4bcb69f9d47bec135f0a111643, type: 3}

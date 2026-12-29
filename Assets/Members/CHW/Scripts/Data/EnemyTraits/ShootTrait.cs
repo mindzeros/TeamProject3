@@ -49,7 +49,7 @@ namespace CellGame
             if (m.step == 0 && before > Windup && m.timer <= Windup)
             {
                 if (distance - target.Radius - enemy.Radius > range) { m.timer = Windup + 0.3f; return; }
-                enemy.Visual.Flash(color, Windup);
+                enemy.Visual.Signal(color, Windup);
                 enemy.Visual.Punch(0.3f);
             }
             if (m.timer > 0f) return;

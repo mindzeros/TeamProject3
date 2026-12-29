@@ -17,7 +17,7 @@ MonoBehaviour:
   displayName: "\uD1B5\uD1B5\uD55C \uC138\uD3EC"
   scene: Meta.StartSize
   icon: {fileID: 21300000, guid: 8d2c0a29db5d1da40a3a60dc94f637b1, type: 3}
-  place: {x: 45, y: -29}
+  place: {x: 32, y: -31}
   requires:
   - {fileID: 11400000, guid: 63cc762adf5d6e990ab96bc9afc2ec41, type: 2}
   cost: 45

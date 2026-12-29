@@ -32,6 +32,7 @@ namespace CellGame
                     if (boss.Leader == null) yield break;
                     yield return move.Run(boss);
                     foreach (var b in boss.Bodies) { b.Scripted = b.Ghost = b.Rolling = false; b.Visual.SetAlpha(1f); }
+                    boss.HideTelegraphs();
                     yield return new Pause(boss.Quick(0.35f));
                 }
             }
