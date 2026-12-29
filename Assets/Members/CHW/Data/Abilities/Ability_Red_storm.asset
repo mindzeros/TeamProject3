@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: Ability_Red_storm
   m_EditorClassIdentifier: Assembly-CSharp::CellGame.AutoThrowAbility
   isPlaceholder: 0
-  interval: 1.1
-  onlyBiggest: 0
+  interval: 1
+  onlyBiggest: 1
   trigger: 0
   chance: 100
   cooldown: 0
   atTarget: 0
   range: 14
-  powerPercent: 70
-  ring: 9
+  powerPercent: 150
+  ring: 8

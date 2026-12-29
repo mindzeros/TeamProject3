@@ -20,7 +20,7 @@ MonoBehaviour:
   requires:
   - {fileID: 11400000, guid: 20eb38219cb8fec48915e89511b450ff, type: 2}
   color: {r: 0.60784316, g: 0.8862745, b: 0.2901961, a: 1}
-  maxLevel: 3
+  maxLevel: 4
   firstCost: 70
   costIncrease: 50
   stats:

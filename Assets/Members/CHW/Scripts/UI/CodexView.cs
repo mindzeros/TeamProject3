@@ -6,35 +6,33 @@ namespace CellGame
 {
     /// <summary>
     /// 도감. 메인 화면과 설정창에서 연다. "DNA"에는 모든 DNA가 등급 순으로,
-    /// "성장"에는 시작 노드마다 갈림길이 왼쪽에서 오른쪽으로 놓인다. 노드에 마우스를 올리면 그다음에 고를 수 있는 노드가 밝아진다.
+    /// "성장"에는 시작 노드마다 고를 수 있는 수치 강화가 차례대로 놓인다.
     /// </summary>
     public class CodexView : UiScreen
     {
+        [SerializeField] TissueGraphic tissue;
+
         [Header("쪽 넘기기")]
-        [SerializeField] Button dnaTab;
-        [SerializeField] Button growthTab;
+        [SerializeField] FleshButton dnaTab;
+        [SerializeField] FleshButton growthTab;
         [SerializeField] Button closeButton;
         [SerializeField] GameObject dnaPage;
         [SerializeField] GameObject growthPage;
 
         [Header("DNA")]
         [SerializeField] ScrollRect dnaScroll;
-        [SerializeField] DnaCard dnaPrefab;
+        [SerializeField] DnaPrey dnaPrefab;
 
         [Header("성장")]
-        [SerializeField] RectTransform techRoot;
-        [SerializeField] CodexTech techPrefab;
+        [Tooltip("시작 노드 다섯 자리. 마지막은 공용 변이다")] [SerializeField] PreySlot[] techSlots;
         [SerializeField] ScrollRect nodeScroll;
         [SerializeField] CodexNode nodePrefab;
-        [SerializeField] Image linePrefab;
-        [Tooltip("노드 사이 간격")] [SerializeField] Vector2 nodeGap = new Vector2(5f, 4f);
-        [Tooltip("큰 갈래 사이 간격")] [SerializeField] float branchGap = 13f;
+        [Tooltip("노드 사이 간격")] [SerializeField] Vector2 nodeGap = new Vector2(12f, 6f);
         [SerializeField] int columns = 5;
 
-        readonly List<DnaCard> _dnas = new List<DnaCard>();
-        readonly List<CodexTech> _techs = new List<CodexTech>();
+        readonly List<DnaPrey> _dnas = new List<DnaPrey>();
+        readonly List<TechTreeData> _techs = new List<TechTreeData>();
         readonly List<CodexNode> _nodes = new List<CodexNode>();
-        readonly List<Image> _lines = new List<Image>();
         int _used;
 
         GameDatabase Db => GameFlow.Instance.Database;
@@ -42,26 +40,27 @@ namespace CellGame
         protected override void Awake()
         {
             base.Awake();
-            dnaTab.onClick.AddListener(() => OpenTab(true));
-            growthTab.onClick.AddListener(() => OpenTab(false));
+            dnaTab.GetComponent<Button>().onClick.AddListener(() => OpenTab(true));
+            growthTab.GetComponent<Button>().onClick.AddListener(() => OpenTab(false));
             closeButton.onClick.AddListener(Hide);
         }
 
         protected override void OnShow()
         {
+            tissue.Show(GameFlow.Instance.Stage != null ? GameFlow.Instance.Stage : Db.stages[0]);
             if (_dnas.Count == 0) Build();
             OpenTab(true);
             // 판 도중에 열면 지금 고른 시작 노드부터 보여 준다
             var run = GameFlow.Instance.Run;
-            Select(run != null && run.tech != null ? run.tech : _techs[0].Tech);
+            Select(run != null && run.tech != null ? run.tech : _techs[0]);
         }
 
         void OpenTab(bool dna)
         {
             dnaPage.SetActive(dna);
             growthPage.SetActive(!dna);
-            dnaTab.image.color = dna ? Palette.Paper : Palette.PaperDark;
-            growthTab.image.color = dna ? Palette.PaperDark : Palette.Paper;
+            dnaTab.Chosen = growthTab.Quiet = dna;
+            growthTab.Chosen = dnaTab.Quiet = !dna;
         }
 
         void Build()
@@ -70,19 +69,24 @@ namespace CellGame
             list.Sort((a, b) => a.grade != b.grade ? b.grade.CompareTo(a.grade) : string.CompareOrdinal(a.name, b.name));
             foreach (var dna in list)
             {
-                var card = Instantiate(dnaPrefab, dnaScroll.content);
-                card.Bind(dna, 0, false, null);
-                _dnas.Add(card);
+                var row = Instantiate(dnaPrefab, dnaScroll.content);
+                row.Bind(dna);
+                _dnas.Add(row);
             }
+            DnaPrey.LayOut(_dnas, _dnas.Count, dnaScroll, 3, false);
 
-            var techs = Db.StartNodes();
+            _techs.AddRange(Db.StartNodes());
             var common = Db.Tech(TechType.None);
-            if (common != null) techs.Add(common);
-            foreach (var tech in techs)
+            if (common != null) _techs.Add(common);
+            for (int i = 0; i < techSlots.Length; i++)
             {
-                var tab = Instantiate(techPrefab, techRoot);
-                tab.Bind(tech, Select);
-                _techs.Add(tab);
+                techSlots[i].gameObject.SetActive(i < _techs.Count);
+                if (i >= _techs.Count) continue;
+                var tech = _techs[i];
+                if (tech.look != null) techSlots[i].Picture.Show(tech.look, 14f);
+                else techSlots[i].Picture.Show("Meta.Point", null, Grade.C, 14f);
+                techSlots[i].Label.text = tech.displayName;
+                techSlots[i].OnClick(() => { Feel.Instance.Ui(FeelEvent.UiClick); Select(tech); });
             }
         }
 
@@ -90,86 +94,34 @@ namespace CellGame
 
         void Select(TechTreeData tech)
         {
-            foreach (var t in _techs) t.SetSelected(t.Tech == tech);
+            for (int i = 0; i < techSlots.Length && i < _techs.Count; i++) techSlots[i].Chosen = _techs[i] == tech;
             _used = 0;
-            int lines = 0;
             float y = 0f;
-            Vector2 size = nodePrefab.Rect.sizeDelta;
 
-            if (tech.first.Count == 0)
+            // 한 줄의 높이는 그 줄에서 효과가 가장 긴 노드를 따른다
+            for (int i = 0; i < tech.nodes.Count; i += columns)
             {
-                // 갈림길이 없는 공용 변이는 차례대로 늘어놓는다
-                for (int i = 0; i < tech.nodes.Count; i++) Place(tech, tech.nodes[i], i % columns, i / columns * (size.y + nodeGap.y));
-                y = Mathf.Ceil(tech.nodes.Count / (float)columns) * (size.y + nodeGap.y) - nodeGap.y;
-            }
-            for (int f = 0; f < tech.first.Count; f++)
-            {
-                if (f > 0)
-                {
-                    while (_lines.Count <= lines) _lines.Add(Instantiate(linePrefab, nodeScroll.content));
-                    var r = _lines[lines++].rectTransform;
-                    r.anchorMin = new Vector2(0f, 1f);
-                    r.anchorMax = Vector2.one;
-                    r.sizeDelta = new Vector2(0f, 1f);
-                    r.anchoredPosition = new Vector2(0f, -Mathf.Round(y + branchGap * 0.5f));
-                    y += branchGap;
-                }
-                var steps = Steps(tech, tech.first[f]);
-                int tallest = 0;
-                foreach (var step in steps) tallest = Mathf.Max(tallest, step.Count);
-                float height = tallest * (size.y + nodeGap.y) - nodeGap.y;
-                for (int x = 0; x < steps.Count; x++)
-                {
-                    float top = y + (height - (steps[x].Count * (size.y + nodeGap.y) - nodeGap.y)) * 0.5f;
-                    for (int i = 0; i < steps[x].Count; i++) Place(tech, steps[x][i], x, top + i * (size.y + nodeGap.y));
-                }
-                y += height;
+                float tall = 0f;
+                for (int x = 0; x < columns && i + x < tech.nodes.Count; x++) tall = Mathf.Max(tall, Place(tech, tech.nodes[i + x], x, y));
+                y += tall + nodeGap.y;
             }
 
             for (int i = _used; i < _nodes.Count; i++) _nodes[i].gameObject.SetActive(false);
-            for (int i = 0; i < _lines.Count; i++) { _lines[i].gameObject.SetActive(i < lines); _lines[i].color = Palette.PaperDark; }
             nodeScroll.content.sizeDelta = new Vector2(nodeScroll.content.sizeDelta.x, y + 6f);
             nodeScroll.StopMovement();
             nodeScroll.verticalNormalizedPosition = 1f;
         }
 
-        /// <summary>첫 노드에서 몇 번째에 고르게 되는지에 따라 나눈다.</summary>
-        static List<List<TechNode>> Steps(TechTreeData tech, string first)
-        {
-            var steps = new List<List<TechNode>>();
-            var seen = new HashSet<string> { first };
-            var now = new List<string> { first };
-            while (now.Count > 0)
-            {
-                var step = new List<TechNode>();
-                var next = new List<string>();
-                foreach (string id in now)
-                {
-                    var node = tech.Find(id);
-                    if (node == null) continue;
-                    step.Add(node);
-                    foreach (string n in node.next) if (seen.Add(n)) next.Add(n);
-                }
-                if (step.Count > 0) steps.Add(step);
-                now = next;
-            }
-            return steps;
-        }
-
-        void Place(TechTreeData tech, TechNode node, int column, float top)
+        /// <summary>노드 하나를 놓고 그 높이를 돌려준다.</summary>
+        float Place(TechTreeData tech, TechNode node, int column, float top)
         {
             if (_used == _nodes.Count) _nodes.Add(Instantiate(nodePrefab, nodeScroll.content));
-            var card = _nodes[_used++];
+            var row = _nodes[_used++];
             var only = node.only != TechType.None ? Db.Tech(node.only) : null;
-            card.gameObject.SetActive(true);
-            card.Bind(node, tech.type == TechType.None ? Palette.PaperShade : tech.color, only != null ? only.look : null, Follow);
-            card.Rect.anchoredPosition = new Vector2(column * (card.Rect.sizeDelta.x + nodeGap.x), -Mathf.Round(top + 3f));
-        }
-
-        /// <summary>이 노드를 고르면 다음에 나오는 노드들을 밝힌다.</summary>
-        void Follow(CodexNode from, bool on)
-        {
-            for (int i = 0; i < _used; i++) _nodes[i].Light(on && from.Node.next.Contains(_nodes[i].Node.id));
+            row.gameObject.SetActive(true);
+            row.Bind(node, tech.type == TechType.None ? null : tech, only != null ? only.look : null);
+            row.Rect.anchoredPosition = new Vector2(column * (row.Rect.sizeDelta.x + nodeGap.x), -Mathf.Round(top + 3f));
+            return row.Height;
         }
     }
 }

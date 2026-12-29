@@ -15,5 +15,5 @@ MonoBehaviour:
   isPlaceholder: 0
   interval: 0
   onlyBiggest: 0
-  maxPercent: 150
+  maxPercent: 250
   fullSpeed: 22

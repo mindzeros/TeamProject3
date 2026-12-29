@@ -22,7 +22,7 @@ MonoBehaviour:
   radius: 3
   addCellRadius: 1
   damage: 5
-  ownPercent: 14
+  ownPercent: 35
   amountPercent: 0
   push: 9
   slowPercent: 0

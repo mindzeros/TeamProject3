@@ -16,18 +16,23 @@ MonoBehaviour:
   shakeScale: 1
   shakeMaxDots: 9
   hitStopScale: 1
+  hitStopRest: 0.7
   particleScale: 1
   comboPitchStep: 0.06
   comboWindow: 1.1
   menuMusic: {fileID: 8300000, guid: 5d235ea56a2e3ea4ebb4c341c8590e19, type: 3}
   battleMusic: {fileID: 8300000, guid: 36e1f1566dd36fe4ababc7e0d3c15cf0, type: 3}
   bossMusic: {fileID: 8300000, guid: bcd5fe4bcb69f9d47bec135f0a111643, type: 3}
+  bossLoopEnd: 125.1
+  gachaMusic: {fileID: 8300000, guid: 195df495c29e9549be35b25053b7fb9b, type: 3}
   entries:
   - when: 0
     clip: {fileID: 8300000, guid: 852ca11e8cd8f314c91c8469586d19d4, type: 3}
     volume: 0.22
     pitch: 1
     pitchRandom: 0.05
+    skip: 0.16
+    length: 0
     shake: 0
     hitStop: 0
     zoom: 0
@@ -41,8 +46,10 @@ MonoBehaviour:
     volume: 0.5
     pitch: 1
     pitchRandom: 0.09
+    skip: 0.1
+    length: 0
     shake: 0.1
-    hitStop: 18
+    hitStop: 0
     zoom: 0
     flash: 0
     particles: 7
@@ -54,8 +61,10 @@ MonoBehaviour:
     volume: 0.62
     pitch: 1
     pitchRandom: 0.03
+    skip: 0.15
+    length: 0
     shake: 0.2
-    hitStop: 40
+    hitStop: 30
     zoom: 0.01
     flash: 0
     particles: 12
@@ -67,8 +76,10 @@ MonoBehaviour:
     volume: 0.5
     pitch: 1
     pitchRandom: 0.08
+    skip: 0.12
+    length: 0
     shake: 0.16
-    hitStop: 26
+    hitStop: 0
     zoom: 0
     flash: 0
     particles: 8
@@ -80,8 +91,10 @@ MonoBehaviour:
     volume: 0.62
     pitch: 1
     pitchRandom: 0.07
+    skip: 0
+    length: 0
     shake: 0.34
-    hitStop: 45
+    hitStop: 30
     zoom: -0.008
     flash: 0
     particles: 9
@@ -93,8 +106,10 @@ MonoBehaviour:
     volume: 0.8
     pitch: 1
     pitchRandom: 0.04
+    skip: 0
+    length: 0
     shake: 0.6
-    hitStop: 130
+    hitStop: 80
     zoom: 0.05
     flash: 0.22
     particles: 26
@@ -106,6 +121,8 @@ MonoBehaviour:
     volume: 0.5
     pitch: 1
     pitchRandom: 0.06
+    skip: 0
+    length: 0
     shake: 0.12
     hitStop: 0
     zoom: -0.014
@@ -119,8 +136,10 @@ MonoBehaviour:
     volume: 0.6
     pitch: 1
     pitchRandom: 0.05
+    skip: 0.05
+    length: 0
     shake: 0.16
-    hitStop: 25
+    hitStop: 0
     zoom: 0.008
     flash: 0
     particles: 12
@@ -132,6 +151,8 @@ MonoBehaviour:
     volume: 0.4
     pitch: 1
     pitchRandom: 0.08
+    skip: 0
+    length: 0
     shake: 0
     hitStop: 0
     zoom: 0
@@ -145,6 +166,8 @@ MonoBehaviour:
     volume: 0.5
     pitch: 1
     pitchRandom: 0.05
+    skip: 0.18
+    length: 0
     shake: 0
     hitStop: 0
     zoom: 0
@@ -158,6 +181,8 @@ MonoBehaviour:
     volume: 0.55
     pitch: 1
     pitchRandom: 0.06
+    skip: 0.2
+    length: 0
     shake: 0.1
     hitStop: 0
     zoom: -0.012
@@ -171,8 +196,10 @@ MonoBehaviour:
     volume: 0.7
     pitch: 1
     pitchRandom: 0.07
+    skip: 0
+    length: 0
     shake: 0.36
-    hitStop: 70
+    hitStop: 40
     zoom: 0.03
     flash: 0
     particles: 18
@@ -184,6 +211,8 @@ MonoBehaviour:
     volume: 0.55
     pitch: 1
     pitchRandom: 0
+    skip: 0
+    length: 0
     shake: 0
     hitStop: 0
     zoom: 0.02
@@ -197,6 +226,8 @@ MonoBehaviour:
     volume: 0.6
     pitch: 1
     pitchRandom: 0.02
+    skip: 0
+    length: 0
     shake: 0
     hitStop: 0
     zoom: 0
@@ -210,6 +241,8 @@ MonoBehaviour:
     volume: 0.45
     pitch: 1
     pitchRandom: 0.14
+    skip: 0
+    length: 0
     shake: 0.06
     hitStop: 0
     zoom: 0
@@ -223,6 +256,8 @@ MonoBehaviour:
     volume: 0.35
     pitch: 1
     pitchRandom: 0
+    skip: 0
+    length: 0
     shake: 0
     hitStop: 0
     zoom: 0
@@ -236,6 +271,8 @@ MonoBehaviour:
     volume: 0.45
     pitch: 1
     pitchRandom: 0.04
+    skip: 0.57
+    length: 0
     shake: 0
     hitStop: 0
     zoom: 0
@@ -249,6 +286,8 @@ MonoBehaviour:
     volume: 0.45
     pitch: 1
     pitchRandom: 0
+    skip: 0.07
+    length: 0
     shake: 0
     hitStop: 0
     zoom: 0
@@ -262,6 +301,8 @@ MonoBehaviour:
     volume: 0.62
     pitch: 1
     pitchRandom: 0.05
+    skip: 0.19
+    length: 0
     shake: 0.14
     hitStop: 0
     zoom: -0.03
@@ -275,8 +316,10 @@ MonoBehaviour:
     volume: 0.75
     pitch: 1
     pitchRandom: 0.06
+    skip: 0
+    length: 0
     shake: 0.4
-    hitStop: 75
+    hitStop: 50
     zoom: 0.035
     flash: 0
     particles: 20
@@ -288,6 +331,8 @@ MonoBehaviour:
     volume: 0.85
     pitch: 1
     pitchRandom: 0
+    skip: 0
+    length: 0
     shake: 0.75
     hitStop: 0
     zoom: -0.09
@@ -301,6 +346,8 @@ MonoBehaviour:
     volume: 0.34
     pitch: 1
     pitchRandom: 0.08
+    skip: 0
+    length: 0
     shake: 0.05
     hitStop: 0
     zoom: 0
@@ -314,6 +361,8 @@ MonoBehaviour:
     volume: 0.7
     pitch: 1
     pitchRandom: 0.05
+    skip: 0.06
+    length: 0
     shake: 0.32
     hitStop: 0
     zoom: -0.02
@@ -327,6 +376,8 @@ MonoBehaviour:
     volume: 0.85
     pitch: 1
     pitchRandom: 0
+    skip: 0
+    length: 0
     shake: 0.8
     hitStop: 160
     zoom: 0.07
@@ -340,6 +391,8 @@ MonoBehaviour:
     volume: 0.95
     pitch: 1
     pitchRandom: 0
+    skip: 0.055
+    length: 0
     shake: 1
     hitStop: 260
     zoom: 0.12
@@ -353,6 +406,8 @@ MonoBehaviour:
     volume: 0.55
     pitch: 1
     pitchRandom: 0.05
+    skip: 0.1
+    length: 0
     shake: 0
     hitStop: 0
     zoom: 0
@@ -366,8 +421,10 @@ MonoBehaviour:
     volume: 0.65
     pitch: 1
     pitchRandom: 0.05
+    skip: 0.71
+    length: 0
     shake: 0.32
-    hitStop: 40
+    hitStop: 25
     zoom: 0.02
     flash: 0
     particles: 22
@@ -379,6 +436,8 @@ MonoBehaviour:
     volume: 0.6
     pitch: 1
     pitchRandom: 0
+    skip: 0
+    length: 0
     shake: 0.2
     hitStop: 0
     zoom: 0
@@ -392,6 +451,8 @@ MonoBehaviour:
     volume: 0.75
     pitch: 1
     pitchRandom: 0
+    skip: 0
+    length: 0
     shake: 0
     hitStop: 0
     zoom: 0
@@ -405,6 +466,8 @@ MonoBehaviour:
     volume: 0.8
     pitch: 1
     pitchRandom: 0
+    skip: 0
+    length: 0
     shake: 0.7
     hitStop: 0
     zoom: 0
@@ -418,6 +481,8 @@ MonoBehaviour:
     volume: 0.2
     pitch: 1
     pitchRandom: 0.1
+    skip: 0
+    length: 0
     shake: 0
     hitStop: 0
     zoom: 0
@@ -431,6 +496,8 @@ MonoBehaviour:
     volume: 0.5
     pitch: 1
     pitchRandom: 0.05
+    skip: 0.06
+    length: 0
     shake: 0
     hitStop: 0
     zoom: 0
@@ -444,6 +511,8 @@ MonoBehaviour:
     volume: 0.6
     pitch: 1
     pitchRandom: 0
+    skip: 0
+    length: 0
     shake: 0
     hitStop: 0
     zoom: 0
@@ -457,6 +526,8 @@ MonoBehaviour:
     volume: 0.7
     pitch: 1
     pitchRandom: 0.03
+    skip: 0
+    length: 0
     shake: 0
     hitStop: 0
     zoom: 0
@@ -470,6 +541,8 @@ MonoBehaviour:
     volume: 0.5
     pitch: 1
     pitchRandom: 0.02
+    skip: 0
+    length: 0
     shake: 0
     hitStop: 0
     zoom: 0
@@ -483,6 +556,8 @@ MonoBehaviour:
     volume: 0.6
     pitch: 1
     pitchRandom: 0
+    skip: 0.065
+    length: 0
     shake: 0
     hitStop: 0
     zoom: 0
@@ -496,6 +571,8 @@ MonoBehaviour:
     volume: 0.75
     pitch: 1
     pitchRandom: 0
+    skip: 0
+    length: 0
     shake: 0
     hitStop: 0
     zoom: 0
@@ -509,6 +586,8 @@ MonoBehaviour:
     volume: 0.7
     pitch: 1
     pitchRandom: 0.05
+    skip: 0
+    length: 0
     shake: 0.12
     hitStop: 0
     zoom: 0
@@ -522,6 +601,8 @@ MonoBehaviour:
     volume: 1
     pitch: 1
     pitchRandom: 0
+    skip: 0.36
+    length: 0
     shake: 0.1
     hitStop: 0
     zoom: 0
@@ -535,6 +616,8 @@ MonoBehaviour:
     volume: 1
     pitch: 1
     pitchRandom: 0
+    skip: 0
+    length: 0
     shake: 0.35
     hitStop: 0
     zoom: 0
@@ -548,8 +631,10 @@ MonoBehaviour:
     volume: 0.6
     pitch: 1
     pitchRandom: 0.1
+    skip: 0
+    length: 0
     shake: 0.28
-    hitStop: 25
+    hitStop: 0
     zoom: 0.01
     flash: 0
     particles: 14
@@ -561,6 +646,8 @@ MonoBehaviour:
     volume: 0.22
     pitch: 1
     pitchRandom: 0.12
+    skip: 0
+    length: 0
     shake: 0
     hitStop: 0
     zoom: 0
@@ -574,6 +661,8 @@ MonoBehaviour:
     volume: 0.4
     pitch: 1
     pitchRandom: 0.14
+    skip: 0.13
+    length: 0
     shake: 0.06
     hitStop: 0
     zoom: 0
@@ -587,8 +676,10 @@ MonoBehaviour:
     volume: 0.95
     pitch: 1
     pitchRandom: 0.05
+    skip: 0
+    length: 0
     shake: 0.7
-    hitStop: 40
+    hitStop: 30
     zoom: 0.03
     flash: 0
     particles: 26
@@ -600,6 +691,8 @@ MonoBehaviour:
     volume: 0.5
     pitch: 1
     pitchRandom: 0
+    skip: 0.03
+    length: 0.55
     shake: 0.08
     hitStop: 0
     zoom: 0.012
@@ -613,6 +706,8 @@ MonoBehaviour:
     volume: 0.35
     pitch: 1
     pitchRandom: 0
+    skip: 0
+    length: 0
     shake: 0
     hitStop: 0
     zoom: 0
@@ -626,6 +721,8 @@ MonoBehaviour:
     volume: 0.95
     pitch: 1
     pitchRandom: 0
+    skip: 0
+    length: 0
     shake: 0.3
     hitStop: 0
     zoom: -0.05
@@ -639,6 +736,8 @@ MonoBehaviour:
     volume: 0.95
     pitch: 1
     pitchRandom: 0
+    skip: 0.05
+    length: 0
     shake: 0.85
     hitStop: 170
     zoom: 0.07
@@ -652,6 +751,8 @@ MonoBehaviour:
     volume: 0.8
     pitch: 1
     pitchRandom: 0
+    skip: 0
+    length: 0
     shake: 0.3
     hitStop: 90
     zoom: 0.05
@@ -665,6 +766,8 @@ MonoBehaviour:
     volume: 0.5
     pitch: 1
     pitchRandom: 0.08
+    skip: 0
+    length: 0
     shake: 0.06
     hitStop: 0
     zoom: 0
@@ -673,3 +776,18 @@ MonoBehaviour:
     particleSpeed: 6
     particleSize: 0.2
     ring: 1.4
+  - when: 60
+    clip: {fileID: 8300000, guid: 2b5beac955d280e4a8305549be3e22dd, type: 3}
+    volume: 0.7
+    pitch: 1.15
+    pitchRandom: 0
+    skip: 0
+    length: 0
+    shake: 0
+    hitStop: 0
+    zoom: 0
+    flash: 0
+    particles: 0
+    particleSpeed: 0
+    particleSize: 0.2
+    ring: 0

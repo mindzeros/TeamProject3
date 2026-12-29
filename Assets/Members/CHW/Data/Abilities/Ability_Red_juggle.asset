@@ -15,12 +15,12 @@ MonoBehaviour:
   isPlaceholder: 0
   interval: 0
   onlyBiggest: 0
-  count: 3
+  count: 5
   distance: 1.4
   ballRadius: 0.4
   spin: 190
   hitInterval: 0.4
   damage: 4
-  ownPercent: 10
+  ownPercent: 22
   push: 6
   look: {fileID: 11400000, guid: ee1c8ead595f57741bfd40d6eca7f25a, type: 2}

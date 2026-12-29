@@ -19,11 +19,11 @@ MonoBehaviour:
   chance: 100
   cooldown: 0
   atTarget: 1
-  radius: 3
+  radius: 3.6
   addCellRadius: 1
   damage: 4
   ownPercent: 4
-  amountPercent: 45
+  amountPercent: 100
   push: 5
   slowPercent: 0
   slowSeconds: 1

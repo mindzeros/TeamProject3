@@ -25,4 +25,4 @@ MonoBehaviour:
   stats:
   - stat: 60
     mode: 0
-    value: 8
+    value: 4

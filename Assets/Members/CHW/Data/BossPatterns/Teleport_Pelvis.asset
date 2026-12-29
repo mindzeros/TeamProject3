@@ -19,7 +19,7 @@ MonoBehaviour:
   warnTime: 0.8
   distance: 3.5
   restBetween: 0.5
-  burstCount: 12
+  burstCount: 18
   burstSpeed: 6
   bulletRadius: 0.24
   damage: 9

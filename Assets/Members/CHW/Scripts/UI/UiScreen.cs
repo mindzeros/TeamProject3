@@ -3,11 +3,11 @@ using UnityEngine;
 
 namespace CellGame
 {
-    /// <summary>모든 화면의 부모. 종이가 미끄러져 들어오듯 나타난다.</summary>
+    /// <summary>모든 화면의 부모.</summary>
     [RequireComponent(typeof(CanvasGroup))]
     public abstract class UiScreen : MonoBehaviour
     {
-        [Tooltip("들어올 때 움직이는 종이들")] [SerializeField] RectTransform[] sheets;
+        [Tooltip("들어올 때 미끄러져 들어오는 것들")] [SerializeField] RectTransform[] sheets;
         [SerializeField] Vector2 slideFrom = new Vector2(0f, -40f);
 
         CanvasGroup _group;

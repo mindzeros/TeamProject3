@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CellGame.BulletSpiralPattern
   isPlaceholder: 1
   allBodies: 0
-  arms: 5
+  arms: 4
   duration: 4
   fireInterval: 0.12
   spin: 90

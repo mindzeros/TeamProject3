@@ -14,11 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CellGame.AutoThrowAbility
   isPlaceholder: 0
   interval: 0.5
-  onlyBiggest: 0
+  onlyBiggest: 1
   trigger: 0
   chance: 100
   cooldown: 0
   atTarget: 0
   range: 13
-  powerPercent: 100
+  powerPercent: 200
   ring: 0
+  fixedCount: 2

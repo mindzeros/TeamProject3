@@ -11,6 +11,7 @@ namespace CellGame
     {
         public GameConfig config;
         public FeelSettings feel;
+        [Tooltip("능력 장면에 나오는 세포들")] public SceneCast sceneCast;
 
         [Header("아래 목록은 자동으로 채워진다")]
         public List<TechTreeData> techs = new List<TechTreeData>();
@@ -34,49 +35,50 @@ namespace CellGame
             return null;
         }
 
-        /// <summary>등급을 먼저 정하고, 그 등급 안에서 하나를 뽑는다. 비어 있는 등급은 건너뛴다.</summary>
-        /// <param name="atLeast">이 등급 이상만 나온다</param>
-        /// <param name="owned">이미 가진 DNA. 같은 등급 안에서 훨씬 덜 나온다</param>
+        /// <summary>
+        /// 등급을 먼저 정하고, 그 등급 안에서 아직 없는 것 하나를 뽑는다. 그 등급을 전부 가졌으면 바로 아래 등급에서 뽑는다.
+        /// 모든 DNA를 가졌을 때만 같은 것이 또 나온다.
+        /// </summary>
+        /// <param name="owned">이미 가진 DNA</param>
+        /// <param name="tech">고른 시작 노드. 이 세포에게 쓸모없는 DNA는 빠진다. 아직 안 골랐으면 없음</param>
         /// <param name="luck">A급 이상의 가중치에 곱하는 값</param>
-        public DnaData RollDna(DnaGrade atLeast = DnaGrade.C, HashSet<DnaData> owned = null, float luck = 1f)
+        public DnaData RollDna(List<DnaData> owned, TechType tech, float luck = 1f)
         {
-            float Chance(DnaGrade g) => config.WeightOf(g) * (g >= DnaGrade.A ? luck : 1f);
-            float total = 0f;
-            for (int g = (int)atLeast; g < 4; g++)
-                if (GradeWeight((DnaGrade)g) > 0f) total += Chance((DnaGrade)g);
-            if (total <= 0f) return null;
-
-            float roll = Random.value * total;
-            DnaGrade picked = atLeast;
-            for (int g = (int)atLeast; g < 4; g++)
+            // S급은 한 판에 하나만 나온다
+            bool hasS = owned != null && owned.Exists(d => d.grade == Grade.S);
+            var grade = config.RollGrade(luck, hasS);
+            for (int g = (int)grade; g >= 0; g--)
             {
-                if (GradeWeight((DnaGrade)g) <= 0f) continue;
-                picked = (DnaGrade)g;
-                roll -= Chance(picked);
-                if (roll <= 0f) break;
+                var found = PickFrom((Grade)g, owned, tech);
+                if (found != null) return found;
             }
-
-            float Weight(DnaData d) => d.weight * (owned != null && owned.Contains(d) ? 0.12f : 1f);
-            float sum = 0f;
-            foreach (var dna in dnas) if (dna != null && dna.inGacha && dna.grade == picked) sum += Weight(dna);
-            float inner = Random.value * sum;
-            DnaData last = null;
-            foreach (var dna in dnas)
+            for (int g = (int)grade + 1; g < (hasS ? 3 : 4); g++)
             {
-                if (dna == null || !dna.inGacha || dna.grade != picked || dna.weight <= 0f) continue;
-                last = dna;
-                inner -= Weight(dna);
-                if (inner <= 0f) break;
+                var found = PickFrom((Grade)g, owned, tech);
+                if (found != null) return found;
             }
-            return last;
+            return PickFrom(grade, null, tech);
         }
 
-        float GradeWeight(DnaGrade grade)
+        /// <summary>시작 노드를 고르기 전에는 누구에게나 쓸모 있는 것만 나온다.</summary>
+        static bool Suits(DnaData d, TechType tech) =>
+            tech == TechType.None ? d.only == TechType.None && d.uselessFor.Count == 0 : (d.only == TechType.None || d.only == tech) && !d.uselessFor.Contains(tech);
+
+        DnaData PickFrom(Grade grade, List<DnaData> owned, TechType tech)
         {
+            bool Fits(DnaData d) => d != null && d.inGacha && d.weight > 0f && d.grade == grade && Suits(d, tech) && (owned == null || !owned.Contains(d));
             float sum = 0f;
-            foreach (var dna in dnas)
-                if (dna != null && dna.inGacha && dna.grade == grade) sum += dna.weight;
-            return sum;
+            foreach (var d in dnas) if (Fits(d)) sum += d.weight;
+            float roll = Random.value * sum;
+            DnaData last = null;
+            foreach (var d in dnas)
+            {
+                if (!Fits(d)) continue;
+                last = d;
+                roll -= d.weight;
+                if (roll <= 0f) break;
+            }
+            return last;
         }
     }
 }

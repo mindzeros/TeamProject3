@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CellGame.DashPattern
   isPlaceholder: 1
   allBodies: 0
-  times: 4
-  warnTime: 0.5
+  times: 3
+  warnTime: 0.8
   dashSpeed: 22
   dashTime: 0.55
   restBetween: 0.4

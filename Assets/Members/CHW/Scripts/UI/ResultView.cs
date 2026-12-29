@@ -4,26 +4,26 @@ using UnityEngine.UI;
 
 namespace CellGame
 {
-    /// <summary>판이 끝난 뒤의 기록. 왼쪽 이름과 오른쪽 값이 줄마다 짝을 이룬다.</summary>
+    /// <summary>판이 끝난 뒤의 기록. 왼쪽에는 삼킨 것이 그대로 든 내 세포가, 오른쪽에는 기록과 받은 연구 데이터가 있다.</summary>
     public class ResultView : UiScreen
     {
-        [SerializeField] CellPortrait portrait;
+        [SerializeField] TissueGraphic tissue;
+        [SerializeField] MyCell me;
+        [SerializeField] Text titleText;
+        [Tooltip("몇 번째 맵까지 갔는지")] [SerializeField] DotPicture steps;
         [SerializeField] Text nameColumn;
         [SerializeField] Text valueColumn;
+        [SerializeField] DotPicture rewardSign;
         [SerializeField] Text rewardText;
-        [SerializeField] RectTransform stamp;
-        [SerializeField] Image stampRing;
-        [SerializeField] Text stampText;
         [SerializeField] Button titleButton;
 
-        int _reward;
+        int _reward, _size, _passed;
         bool _cleared;
-        Vector2 _stampHome;
+        StageData _stage;
 
         protected override void Awake()
         {
             base.Awake();
-            _stampHome = stamp.anchoredPosition;
             titleButton.onClick.AddListener(() => GameFlow.Instance.GoToTitle());
         }
 
@@ -31,32 +31,32 @@ namespace CellGame
         {
             _reward = reward;
             _cleared = cleared;
-            portrait.Show(CellWorld.Instance.Player.Look);
+            _stage = stage;
+            _size = Mathf.RoundToInt(run.biggestSize);
+            _passed = run.cleared.Count;
             int seconds = Mathf.FloorToInt(run.playTime);
-            nameColumn.text = "도착한 곳\n최대 크기\n먹은 세포\n거대 세포\n시간";
-            valueColumn.text = $"{(stage != null ? stage.displayName : "-")}\n{Mathf.RoundToInt(run.biggestSize)}\n{run.kills}\n{run.giants}\n{seconds / 60}:{seconds % 60:00}";
+            nameColumn.text = "도착한 곳\n먹은 세포\n거대 세포\n시간";
+            valueColumn.text = $"{(stage != null ? stage.displayName : "-")}\n{run.kills}\n{run.giants}\n{seconds / 60}:{seconds % 60:00}";
         }
 
         protected override void OnShow()
         {
-            stampText.text = _cleared ? "정복" : "사망";
-            stampText.color = stampRing.color = _cleared ? Palette.Teal : Palette.Blood;
+            var db = GameFlow.Instance.Database;
+            tissue.Show(_stage != null ? _stage : db.stages[0]);
+            me.Remember(_size, _cleared);
+            titleText.text = _cleared ? "정복" : "사망";
+            titleText.color = Palette.Dots[_cleared ? 22 : 11];
+
+            var c = steps.Begin();
+            FleshSigns.Steps(c, 0f, 0f, db.config.stagesPerRun, _passed);
+            steps.End();
+            c = rewardSign.Begin();
+            FleshSigns.Research(c, 0f, 0f, 1.6f);
+            rewardSign.End();
 
             rewardText.text = "0";
-            DOVirtual.Int(0, _reward, 0.9f, v => rewardText.text = v.ToString()).SetDelay(0.5f).SetEase(Ease.OutCubic).SetUpdate(true);
-
-            // 도장이 위에서 떨어져 쾅 찍힌다
-            stamp.gameObject.SetActive(false);
-            DOVirtual.DelayedCall(1.25f, () =>
-            {
-                stamp.gameObject.SetActive(true);
-                stamp.anchoredPosition = _stampHome + new Vector2(0f, 60f);
-                stamp.DOAnchorPos(_stampHome, 0.12f).SetEase(Ease.InCubic).SetUpdate(true).OnComplete(() =>
-                {
-                    Feel.Instance.Ui(FeelEvent.DnaAttach, 0.7f);
-                    this.Hop(-6f);
-                });
-            }).SetLink(gameObject);
+            DOVirtual.Int(0, _reward, 0.9f, v => rewardText.text = v.ToString()).SetDelay(0.5f).SetEase(Ease.OutCubic).SetUpdate(true).SetLink(gameObject)
+                .OnComplete(() => { Feel.Instance.Ui(FeelEvent.DnaAttach, 0.7f); rewardText.Hop(6f); });
         }
     }
 }

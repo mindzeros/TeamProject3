@@ -30,7 +30,7 @@ MonoBehaviour:
     value: 500
   - stat: 3
     mode: 0
-    value: 10
+    value: 18
   - stat: 51
     mode: 1
     value: 45
@@ -38,329 +38,118 @@ MonoBehaviour:
     mode: 0
     value: 3
   baseAbilities: []
-  first:
-  - vampire
-  - charm
   nodes:
   - id: vampire
     displayName: "\uD761\uD608\uADC0"
     description: 
     icon: {fileID: 21300000, guid: 74147e1a5acfe4f4c84bf51ee769e332, type: 3}
     only: 0
-    next:
-    - fangs
-    - hunger
-    - bold
+    weight: 1
+    maxPicks: 3
+    scene: 
     stats:
     - stat: 20
-      mode: 0
-      value: 0.25
-    abilities: []
+      mode: 1
+      value: 15
   - id: fangs
     displayName: "\uAE4A\uC740 \uC1A1\uACF3\uB2C8"
     description: 
     icon: {fileID: 21300000, guid: 60745ffb6af02084ab14c0b6870da57e, type: 3}
     only: 0
-    next:
-    - twice
-    - arms
+    weight: 1
+    maxPicks: 3
+    scene: 
     stats:
     - stat: 20
-      mode: 0
-      value: 0.35
-    abilities: []
+      mode: 1
+      value: 10
+    - stat: 25
+      mode: 1
+      value: 12
   - id: hunger
     displayName: "\uAD76\uC8FC\uB9BC"
     description: 
     icon: {fileID: 21300000, guid: f518f0af037fa8548b9c17ee04afa8d9, type: 3}
     only: 0
-    next:
-    - arms
-    - greed
+    weight: 1
+    maxPicks: 3
+    scene: 
     stats:
     - stat: 24
       mode: 1
-      value: 60
-    abilities: []
+      value: 30
   - id: bold
     displayName: "\uB300\uB2F4\uD568"
     description: 
     icon: {fileID: 21300000, guid: 8d2c0a29db5d1da40a3a60dc94f637b1, type: 3}
     only: 0
-    next:
-    - greed
-    - bigprey
+    weight: 1
+    maxPicks: 2
+    scene: 
     stats:
     - stat: 25
       mode: 1
-      value: 50
-    abilities: []
-  - id: twice
-    displayName: "\uC5F0\uC18D \uD761\uC785"
-    description: "{a0.chance}% \uD655\uB960\uB85C \uD55C \uBC88 \uB354 \uBE68\uC544\uB4E4\uC778\uB2E4"
-    icon: {fileID: 21300000, guid: d23c485705f052345b078b26c4733cca, type: 3}
-    only: 0
-    next:
-    - coat
-    - bloodrun
-    stats: []
-    abilities:
-    - {fileID: 11400000, guid: d36b0a6584bf3ea4fbb2a4c568c607bc, type: 2}
-  - id: arms
-    displayName: "\uD53C\uC758 \uCD09\uC218"
-    description: "\uCD09\uC218 {a0.count}\uAC1C\uAC00 \uB2FF\uC9C0 \uC54A\uACE0\uB3C4 \uBE68\uC544\uBA39\uB294\uB2E4"
-    icon: {fileID: 21300000, guid: 9a8ccda4c550b764a9a3e4dd5f5a9af2, type: 3}
-    only: 0
-    next:
-    - bloodrun
-    - bundle
-    stats: []
-    abilities:
-    - {fileID: 11400000, guid: 7625b4bdaf313c54994160399f8566f7, type: 2}
+      value: 25
   - id: greed
     displayName: "\uD0D0\uC695"
     description: 
     icon: {fileID: 21300000, guid: 099008d6da5484b45a252f455a9c77d4, type: 3}
     only: 0
-    next:
-    - coat
-    - bundle
+    weight: 1
+    maxPicks: 3
+    scene: 
     stats:
     - stat: 23
       mode: 1
-      value: 30
-    abilities: []
-  - id: bigprey
-    displayName: "\uAC70\uBB3C \uC0AC\uB0E5"
-    description: "\uB098\uBCF4\uB2E4 \uD070 \uC801\uC5D0\uAC8C \uD53C\uD574 +{a0.againstBigger}%"
-    icon: {fileID: 21300000, guid: e01c845f78f5a39459bae24e1654b760, type: 3}
-    only: 0
-    next:
-    - coat
-    - bloodrun
-    - bundle
-    stats:
-    - stat: 83
-      mode: 1
-      value: 25
-    abilities:
-    - {fileID: 11400000, guid: 0d0632e6a111cf24ba5b13c567c2b52d, type: 2}
-  - id: coat
-    displayName: "\uD53C\uC758 \uAC11\uC637"
-    description: 
-    icon: {fileID: 21300000, guid: f0d8a58800fe7be438fdd611e2754707, type: 3}
-    only: 0
-    next:
-    - queen
-    - abyss
-    stats:
-    - stat: 3
-      mode: 0
-      value: 20
-    abilities: []
-  - id: bloodrun
-    displayName: "\uD54F\uBE5B \uC9C8\uC8FC"
-    description: "\uBE68\uC544\uBA39\uC73C\uBA74 {a0.seconds}\uCD08\uAC04 \uC774\uB3D9 \uC18D\uB3C4 +{a0.percent}%"
-    icon: {fileID: 21300000, guid: 4884f60efab6a5b43889ce87abffa985, type: 3}
-    only: 0
-    next:
-    - queen
-    - abyss
-    stats: []
-    abilities:
-    - {fileID: 11400000, guid: 0cb6ec7f6407f1643add210dd1ddacc8, type: 2}
-  - id: bundle
-    displayName: "\uCD09\uC218 \uB2E4\uBC1C"
-    description: "\uCD09\uC218 {a0.count}\uAC1C\uAC00 \uBA40\uB9AC\uAE4C\uC9C0 \uBED7\uB294\uB2E4"
-    icon: {fileID: 21300000, guid: 9a8ccda4c550b764a9a3e4dd5f5a9af2, type: 3}
-    only: 0
-    next:
-    - queen
-    - abyss
-    stats: []
-    abilities:
-    - {fileID: 11400000, guid: dd90bfea16ae2544f8b34d5a6adc22cd, type: 2}
-  - id: queen
-    displayName: "\uD53C\uC758 \uC5EC\uC655"
-    description: 
-    icon: {fileID: 21300000, guid: 3a43212a82f7f684ab54ff59a2ade20e, type: 3}
-    only: 0
-    next: []
-    stats:
-    - stat: 20
-      mode: 1
-      value: 70
-    - stat: 23
-      mode: 1
-      value: 40
-    - stat: 25
-      mode: 1
-      value: 40
-    abilities: []
-  - id: abyss
-    displayName: "\uC2EC\uC5F0\uC758 \uCD09\uC218"
-    description: "\uCD09\uC218 {a0.count}\uAC1C\uAC00 \uD654\uBA74\uC744 \uD718\uAC10\uB294\uB2E4"
-    icon: {fileID: 21300000, guid: 9a8ccda4c550b764a9a3e4dd5f5a9af2, type: 3}
-    only: 0
-    next: []
-    stats: []
-    abilities:
-    - {fileID: 11400000, guid: 9c30889ba0cc0d447ba6a0c7493c4b44, type: 2}
-  - id: charm
-    displayName: "\uB9E4\uD639"
-    description: "\uC8FC\uBCC0 \uC801\uC774 {a0.slowPercent}% \uB290\uB824\uC9C4\uB2E4"
-    icon: {fileID: 21300000, guid: a0ce0eb6aa87fad4eb092120f588a96b, type: 3}
-    only: 0
-    next:
-    - scent
-    - skin
-    - walk
-    stats:
-    - stat: 3
-      mode: 0
-      value: 8
-    abilities:
-    - {fileID: 11400000, guid: d73eaf5763fe02f49952b895a027e05f, type: 2}
-  - id: scent
-    displayName: "\uB2EC\uCF64\uD55C \uD5A5\uAE30"
-    description: "\uC8FC\uBCC0 \uC801\uC774 {a0.slowPercent}% \uB290\uB824\uC9C4\uB2E4"
-    icon: {fileID: 21300000, guid: 9119d2950fd660e42b76cb993f1b8edb, type: 3}
-    only: 0
-    next:
-    - heartpull
-    - open
-    stats: []
-    abilities:
-    - {fileID: 11400000, guid: 0142bc09b8844f644a7369287661a125, type: 2}
-  - id: skin
-    displayName: "\uB9E4\uB044\uB7EC\uC6B4 \uD53C\uBD80"
-    description: 
-    icon: {fileID: 21300000, guid: f0d8a58800fe7be438fdd611e2754707, type: 3}
-    only: 0
-    next:
-    - open
-    - mirror2
-    stats:
-    - stat: 3
-      mode: 0
-      value: 14
-    abilities: []
-  - id: walk
-    displayName: "\uC720\uD639\uC758 \uAC78\uC74C"
-    description: "\uB2E4\uB978 \uC138\uD3EC \uACC1\uC5D0\uC11C \uC774\uB3D9 \uC18D\uB3C4 +{a0.anyPercent}%"
-    icon: {fileID: 21300000, guid: c51a3a75ea59fd34b95e41ef8edcdf67, type: 3}
-    only: 0
-    next:
-    - mirror2
-    - kiss
-    stats: []
-    abilities:
-    - {fileID: 11400000, guid: cc731f2486e965e469a7de2739e7669b, type: 2}
-  - id: heartpull
-    displayName: "\uB04C\uB9AC\uB294 \uB9C8\uC74C"
-    description: "\uC8FC\uBCC0 \uC801\uC774 \uB04C\uB824\uC628\uB2E4"
-    icon: {fileID: 21300000, guid: 136ac5d274a51ac44804ef27055106d6, type: 3}
-    only: 0
-    next:
-    - deep
-    - steal
-    stats: []
-    abilities:
-    - {fileID: 11400000, guid: 92b9c539309170c41a92f9637f5fbdab, type: 2}
-  - id: open
-    displayName: "\uBB34\uBC29\uBE44"
-    description: "\uB290\uB824\uC9C4 \uC801\uC5D0\uAC8C \uD53C\uD574 +{a0.againstSlowed}%"
-    icon: {fileID: 21300000, guid: e01c845f78f5a39459bae24e1654b760, type: 3}
-    only: 0
-    next:
-    - deep
-    - shove
-    stats: []
-    abilities:
-    - {fileID: 11400000, guid: f71d9db5442b04644bcfaa2bae2592bd, type: 2}
-  - id: mirror2
-    displayName: "\uD640\uB9AC\uB294 \uB208"
-    description: "\uB9DE\uC740 \uD0C4\uC744 {a0.count}\uBC30\uB85C \uB418\uC3DC\uB2E4"
-    icon: {fileID: 21300000, guid: 90a34c31f9ac10843b8cbaf8606c5f83, type: 3}
-    only: 0
-    next:
-    - steal
-    - shove
-    stats:
-    - stat: 84
-      mode: 0
-      value: 35
-    abilities:
-    - {fileID: 11400000, guid: 72c765e73e37f7340a11219c3d24a987, type: 2}
-  - id: kiss
-    displayName: "\uAC09\uB294 \uC785\uB9DE\uCDA4"
-    description: "\uC8FC\uBCC0 \uC801\uC758 \uD06C\uAE30\uB97C \uCD08\uB2F9 {a0.drainPercent}% \uBE7C\uC557\uB294\uB2E4"
-    icon: {fileID: 21300000, guid: a0ce0eb6aa87fad4eb092120f588a96b, type: 3}
-    only: 0
-    next:
-    - deep
-    - steal
-    - shove
-    stats: []
-    abilities:
-    - {fileID: 11400000, guid: 6c4af5c9e376c494dbb13c096c646454, type: 2}
-  - id: deep
-    displayName: "\uAE4A\uC740 \uB9E4\uD639"
-    description: "\uC8FC\uBCC0 \uC801\uC774 {a0.slowPercent}% \uB290\uB824\uC9C4\uB2E4"
-    icon: {fileID: 21300000, guid: a0ce0eb6aa87fad4eb092120f588a96b, type: 3}
-    only: 0
-    next:
-    - blackheart
-    - ruler
-    stats: []
-    abilities:
-    - {fileID: 11400000, guid: 760baa53dfb5f1c4584049883c712ee5, type: 2}
+      value: 15
   - id: steal
     displayName: "\uC0DD\uBA85 \uAC08\uCDE8"
     description: 
     icon: {fileID: 21300000, guid: 74147e1a5acfe4f4c84bf51ee769e332, type: 3}
     only: 0
-    next:
-    - blackheart
-    - ruler
+    weight: 1
+    maxPicks: 3
+    scene: 
     stats:
     - stat: 24
       mode: 1
-      value: 70
+      value: 18
     - stat: 20
-      mode: 0
-      value: 0.25
-    abilities: []
-  - id: shove
-    displayName: "\uBFCC\uB9AC\uCE58\uAE30"
-    description: "\uD06C\uAE30\uB97C \uC783\uC73C\uBA74 \uC8FC\uBCC0 \uC801\uC744 \uBC00\uCCD0 \uB0B8\uB2E4"
-    icon: {fileID: 21300000, guid: 5fc8cd605d459d54f9ba14ca588ea6a6, type: 3}
-    only: 0
-    next:
-    - blackheart
-    - ruler
-    stats: []
-    abilities:
-    - {fileID: 11400000, guid: 4861d94fce23dc947bbad79df23b262d, type: 2}
-  - id: blackheart
-    displayName: "\uAC80\uC740 \uC2EC\uC7A5"
-    description: "\uBAA8\uB450\uAC00 \uB04C\uB824\uC640 \uCD08\uB2F9 {a0.drainPercent}%\uC529 \uBE7C\uC557\uAE34\uB2E4"
-    icon: {fileID: 21300000, guid: f7a38d352ea5a3847b5eb34dd96a3254, type: 3}
-    only: 0
-    next: []
-    stats: []
-    abilities:
-    - {fileID: 11400000, guid: 02db85baf544d7748968b6b1ce444089, type: 2}
-  - id: ruler
-    displayName: "\uC9C0\uBC30\uC790"
-    description: "\uC8FC\uBCC0 \uC801\uC774 {a0.slowPercent}% \uB290\uB824\uC9C4\uB2E4. \uB290\uB824\uC9C4 \uC801\uC5D0\uAC8C \uD53C\uD574 +{a1.againstSlowed}%"
-    icon: {fileID: 21300000, guid: 3a43212a82f7f684ab54ff59a2ade20e, type: 3}
-    only: 0
-    next: []
-    stats:
-    - stat: 23
       mode: 1
-      value: 25
-    abilities:
-    - {fileID: 11400000, guid: 7eeb54fdcb11b8846adbe48d1c48dfd7, type: 2}
-    - {fileID: 11400000, guid: 799dbf3dd3701d14a96ae851ccc6af6d, type: 2}
+      value: 8
+  - id: coat
+    displayName: "\uD53C\uC758 \uAC11\uC637"
+    description: 
+    icon: {fileID: 21300000, guid: f0d8a58800fe7be438fdd611e2754707, type: 3}
+    only: 0
+    weight: 1
+    maxPicks: 2
+    scene: 
+    stats:
+    - stat: 84
+      mode: 0
+      value: 10
+  - id: skin
+    displayName: "\uB9E4\uB044\uB7EC\uC6B4 \uD53C\uBD80"
+    description: 
+    icon: {fileID: 21300000, guid: f0d8a58800fe7be438fdd611e2754707, type: 3}
+    only: 0
+    weight: 1
+    maxPicks: 2
+    scene: 
+    stats:
+    - stat: 92
+      mode: 0
+      value: 4
+  - id: walk
+    displayName: "\uC720\uD639\uC758 \uAC78\uC74C"
+    description: 
+    icon: {fileID: 21300000, guid: c51a3a75ea59fd34b95e41ef8edcdf67, type: 3}
+    only: 0
+    weight: 1
+    maxPicks: 3
+    scene: 
+    stats:
+    - stat: 0
+      mode: 1
+      value: 9

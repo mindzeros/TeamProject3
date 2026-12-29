@@ -15,11 +15,16 @@ MonoBehaviour:
   isPlaceholder: 0
   displayName: "\uC0DD\uC131\uD615 DNA"
   grade: 1
-  description: "\uBD80\uB52A\uD788\uBA74 {a0.chance}% \uD655\uB960\uB85C \uC8FD\uC740 \uC138\uD3EC\uB97C \uBCF5\uC81C\uD55C\uB2E4"
+  description: 
   icon: {fileID: 21300000, guid: eccf2a1e55c404d43af8725b775a6f44, type: 3}
-  recommended: 2
+  recommended: 0
+  only: 0
+  uselessFor: 
   inGacha: 1
   weight: 1
-  stats: []
-  abilities:
-  - {fileID: 11400000, guid: 74afc8d441c6d294bb2dd6260db15886, type: 2}
+  scene: 
+  stats:
+  - stat: 51
+    mode: 1
+    value: 9
+  abilities: []

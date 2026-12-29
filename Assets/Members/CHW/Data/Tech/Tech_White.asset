@@ -24,525 +24,165 @@ MonoBehaviour:
     value: 15
   - stat: 3
     mode: 0
-    value: 10
+    value: 28
   - stat: 70
     mode: 1
     value: 15
   baseAbilities: []
-  first:
-  - devour
-  - bulwark
-  - run
   nodes:
-  - id: devour
-    displayName: "\uD3EC\uC2DD"
-    description: 
-    icon: {fileID: 21300000, guid: d23c485705f052345b078b26c4733cca, type: 3}
-    only: 0
-    next:
-    - eat
-    - judge
-    - teeth
-    stats:
-    - stat: 2
-      mode: 1
-      value: 25
-    - stat: 1
-      mode: 1
-      value: 10
-    abilities: []
   - id: eat
     displayName: "\uC655\uC131\uD55C \uC2DD\uC695"
     description: 
     icon: {fileID: 21300000, guid: 099008d6da5484b45a252f455a9c77d4, type: 3}
     only: 0
-    next:
-    - whole
-    - heavy
+    weight: 1
+    maxPicks: 3
+    scene: 
     stats:
     - stat: 1
       mode: 1
-      value: 30
-    abilities: []
+      value: 22
+  - id: devour
+    displayName: "\uD3EC\uC2DD"
+    description: 
+    icon: {fileID: 21300000, guid: d23c485705f052345b078b26c4733cca, type: 3}
+    only: 0
+    weight: 1
+    maxPicks: 3
+    scene: 
+    stats:
+    - stat: 2
+      mode: 1
+      value: 18
   - id: judge
     displayName: "\uC704\uC555\uAC10"
     description: 
     icon: {fileID: 21300000, guid: 8d2c0a29db5d1da40a3a60dc94f637b1, type: 3}
     only: 0
-    next:
-    - heavy
-    - hunt
+    weight: 1
+    maxPicks: 3
+    scene: 
     stats:
     - stat: 4
       mode: 1
-      value: 15
-    abilities: []
-  - id: teeth
-    displayName: "\uCD18\uCD18\uD55C \uC774\uBE68"
-    description: "{a0.chance}% \uD655\uB960\uB85C \uD55C \uBC88 \uB354 \uB72F\uB294\uB2E4"
-    icon: {fileID: 21300000, guid: 60745ffb6af02084ab14c0b6870da57e, type: 3}
-    only: 0
-    next:
-    - hunt
-    - prey
-    stats: []
-    abilities:
-    - {fileID: 11400000, guid: 8a1c2ec1e883fb54bb63a804fc3fe897, type: 2}
+      value: 10
   - id: whole
     displayName: "\uD1B5\uC9F8\uB85C \uC0BC\uD0A4\uAE30"
     description: 
     icon: {fileID: 21300000, guid: d23c485705f052345b078b26c4733cca, type: 3}
     only: 0
-    next:
-    - quake
-    - maw
+    weight: 1
+    maxPicks: 2
+    scene: 
     stats:
     - stat: 85
       mode: 1
-      value: -45
+      value: -20
     - stat: 2
       mode: 1
-      value: 10
-    abilities: []
+      value: 8
   - id: heavy
     displayName: "\uC721\uC911\uD55C \uAC78\uC74C"
     description: 
     icon: {fileID: 21300000, guid: e6b4013fa0fa9744fbed0f5ab938fa2b, type: 3}
     only: 0
-    next:
-    - quake
-    - king
+    weight: 1
+    maxPicks: 2
+    scene: 
     stats:
     - stat: 80
       mode: 1
-      value: -60
+      value: -30
     - stat: 5
       mode: 1
-      value: 60
-    abilities: []
-  - id: hunt
-    displayName: "\uC0AC\uB0E5\uAFBC\uC758 \uBC1C"
-    description: "\uC801\uC744 \uB05D\uC7A5\uB0B4\uBA74 {a0.seconds}\uCD08\uAC04 \uC774\uB3D9 \uC18D\uB3C4 +{a0.percent}%"
-    icon: {fileID: 21300000, guid: c51a3a75ea59fd34b95e41ef8edcdf67, type: 3}
-    only: 0
-    next:
-    - maw
-    - king
-    stats: []
-    abilities:
-    - {fileID: 11400000, guid: 8fb598a8a38446e48997f03aa02a4d72, type: 2}
-  - id: prey
-    displayName: "\uAC70\uBB3C \uC0AC\uB0E5"
-    description: "\uB098\uBCF4\uB2E4 \uD070 \uC801\uC5D0\uAC8C \uD53C\uD574 +{a0.againstBigger}%"
-    icon: {fileID: 21300000, guid: e01c845f78f5a39459bae24e1654b760, type: 3}
-    only: 0
-    next:
-    - quake
-    - maw
-    - king
-    stats:
-    - stat: 83
-      mode: 1
-      value: 30
-    abilities:
-    - {fileID: 11400000, guid: c1afb739d1bed5640b250fe3817e5529, type: 2}
-  - id: quake
-    displayName: "\uC9C0\uC9C4"
-    description: "\uC801\uC744 \uB05D\uC7A5\uB0B4\uBA74 \uB545\uC774 \uC6B8\uB9B0\uB2E4"
-    icon: {fileID: 21300000, guid: 3b114ba0c823fd8479a116157787c335, type: 3}
-    only: 0
-    next:
-    - macro
-    - judgement
-    stats: []
-    abilities:
-    - {fileID: 11400000, guid: 9fca70dfd04683a4f84cf14708b812ee, type: 2}
-  - id: maw
-    displayName: "\uC18C\uC6A9\uB3CC\uC774 \uC785"
-    description: "\uC8FC\uBCC0\uC758 \uC801\uACFC \uBA39\uC774\uAC00 \uB04C\uB824\uC628\uB2E4"
-    icon: {fileID: 21300000, guid: f7a38d352ea5a3847b5eb34dd96a3254, type: 3}
-    only: 0
-    next:
-    - macro
-    - judgement
-    stats: []
-    abilities:
-    - {fileID: 11400000, guid: 276486fab6b929a4b8fdc450549652c3, type: 2}
-  - id: king
-    displayName: "\uD558\uB098\uBFD0\uC778 \uC655"
-    description: "\uC138\uD3EC\uAC00 \uD558\uB098\uC77C \uB54C \uD06C\uAE30 +{s0}%, \uD53C\uD574 +{a0.whenAlone}%"
-    icon: {fileID: 21300000, guid: 3a43212a82f7f684ab54ff59a2ade20e, type: 3}
-    only: 0
-    next:
-    - macro
-    - judgement
-    stats:
-    - stat: 81
-      mode: 0
-      value: 20
-    abilities:
-    - {fileID: 11400000, guid: 6e062225c7275d64a98066e08aa7d7d6, type: 2}
-  - id: macro
-    displayName: "\uB300\uC2DD\uC138\uD3EC"
-    description: 
-    icon: {fileID: 21300000, guid: 3a43212a82f7f684ab54ff59a2ade20e, type: 3}
-    only: 0
-    next: []
-    stats:
-    - stat: 4
-      mode: 1
-      value: 45
-    - stat: 2
-      mode: 1
-      value: 60
-    - stat: 80
-      mode: 1
-      value: -40
-    abilities: []
-  - id: judgement
-    displayName: "\uC2EC\uD310\uC758 \uBC1C\uAC78\uC74C"
-    description: "{a0.interval}\uCD08\uB9C8\uB2E4 \uD070 \uC9C0\uC9C4\uC774 \uD37C\uC9C4\uB2E4"
-    icon: {fileID: 21300000, guid: 3b114ba0c823fd8479a116157787c335, type: 3}
-    only: 0
-    next: []
-    stats: []
-    abilities:
-    - {fileID: 11400000, guid: 8e70590f48ec9cf42821740f759fa3be, type: 2}
-  - id: bulwark
-    displayName: "\uBC29\uBCBD"
-    description: 
-    icon: {fileID: 21300000, guid: f0d8a58800fe7be438fdd611e2754707, type: 3}
-    only: 0
-    next:
-    - thick
-    - heal
-    - turret
-    stats:
-    - stat: 3
-      mode: 0
-      value: 12
-    abilities: []
+      value: 40
   - id: thick
     displayName: "\uB450\uAEBC\uC6B4 \uB9C9"
     description: 
     icon: {fileID: 21300000, guid: f0d8a58800fe7be438fdd611e2754707, type: 3}
     only: 0
-    next:
-    - mirror
-    - thorn
+    weight: 1
+    maxPicks: 3
+    scene: 
     stats:
     - stat: 3
       mode: 0
-      value: 14
-    abilities: []
+      value: 7
   - id: heal
     displayName: "\uBE60\uB978 \uC7AC\uC0DD"
     description: 
     icon: {fileID: 21300000, guid: d8551eb2275c54743a4521bac8561d2d, type: 3}
     only: 0
-    next:
-    - thorn
-    - panic
+    weight: 1
+    maxPicks: 3
+    scene: 
     stats:
     - stat: 82
       mode: 0
-      value: 3
-    abilities: []
-  - id: turret
-    displayName: "\uD56D\uCCB4 \uD3EC\uD0D1"
-    description: "\uAC00\uAE4C\uC6B4 \uC801\uC5D0\uAC8C \uD56D\uCCB4\uB97C \uC3DC\uB2E4"
-    icon: {fileID: 21300000, guid: 6ff055553968d8f40bd8fb053622fd77, type: 3}
-    only: 0
-    next:
-    - mirror
-    - fan
-    stats: []
-    abilities:
-    - {fileID: 11400000, guid: 434c82452c0715c489abc458a7cb2868, type: 2}
-  - id: mirror
-    displayName: "\uAC70\uC6B8 \uB9C9"
-    description: "\uB9DE\uC740 \uD0C4\uC744 \uB418\uC3DC\uB2E4"
-    icon: {fileID: 21300000, guid: 483e4d473165aef4f8275aadfcd78139, type: 3}
-    only: 0
-    next:
-    - iron
-    - storm
-    stats:
-    - stat: 84
-      mode: 0
-      value: 30
-    abilities:
-    - {fileID: 11400000, guid: af67ac8aa096a2443b44b52231b0775f, type: 2}
-  - id: thorn
-    displayName: "\uAC00\uC2DC \uB3CB\uCE5C \uB9C9"
-    description: "\uB72F\uAE34 \uB9CC\uD07C {a0.returnPercent}% \uB3CC\uB824\uC900\uB2E4"
-    icon: {fileID: 21300000, guid: e878dfe365ef79c4d88703959b8462e8, type: 3}
-    only: 0
-    next:
-    - iron
-    - rebirth
-    stats: []
-    abilities:
-    - {fileID: 11400000, guid: 736fa531471bbb74893f741a9ab8d62a, type: 2}
-  - id: panic
-    displayName: "\uC751\uAE09 \uBC18\uC751"
-    description: "\uD06C\uAE30\uB97C \uC783\uC73C\uBA74 \uC8FC\uBCC0 \uC801\uC744 \uBC00\uCCD0 \uB0B8\uB2E4"
-    icon: {fileID: 21300000, guid: 5fc8cd605d459d54f9ba14ca588ea6a6, type: 3}
-    only: 0
-    next:
-    - iron
-    - rebirth
-    stats: []
-    abilities:
-    - {fileID: 11400000, guid: 8a567725d79a277438fb42a5eeb1ae5d, type: 2}
-  - id: fan
-    displayName: "\uD56D\uCCB4 \uC0B0\uD0C4"
-    description: "{a0.interval}\uCD08\uB9C8\uB2E4 \uD56D\uCCB4 {a0.count}\uBC1C\uC774 \uBD80\uCC44\uAF34\uB85C \uB098\uAC04\uB2E4"
-    icon: {fileID: 21300000, guid: 6ff055553968d8f40bd8fb053622fd77, type: 3}
-    only: 0
-    next:
-    - storm
-    - rebirth
-    stats: []
-    abilities:
-    - {fileID: 11400000, guid: eacd7a9b1bd5d6f4b8bf2b1efe22e32e, type: 2}
-  - id: iron
-    displayName: "\uCCA0\uBCBD"
-    description: 
-    icon: {fileID: 21300000, guid: f0d8a58800fe7be438fdd611e2754707, type: 3}
-    only: 0
-    next:
-    - fortress
-    - citadel
-    stats:
-    - stat: 3
-      mode: 0
-      value: 15
-    - stat: 84
-      mode: 0
-      value: 30
-    abilities: []
-  - id: storm
-    displayName: "\uD56D\uCCB4 \uD3ED\uD48D"
-    description: "\uC0AC\uBC29\uC73C\uB85C \uD56D\uCCB4 {a0.count}\uBC1C\uC744 \uBFCC\uB9B0\uB2E4"
-    icon: {fileID: 21300000, guid: 8081278ceba29dc4cb889701e4d373b4, type: 3}
-    only: 0
-    next:
-    - fortress
-    - citadel
-    stats: []
-    abilities:
-    - {fileID: 11400000, guid: 68ed547caebc51d41b26b166e21b71f2, type: 2}
-  - id: rebirth
-    displayName: "\uB450 \uBC88\uC9F8 \uD575"
-    description: "\uC8FD\uC744 \uB9CC\uD07C \uB9DE\uC544\uB3C4 \uB418\uC0B4\uC544\uB09C\uB2E4. {a0.cooldown}\uCD08\uB9C8\uB2E4"
-    icon: {fileID: 21300000, guid: 3ff66a2ce04a88c469dfbaeedc76dc3c, type: 3}
-    only: 0
-    next:
-    - fortress
-    - citadel
-    stats: []
-    abilities:
-    - {fileID: 11400000, guid: ef3de477e91d82742913a4f8f933f5fe, type: 2}
-  - id: fortress
-    displayName: "\uD56D\uCCB4 \uC694\uC0C8"
-    description: "\uD56D\uCCB4\uB97C \uC26C\uC9C0 \uC54A\uACE0 \uC3D8\uACE0, \uBC31\uD608\uAD6C {a1.count}\uAC1C\uAC00 \uB458\uB808\uB97C \uC9C0\uD0A8\uB2E4"
-    icon: {fileID: 21300000, guid: 6ff055553968d8f40bd8fb053622fd77, type: 3}
-    only: 0
-    next: []
-    stats: []
-    abilities:
-    - {fileID: 11400000, guid: 0baa6a0bf2d901645a98fb773375aa1e, type: 2}
-    - {fileID: 11400000, guid: 8020bcb359d898a42ad8361808e6bd9a, type: 2}
-  - id: citadel
-    displayName: "\uBD88\uBA78\uC758 \uC131\uCC44"
-    description: "\uC628\uC804\uD788 \uB418\uC0B4\uC544\uB09C\uB2E4. {a0.cooldown}\uCD08\uB9C8\uB2E4"
-    icon: {fileID: 21300000, guid: 3ff66a2ce04a88c469dfbaeedc76dc3c, type: 3}
-    only: 0
-    next: []
-    stats:
-    - stat: 3
-      mode: 0
-      value: 20
-    abilities:
-    - {fileID: 11400000, guid: 2fd55bd1b2706b2498edf87476d83479, type: 2}
+      value: 1.5
   - id: run
     displayName: "\uCD94\uACA9"
     description: 
     icon: {fileID: 21300000, guid: 4884f60efab6a5b43889ce87abffa985, type: 3}
     only: 0
-    next:
-    - legs
-    - rush
-    - breath
+    weight: 1
+    maxPicks: 3
+    scene: 
     stats:
     - stat: 70
       mode: 1
       value: 30
-    - stat: 0
-      mode: 1
-      value: 10
-    abilities: []
   - id: legs
     displayName: "\uC7AC\uBE60\uB978 \uC704\uC871"
     description: 
     icon: {fileID: 21300000, guid: 3b114ba0c823fd8479a116157787c335, type: 3}
     only: 0
-    next:
-    - again
-    - instinct
+    weight: 1
+    maxPicks: 3
+    scene: 
     stats:
     - stat: 0
       mode: 1
-      value: 16
-    abilities: []
-  - id: rush
-    displayName: "\uAE09\uAC00\uC18D"
-    description: 
-    icon: {fileID: 21300000, guid: 4884f60efab6a5b43889ce87abffa985, type: 3}
-    only: 0
-    next:
-    - crash
-    - inertia
-    stats:
-    - stat: 73
-      mode: 1
-      value: 60
-    - stat: 71
-      mode: 1
-      value: 20
-    abilities: []
+      value: 9
   - id: breath
     displayName: "\uC228 \uACE0\uB974\uAE30"
     description: 
     icon: {fileID: 21300000, guid: d9902751341b4f746aede3a2eb1e4a7e, type: 3}
     only: 0
-    next:
-    - again
-    - crash
+    weight: 1
+    maxPicks: 3
+    scene: 
     stats:
     - stat: 72
       mode: 1
-      value: -40
-    abilities: []
-  - id: again
-    displayName: "\uC5F0\uC18D \uB3CC\uC9C4"
-    description: "\uB300\uC26C\uB97C \uC5F0\uB2EC\uC544 \uD55C \uBC88 \uB354 \uD55C\uB2E4"
+      value: -15
+  - id: rush
+    displayName: "\uAE09\uAC00\uC18D"
+    description: 
     icon: {fileID: 21300000, guid: 4884f60efab6a5b43889ce87abffa985, type: 3}
     only: 0
-    next:
-    - armor
-    - shard
+    weight: 1
+    maxPicks: 2
+    scene: 
     stats:
-    - stat: 74
-      mode: 0
-      value: 1
-    abilities: []
-  - id: crash
-    displayName: "\uCDA9\uB3CC \uD3ED\uBC1C"
-    description: "\uB300\uC26C\uAC00 \uB2FF\uC73C\uBA74 \uD3ED\uBC1C\uD55C\uB2E4"
-    icon: {fileID: 21300000, guid: 98602489924a94a40924bd1ce4d4d461, type: 3}
-    only: 0
-    next:
-    - armor
-    - shard
-    stats: []
-    abilities:
-    - {fileID: 11400000, guid: 8cfc361a7166752489bb85a1440c1ac9, type: 2}
-  - id: inertia
-    displayName: "\uAD00\uC131"
-    description: "\uBE60\uB974\uAC8C \uBD80\uB52A\uD790\uC218\uB85D \uD53C\uD574\uAC00 \uCD5C\uB300 {a0.maxPercent}%"
-    icon: {fileID: 21300000, guid: e4bb070a39889c0418c690aadf5a7706, type: 3}
-    only: 0
-    next:
-    - armor
-    - stream
-    stats: []
-    abilities:
-    - {fileID: 11400000, guid: 464a79b3b755d9640976d11c89623580, type: 2}
-  - id: instinct
-    displayName: "\uCD94\uC801 \uBCF8\uB2A5"
-    description: "\uB300\uC26C\uD558\uBA74 {a0.seconds}\uCD08\uAC04 \uC774\uB3D9 \uC18D\uB3C4 +{a0.percent}%"
-    icon: {fileID: 21300000, guid: c51a3a75ea59fd34b95e41ef8edcdf67, type: 3}
-    only: 0
-    next:
-    - shard
-    - stream
-    stats: []
-    abilities:
-    - {fileID: 11400000, guid: c88e155cee00aed40aa69c1c9cb8b522, type: 2}
+    - stat: 73
+      mode: 1
+      value: 30
+    - stat: 71
+      mode: 1
+      value: 12
   - id: armor
     displayName: "\uCCA0\uAC11 \uB3CC\uACA9"
     description: 
     icon: {fileID: 21300000, guid: f0d8a58800fe7be438fdd611e2754707, type: 3}
     only: 0
-    next:
-    - comet
-    - endless
+    weight: 1
+    maxPicks: 3
+    scene: 
     stats:
+    - stat: 70
+      mode: 1
+      value: 18
     - stat: 3
       mode: 0
-      value: 15
-    - stat: 70
-      mode: 1
-      value: 35
-    abilities: []
-  - id: shard
-    displayName: "\uD30C\uD3B8 \uC9C8\uC8FC"
-    description: "\uB300\uC26C\uD560 \uB54C \uD30C\uD3B8 {a0.count}\uAC1C\uAC00 \uD284\uB2E4"
-    icon: {fileID: 21300000, guid: 6ff055553968d8f40bd8fb053622fd77, type: 3}
-    only: 0
-    next:
-    - comet
-    - endless
-    stats: []
-    abilities:
-    - {fileID: 11400000, guid: 3a36b087ae7fb16498c7a86a0290934a, type: 2}
-  - id: stream
-    displayName: "\uD608\uB958 \uD0C0\uAE30"
-    description: 
-    icon: {fileID: 21300000, guid: bcd913e6e699e8242998d85bd72afb3a, type: 3}
-    only: 0
-    next:
-    - comet
-    - endless
-    stats:
-    - stat: 0
-      mode: 1
-      value: 20
-    - stat: 71
-      mode: 1
-      value: 25
-    abilities: []
-  - id: comet
-    displayName: "\uD61C\uC131"
-    description: "\uB300\uC26C\uAC00 \uB2FF\uC73C\uBA74 \uD06C\uAC8C \uD3ED\uBC1C\uD55C\uB2E4"
-    icon: {fileID: 21300000, guid: a30df647e9b9fbb41afbea7b25c185ae, type: 3}
-    only: 0
-    next: []
-    stats:
-    - stat: 70
-      mode: 1
-      value: 120
-    - stat: 71
-      mode: 1
-      value: 30
-    abilities:
-    - {fileID: 11400000, guid: 663d3d444cfc75243ba8602c6eb350ef, type: 2}
-  - id: endless
-    displayName: "\uB05D\uC5C6\uB294 \uCD94\uACA9"
-    description: "\uB300\uC26C\uB97C \uC5F0\uB2EC\uC544 {s0}\uBC88 \uB354 \uD55C\uB2E4"
-    icon: {fileID: 21300000, guid: 4884f60efab6a5b43889ce87abffa985, type: 3}
-    only: 0
-    next: []
-    stats:
-    - stat: 74
-      mode: 0
-      value: 3
-    - stat: 72
-      mode: 1
-      value: -40
-    - stat: 73
-      mode: 1
-      value: 60
-    abilities: []
+      value: 4

@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: Ability_Red_auto
   m_EditorClassIdentifier: Assembly-CSharp::CellGame.AutoThrowAbility
   isPlaceholder: 0
-  interval: 1.5
-  onlyBiggest: 0
+  interval: 1
+  onlyBiggest: 1
   trigger: 0
   chance: 100
   cooldown: 0
   atTarget: 0
   range: 11
-  powerPercent: 60
+  powerPercent: 100
   ring: 0

@@ -15,11 +15,14 @@ MonoBehaviour:
   isPlaceholder: 0
   displayName: "\uBC88\uAC1C DNA"
   grade: 3
-  description: "\uB72F\uC744 \uB54C\uB9C8\uB2E4 \uBC88\uAC1C\uAC00 {a0.jumps}\uB9C8\uB9AC\uC5D0\uAC8C \uD284\uB2E4"
+  description: "\uB72F\uC744 \uB54C\uB9C8\uB2E4 \uB72F\uC740 \uC591\uC758 {a0.amountPercent}%\uC9DC\uB9AC \uBC88\uAC1C\uAC00 {a0.jumps}\uB9C8\uB9AC\uC5D0\uAC8C \uD284\uB2E4"
   icon: {fileID: 21300000, guid: f517aa1b928f872409cf6d1b62352ba6, type: 3}
   recommended: 0
+  only: 0
+  uselessFor: 
   inGacha: 1
   weight: 1
+  scene: 
   stats: []
   abilities:
   - {fileID: 11400000, guid: 0f5ef819b1da6e24f955978e1d5d5963, type: 2}

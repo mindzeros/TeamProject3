@@ -16,7 +16,7 @@ MonoBehaviour:
   interval: 0
   onlyBiggest: 0
   range: 6.5
-  slowPercent: 40
+  slowPercent: 50
   drainPercent: 0
   healPercent: 0
   pullEnemies: 0

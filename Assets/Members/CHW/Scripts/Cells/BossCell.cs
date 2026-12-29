@@ -12,6 +12,8 @@ namespace CellGame
         public Vector2 ScriptedVelocity { get; set; }
         /// <summary>순간이동 중이라 닿지 않는 상태.</summary>
         public bool Ghost { get; set; }
+        /// <summary>굴러 지나가는 중. 이때는 물지 않고 깔아뭉갠다 (CellWorld.RunOver).</summary>
+        public bool Rolling { get; set; }
 
         /// <summary>무한맵에서 내 세포가 화면 밖으로 달아난 상태.</summary>
         public bool LeftBehind => CellWorld.Instance.Endless && (Position - CameraRig.Instance.Position).magnitude - Radius > CameraRig.Instance.HalfHeight;
@@ -30,7 +32,7 @@ namespace CellGame
             _boss = boss;
             Team = Team.Enemy;
             ResetState();
-            Scripted = Ghost = false;
+            Scripted = Ghost = Rolling = false;
             _attackUntil = 0f;
             Stats.Clear();
             Stats.Add(boss.Data.stats);
@@ -38,9 +40,16 @@ namespace CellGame
             Init(position, size);
         }
 
-        protected override void TickTraits(float dt) { }
+        protected override void TickTraits(float dt)
+        {
+            var target = CellWorld.Instance.Player.Nearest(Position, out float distance);
+            if (target != null) visual.LookAt((target.Position - Position) / Mathf.Max(1f, distance) * Mathf.Clamp01(distance / (Radius * 2.5f)));
+        }
+        protected override float Harden(float amount) => _boss.Endure(amount);
+
         /// <summary>난이도 때문에 더 뜯어 간 만큼은 되찾지 못한다.</summary>
-        protected override float GainFrom(float amount) => _boss.Tired ? 0f : amount / (1f + CellWorld.Instance.Level.damage / 100f);
+        protected override float GainFrom(float amount) => _boss.Tired ? 0f : amount / (1f + CellWorld.Instance.Level.bossDamage / 100f);
+        protected override void OnLostSize(float amount, Cell from) => _boss.Shed(this, amount);
         protected override float FlowScale => 0f;
         protected override bool BlockedByPillars => false;
 

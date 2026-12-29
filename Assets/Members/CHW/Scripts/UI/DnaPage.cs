@@ -4,151 +4,82 @@ using UnityEngine.UI;
 
 namespace CellGame
 {
-    /// <summary>
-    /// 정비 화면의 "DNA 부착" 쪽. 고른 세포의 칸, 보관함, 뽑기 화면을 여는 버튼이 있다.
-    /// 보관함 DNA를 누르면 빈 칸에 붙고, 칸이 꽉 찼으면 깜빡이는 칸 중 바꿀 곳을 누르면 된다. 칸의 DNA를 누르면 떼어진다.
-    /// </summary>
+    /// <summary>정비 화면의 "DNA" 쪽. 지금까지 뽑은 DNA가 등급 순으로 놓인다. 뽑은 것은 전부 늘 적용되므로 고를 것이 없다.</summary>
     public class DnaPage : MonoBehaviour
     {
-        [Header("고른 세포")]
-        [SerializeField] CellPortrait portrait;
-        [SerializeField] Text sizeText;
-        [SerializeField] RectTransform slotRoot;
-        [SerializeField] DnaCard slotPrefab;
+        [SerializeField] ScrollRect scroll;
+        [SerializeField] DnaPrey rowPrefab;
+        [SerializeField] FleshButton rollButton;
 
-        [Header("보관함")]
-        [SerializeField] RectTransform storageRoot;
-        [SerializeField] DnaCard storagePrefab;
-
-        [Header("뽑기")]
-        [SerializeField] Button rollButton;
-        [SerializeField] Graphic[] rollInk;
-        [SerializeField] Text rollCount;
-
-        [Header("자동 장착")]
-        [SerializeField] Button autoButton;
-        [SerializeField] Text autoText;
-
-        readonly List<DnaCard> _slots = new List<DnaCard>();
-        readonly List<DnaCard> _storage = new List<DnaCard>();
-        MaintenanceView _owner;
-        int _picked = -1;
+        readonly List<DnaPrey> _rows = new List<DnaPrey>();
+        readonly List<DnaData> _sorted = new List<DnaData>();
 
         RunState Run => GameFlow.Instance.Run;
-        PlayerCell Cell => _owner.Selected;
 
-        void Awake()
+        void Awake() => rollButton.GetComponent<Button>().onClick.AddListener(() =>
         {
-            rollButton.onClick.AddListener(() =>
-            {
-                if (Run.tickets > 0) { GameFlow.Instance.OpenGacha(); return; }
-                Feel.Instance.Ui(FeelEvent.Denied);
-                rollButton.Refuse();
-            });
-            autoButton.onClick.AddListener(AutoEquip);
-        }
+            if (Run.tickets > 0) { GameFlow.Instance.OpenGacha(); return; }
+            Feel.Instance.Ui(FeelEvent.Denied);
+            rollButton.Refuse();
+        });
 
-        /// <summary>보관함의 DNA를 모든 세포에 한꺼번에 붙인다.</summary>
-        void AutoEquip()
+        public void Open()
         {
-            var player = CellWorld.Instance.Player;
-            if (!player.CanAutoEquip)
-            {
-                Feel.Instance.Ui(FeelEvent.Denied);
-                autoButton.Refuse();
-                return;
-            }
-            player.AutoEquip();
-            _picked = -1;
-            Feel.Instance.Ui(FeelEvent.DnaAttach);
-            _owner.RefreshAll(true);
-            foreach (var s in _slots) if (s.gameObject.activeSelf && s.Data != null) s.Pop();
-        }
-
-        public void Open(MaintenanceView owner)
-        {
-            _owner = owner;
-            _picked = -1;
             Refresh();
+            scroll.verticalNormalizedPosition = 1f;
+        }
+
+        const int SumColumns = 3;
+        Text _sumTitle;
+        readonly Text[] _sums = new Text[SumColumns];
+
+        /// <summary>목록 맨 위에 가진 DNA의 숫자를 전부 더해서 적고, 차지한 높이를 돌려준다.</summary>
+        float ShowSum()
+        {
+            var sum = Run.SumOfDna();
+            if (_sumTitle == null)
+            {
+                _sumTitle = Line(0f, 0f);
+                for (int i = 0; i < SumColumns; i++) _sums[i] = Line(i * 200f, 19f);
+            }
+            bool any = sum.Count > 0;
+            _sumTitle.text = any ? "DNA 합계" : "";
+            _sumTitle.color = Palette.Dots[7];
+            int rows = Mathf.CeilToInt(sum.Count / (float)SumColumns);
+            for (int i = 0; i < SumColumns; i++)
+            {
+                int from = i * rows;
+                _sums[i].text = any && from < sum.Count ? StatText.Describe("", sum.GetRange(from, Mathf.Min(rows, sum.Count - from))) : "";
+            }
+            return any ? 19f + rows * 15f + 14f : 0f;
+        }
+
+        Text Line(float x, float y)
+        {
+            var text = Instantiate(rowPrefab.EffectText, scroll.content);
+            var r = text.rectTransform;
+            r.anchorMin = r.anchorMax = r.pivot = new Vector2(0f, 1f);
+            r.anchoredPosition = new Vector2(x + 4f, -y);
+            r.sizeDelta = new Vector2(150f, 15f);
+            text.raycastTarget = false;
+            text.verticalOverflow = VerticalWrapMode.Overflow;
+            text.horizontalOverflow = HorizontalWrapMode.Overflow;
+            return text;
         }
 
         public void Refresh()
         {
-            if (Cell == null) return;
-            portrait.Show(CellWorld.Instance.Player.Look);
-            sizeText.text = Mathf.RoundToInt(Cell.Size).ToString();
-
-            while (_slots.Count < Cell.DnaCapacity) _slots.Add(Instantiate(slotPrefab, slotRoot));
-            for (int i = 0; i < _slots.Count; i++)
+            _sorted.Clear();
+            _sorted.AddRange(Run.dna);
+            _sorted.Sort((a, b) => a.grade != b.grade ? b.grade.CompareTo(a.grade) : string.CompareOrdinal(a.name, b.name));
+            while (_rows.Count < _sorted.Count) _rows.Add(Instantiate(rowPrefab, scroll.content));
+            for (int i = 0; i < _rows.Count; i++)
             {
-                _slots[i].gameObject.SetActive(i < Cell.DnaCapacity);
-                if (i < Cell.DnaCapacity) _slots[i].Bind(i < Cell.Dna.Count ? Cell.Dna[i] : null, i, false, ClickSlot, _picked >= 0);
+                _rows[i].gameObject.SetActive(i < _sorted.Count);
+                if (i < _sorted.Count && _rows[i].Data != _sorted[i]) _rows[i].Bind(_sorted[i]);
             }
-
-            // 좋은 것이 늘 앞에 오게 한다. 바꿀 DNA를 고르는 중에는 순서가 바뀌면 안 된다
-            if (_picked < 0) Run.storage.Sort((a, b) => a.grade != b.grade ? b.grade.CompareTo(a.grade) : string.CompareOrdinal(a.name, b.name));
-            while (_storage.Count < Run.storage.Count) _storage.Add(Instantiate(storagePrefab, storageRoot));
-            for (int i = 0; i < _storage.Count; i++)
-            {
-                _storage[i].gameObject.SetActive(i < Run.storage.Count);
-                if (i < Run.storage.Count) _storage[i].Bind(Run.storage[i], i, i == _picked, ClickStorage);
-            }
-
-            bool can = Run.tickets > 0;
-            rollCount.text = Run.tickets.ToString();
-            rollButton.image.color = can ? Palette.Blood : Palette.PaperShade;
-            foreach (var g in rollInk) g.color = can ? Palette.Paper : Palette.PaperDark;
-
-            bool auto = CellWorld.Instance.Player.CanAutoEquip;
-            autoButton.image.color = auto ? Palette.Amber : Palette.PaperShade;
-            autoText.color = auto ? Palette.Ink : Palette.PaperDark;
+            DnaPrey.LayOut(_rows, _sorted.Count, scroll, 2, false, ShowSum());
+            rollButton.Dead = Run.tickets <= 0;
         }
-
-        void ClickStorage(DnaCard card)
-        {
-            if (Cell.Dna.Count < Cell.DnaCapacity)
-            {
-                Cell.Dna.Add(card.Data);
-                Run.storage.RemoveAt(card.Index);
-                _picked = -1;
-                Attached(Cell.Dna.Count - 1);
-                return;
-            }
-            _picked = _picked == card.Index ? -1 : card.Index;
-            Feel.Instance.Ui(FeelEvent.UiClick);
-            Refresh();
-        }
-
-        void ClickSlot(DnaCard card)
-        {
-            int slot = card.Index;
-            if (_picked >= 0 && slot < Cell.Dna.Count)
-            {
-                (Cell.Dna[slot], Run.storage[_picked]) = (Run.storage[_picked], Cell.Dna[slot]);
-                _picked = -1;
-                Attached(slot);
-                return;
-            }
-            if (slot >= Cell.Dna.Count) return;
-            Run.storage.Add(Cell.Dna[slot]);
-            Cell.Dna.RemoveAt(slot);
-            Feel.Instance.Ui(FeelEvent.UiClick, 0.8f);
-            Changed();
-        }
-
-        void Attached(int slot)
-        {
-            Feel.Instance.Ui(FeelEvent.DnaAttach);
-            Changed();
-            _slots[slot].Pop();
-        }
-
-        void Changed()
-        {
-            Cell.Rebuild();
-            _owner.RefreshAll(false);
-            _owner.PopSelected();
-        }
-
     }
 }

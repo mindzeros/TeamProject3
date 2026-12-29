@@ -12,16 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a58162101e502fd4090b62158d106597, type: 3}
   m_Name: DNA_A_Regen
   m_EditorClassIdentifier: Assembly-CSharp::CellGame.DnaData
-  isPlaceholder: 1
+  isPlaceholder: 0
   displayName: "\uC7AC\uC0DD \uC778\uC790"
   grade: 2
-  description: "\uB9E4\uCD08 \uC783\uC740 \uD06C\uAE30\uB97C {s0}% \uB418\uCC3E\uB294\uB2E4"
+  description: "\uB9E4\uCD08 \uC783\uC740 \uD06C\uAE30\uB97C \uCD5C\uB300 \uD06C\uAE30\uC758 {s0}%\uC529 \uB418\uCC3E\uB294\uB2E4"
   icon: {fileID: 21300000, guid: d8551eb2275c54743a4521bac8561d2d, type: 3}
   recommended: 0
+  only: 0
+  uselessFor: 03000000
   inGacha: 1
   weight: 1
+  scene: 
   stats:
   - stat: 82
     mode: 0
-    value: 6
+    value: 5
   abilities: []

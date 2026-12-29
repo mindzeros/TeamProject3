@@ -15,16 +15,17 @@ namespace CellGame
         [SerializeField] Text titleText;
         [SerializeField] Text nameColumn;
         [SerializeField] Text valueColumn;
-        [Tooltip("종이에 들어가는 최대 줄 수")] [SerializeField] int maxRows = 16;
+        [Tooltip("화면에 들어가는 최대 줄 수")] [SerializeField] int maxRows = 16;
 
-        readonly StringBuilder _names = new StringBuilder(), _values = new StringBuilder();
+        readonly StringBuilder _names = new StringBuilder(), _values = new StringBuilder(), _sideNames = new StringBuilder(), _sideValues = new StringBuilder();
+        Text _sideNameColumn, _sideValueColumn;
         StatSheet _stats;
         int _rows;
 
         /// <summary>기본값이 1인 배율 능력치. 앞에 있을수록 먼저 보인다.</summary>
         static readonly StatType[] Multipliers =
         {
-            StatType.BossPower, StatType.JudgeSize, StatType.DrainHeal, StatType.DrainReach, StatType.DashDistance, StatType.DashChargeSpeed,
+            StatType.JudgeSize, StatType.DrainHeal, StatType.DrainReach, StatType.DashDistance, StatType.DashChargeSpeed,
             StatType.ThrowRange, StatType.XpGain, StatType.PickupRange, StatType.PelletGain, StatType.BumpForce, StatType.Swallow, StatType.SizeSlow,
         };
 
@@ -36,12 +37,30 @@ namespace CellGame
             var cell = player.Biggest;
             _names.Clear();
             _values.Clear();
+            _sideNames.Clear();
+            _sideValues.Clear();
             _rows = 0;
             portrait.Show(player.Look);
+            portrait.Rim(Palette.Dots[23]);
             titleText.text = tech != null ? tech.displayName : "세포";
             if (cell != null) Fill(player, config, cell);
             nameColumn.text = _names.ToString();
             valueColumn.text = _values.ToString();
+            if (_sideNameColumn == null)
+            {
+                _sideNameColumn = Beside(nameColumn, 232f);
+                _sideValueColumn = Beside(valueColumn, 114f);
+            }
+            _sideNameColumn.text = _sideNames.ToString();
+            _sideValueColumn.text = _sideValues.ToString();
+        }
+
+        /// <summary>본과 똑같은 글자 칸을 오른쪽에 하나 더 둔다. 싸움에 바로 쓰이는 짧은 수치를 적는다.</summary>
+        static Text Beside(Text source, float right)
+        {
+            var text = Instantiate(source, source.transform.parent);
+            text.rectTransform.anchoredPosition += new Vector2(right, 0f);
+            return text;
         }
 
         void Fill(PlayerController player, GameConfig config, PlayerCell cell)
@@ -73,9 +92,22 @@ namespace CellGame
             }
             if (_stats.Has(StatType.DrainBigger)) Row(StatText.NameOf(StatType.DrainBigger), "x" + StatText.Number(_stats.Get(StatType.DrainBigger)));
 
+            // 옆 칸: 급소, 회피, 회복처럼 싸우면서 바로 느끼는 것
+            Side("급소 확률", _stats.Get(StatType.CritChance), "%");
+            Side("급소 피해", config.critPower * _stats.Multiplier(StatType.CritPower) * 100f, "%", _stats.Has(StatType.CritChance));
+            Side("회피 확률", Mathf.Min(config.maxDodge, _stats.Get(StatType.Dodge)), "%");
+            Side("보스 피해", (_stats.Multiplier(StatType.BossPower) - 1f) * 100f, "%", null, true);
+            Side("특수 능력", (_stats.Multiplier(StatType.AbilityPower) - 1f) * 100f, "%", null, true);
+            Side("탄막 방어", Mathf.Min(90f, _stats.Get(StatType.BulletResist)), "%");
+            Side("초당 회복", _stats.Get(StatType.Recover), "%");
+            Side("끝장 회복", _stats.Get(StatType.KillHeal), "%");
+            Side("광란 피해", _stats.Get(StatType.FuryPower), "%", null, true);
+            Side("광란 시간", _stats.Get(StatType.FuryTime), "초");
+            Side("상한 살", _stats.Get(StatType.Venom), "%");
+            Side("썩는 속도", _stats.Get(StatType.Rot), "%");
+            Side("죽음 폭발", _stats.Get(StatType.LastBurst), "%");
+
             Amount(StatType.DashCharges, "번");
-            Amount(StatType.BulletResist, "%", 90f);
-            Amount(StatType.Recover, "%");
             Amount(StatType.SizeRegen, "");
             Amount(StatType.SoloSize, "%");
             foreach (var stat in Multipliers) Percent(stat);
@@ -87,6 +119,15 @@ namespace CellGame
             if (_rows++ > 0) { _names.Append('\n'); _values.Append('\n'); }
             _names.Append(label);
             _values.Append(value);
+        }
+
+        /// <param name="show">비우면 0이 아닐 때만 적는다</param>
+        void Side(string label, float value, string unit, bool? show = null, bool plus = false)
+        {
+            if (!(show ?? Mathf.Abs(value) > 0.001f)) return;
+            if (_sideNames.Length > 0) { _sideNames.Append('\n'); _sideValues.Append('\n'); }
+            _sideNames.Append(label);
+            _sideValues.Append(plus && value > 0f ? "+" : "").Append(StatText.Number(value)).Append(unit);
         }
 
         /// <summary>배율 능력치를 기본보다 얼마나 달라졌는지로 적는다.</summary>

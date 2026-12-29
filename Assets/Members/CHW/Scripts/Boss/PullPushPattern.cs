@@ -10,6 +10,7 @@ namespace CellGame
         [Tooltip("몇 번 반복하나")] public int times = 2;
         public float pullTime = 1.6f;
         [Tooltip("끌어당기는 세기")] public float pullForce = 26f;
+        [Tooltip("다 끌어당긴 뒤 밀어내기까지. 이때 물러난다")] public float windup = 0.5f;
         [Tooltip("밀어낼 때 한 번에 주는 힘")] public float pushForce = 15f;
         [Tooltip("영향을 주는 거리")] public float range = 14f;
 
@@ -35,11 +36,11 @@ namespace CellGame
                     foreach (var body in users)
                     {
                         if (!body.Alive) continue;
-                        if (ring <= 0f) { Feel.Instance.ShockwaveInward(body.Position, range * 0.6f, boss.Data.glow, 0.5f); body.Visual.Punch(-0.25f); }
+                        if (ring <= 0f) { Feel.Instance.ShockwaveInward(body.Position, body.Radius + range * 0.5f, boss.Data.glow, 0.5f); body.Visual.Punch(-0.25f); }
                         foreach (var cell in CellWorld.Instance.Player.Cells)
                         {
                             Vector2 to = body.Position - cell.Position;
-                            float near = 1f - Mathf.Clamp01(to.magnitude / range);
+                            float near = 1f - Mathf.Clamp01((to.magnitude - body.Radius) / (range * CellWorld.Instance.ViewScale));
                             cell.Knock += to.normalized * (pullForce * near * Time.deltaTime);
                         }
                     }
@@ -47,21 +48,22 @@ namespace CellGame
                     yield return null;
                 }
 
+                yield return boss.Charge(users, windup);
                 foreach (var body in users)
                 {
                     if (!body.Alive) continue;
                     boss.Muzzle(body, 1.6f);
-                    Feel.Instance.Shockwave(body.Position, range * 0.7f, boss.Data.glow, 0.45f);
+                    Feel.Instance.Shockwave(body.Position, body.Radius + range * 0.6f, boss.Data.glow, 0.45f);
                     foreach (var cell in CellWorld.Instance.Player.Cells)
                     {
                         Vector2 away = cell.Position - body.Position;
-                        if (away.magnitude < range) cell.Knock += away.normalized * pushForce;
+                        if (away.magnitude - body.Radius < range * CellWorld.Instance.ViewScale) cell.Knock += away.normalized * pushForce;
                     }
                     float offset = Random.value * 360f;
                     int count = boss.More(burstCount);
                     for (int i = 0; i < count; i++) boss.Fire(body, offset + 360f * i / count, burstSpeed, bulletRadius, damage, life);
                 }
-                yield return new WaitForSeconds(0.7f);
+                yield return new Pause(0.7f);
             }
         }
     }

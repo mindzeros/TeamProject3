@@ -19,21 +19,22 @@ MonoBehaviour:
   glow: {r: 1, g: 0.8352941, b: 0.22745098, a: 1}
   bulletColor: {r: 1, g: 0.72156864, b: 0.12156863, a: 1}
   size: 300
-  playerSizeRatio: 1.6
+  bulk: 1
   bodyCount: 1
   sizeCostPerBullet: 0.08
   minPercentFromBullets: 35
   phases:
   - startsAtPercent: 100
     patterns:
-    - {fileID: 11400000, guid: 3a57f77300d285e40b07a815df2422ca, type: 2}
+    - {fileID: 11400000, guid: 404c2b5637c69d0df245489ef7726dde, type: 2}
     - {fileID: 11400000, guid: 5921d7507b2b5e942b69c70c5c27bedb, type: 2}
     restTime: 1.3
     speed: 0.36
   - startsAtPercent: 60
     patterns:
+    - {fileID: 11400000, guid: 0c090084dbb14503fe5aedeb85812dd6, type: 2}
     - {fileID: 11400000, guid: f9100eaefcdefed4a844803375676b0c, type: 2}
-    - {fileID: 11400000, guid: 5e20a0b48077c9641b78e49f77339abf, type: 2}
+    - {fileID: 11400000, guid: 404c2b5637c69d0df245489ef7726dde, type: 2}
     restTime: 0.9
     speed: 0.44
   xp: 80

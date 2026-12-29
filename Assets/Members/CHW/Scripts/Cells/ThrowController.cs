@@ -119,6 +119,23 @@ namespace CellGame
             if (_enemy != null && _enemy.Giant && _held >= giantHoldTime) Throw();
         }
 
+        /// <summary>탄을 막은 만큼 붙잡은 것이 깎인다. 큰 덩어리일수록 오래 버틴다.</summary>
+        public void Wear(int bullets)
+        {
+            if (bullets <= 0 || !Holding) return;
+            float amount = bullets * Config.guardWear * Mathf.Max(1f, Mathf.Sqrt(Player.TotalSize / 90f));
+            if (_enemy != null)
+            {
+                _enemy.TakeDamage(amount, null);
+                if (!_enemy.Alive) Cancel();
+                return;
+            }
+            if (!_debris.Wear(amount)) return;
+            var broken = _debris;
+            Cancel();
+            CellWorld.Instance.Debris.Shatter(broken);
+        }
+
         /// <summary>붙잡고 있을수록 몸이 뒤로 당겨지고, 다 모이면 줄이 깜빡인다.</summary>
         void Wind(Vector2 dir)
         {
@@ -178,10 +195,11 @@ namespace CellGame
         }
 
         /// <summary>붙잡은 것 없이 덩어리를 만들어 던진다. 자동 던지기에 쓴다.</summary>
-        public void ThrowFree(PlayerCell hand, Vector2 dir, float power)
+        /// <param name="count">0보다 크면 던지는 수를 늘리는 능력치와 상관없이 이만큼만 던진다</param>
+        public void ThrowFree(PlayerCell hand, Vector2 dir, float power, int count = 0)
         {
             if (dir == Vector2.zero) dir = Vector2.right;
-            Fan(hand, hand.Position + dir * hand.Radius, dir, Mathf.Max(12f, hand.Size * 0.12f), power, true);
+            Fan(hand, hand.Position + dir * hand.Radius, dir, Mathf.Max(12f, hand.Size * 0.12f), power, true, count);
             hand.Visual.Pull(dir, 0.2f);
             Feel.Instance.Play(FeelEvent.Throw, hand.Position, 0.5f, Player.CellColor);
         }
@@ -201,9 +219,9 @@ namespace CellGame
         }
 
         /// <summary>한 번에 더 던지는 수만큼 부채꼴로 덧붙인다. 덧붙은 것은 맞든 빗나가든 사라진다.</summary>
-        void Fan(PlayerCell hand, Vector2 from, Vector2 dir, float size, float power, bool middle)
+        void Fan(PlayerCell hand, Vector2 from, Vector2 dir, float size, float power, bool middle, int count = 0)
         {
-            int extra = Mathf.RoundToInt(hand.Stats.Get(StatType.ThrowCount));
+            int extra = count > 0 ? count - 1 : Mathf.RoundToInt(hand.Stats.Get(StatType.ThrowCount));
             for (int i = middle ? 0 : 1; i <= extra; i++)
             {
                 float angle = (i + 1) / 2 * fanAngle * (i % 2 == 0 ? -1f : 1f);

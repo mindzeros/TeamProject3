@@ -9,10 +9,11 @@ namespace CellGame
         /// <summary>고른 시작 노드. 아직 안 골랐으면 null.</summary>
         public TechTreeData tech;
         /// <summary>지금까지 고른 노드. 고른 순서대로다.</summary>
-        public readonly List<TechNode> picked = new List<TechNode>();
+        public readonly List<NodePick> picked = new List<NodePick>();
         /// <summary>지금 고를 수 있는 노드. 시작 노드를 고르기 전에는 비어 있다.</summary>
-        public readonly List<TechNode> choices = new List<TechNode>();
-        public readonly List<DnaData> storage = new List<DnaData>();
+        public readonly List<NodePick> choices = new List<NodePick>();
+        /// <summary>뽑은 DNA. 뽑는 순간부터 이번 판이 끝날 때까지 모든 세포에 늘 적용된다.</summary>
+        public readonly List<DnaData> dna = new List<DnaData>();
         public readonly List<StageData> cleared = new List<StageData>();
         /// <summary>지금 고를 수 있는 맵.</summary>
         public readonly List<StageData> stageChoices = new List<StageData>();
@@ -21,8 +22,8 @@ namespace CellGame
         public int pointsEarned;
         public float xp;
         public int tickets;
-        /// <summary>지금까지 뽑은 횟수와, 그중 A급 이상이 나온 횟수.</summary>
-        public int pulls, highPulls;
+        /// <summary>지금까지 뽑은 횟수.</summary>
+        public int pulls;
         public int kills;
         public int giants;
         public int bossKills;
@@ -33,74 +34,81 @@ namespace CellGame
 
         // ───────────────────────── 노드 ─────────────────────────
 
-        /// <summary>시작 노드를 고른다. 다른 시작 노드의 가지로는 더 이상 갈 수 없다.</summary>
+        /// <summary>시작 노드를 고른다. 그 뒤로는 이 시작 노드의 모든 노드와 공용 변이가 후보로 나온다.</summary>
         public bool TryStart(TechTreeData start, GameDatabase db)
         {
             if (tech != null || nodePoints < 1) return false;
             nodePoints--;
             tech = start;
-            FillChoices(start.first, db);
+            FillChoices(db);
             return true;
         }
 
-        public bool TryPick(TechNode node, GameDatabase db)
+        public bool TryPick(NodePick pick, GameDatabase db)
         {
-            if (nodePoints < 1 || !choices.Contains(node)) return false;
+            if (nodePoints < 1 || !choices.Contains(pick)) return false;
             nodePoints--;
-            picked.Add(node);
-            FillChoices(node.next, db);
+            picked.Add(pick);
+            FillChoices(db);
             return true;
         }
 
-        void FillChoices(List<string> ids, GameDatabase db)
+        /// <summary>
+        /// 고른 횟수가 다 차지 않은 노드는 언제든 다시 나온다. 공용 변이가 얼마나 섞이는지는 GameConfig의 commonNodeWeight에 있다.
+        /// </summary>
+        void FillChoices(GameDatabase db)
         {
             choices.Clear();
-            foreach (string id in ids)
-            {
-                var node = tech.Find(id);
-                if (node != null) choices.Add(node);
-            }
-            if (choices.Count > 0) return;
-
-            // 가지 끝: 공용 변이 중에서 무작위로 셋. 특수 능력이 있는 변이는 한 번만 나오고, 내 시작 노드 전용이 있으면 하나는 꼭 섞인다
+            var pool = new List<(TechNode node, float weight)>();
+            foreach (var node in tech.nodes)
+                if (IsUseful(node)) pool.Add((node, node.weight));
             var common = db.Tech(TechType.None);
-            if (common == null) return;
-            var pool = new List<TechNode>();
-            foreach (var node in common.nodes)
-                if ((node.only == TechType.None || node.only == tech.type) && (node.abilities.Count == 0 || !picked.Contains(node))) pool.Add(node);
-            var own = pool.FindAll(n => n.only != TechType.None);
-            if (own.Count > 0)
+            if (common != null)
+                foreach (var node in common.nodes)
+                    if ((node.only == TechType.None || node.only == tech.type) && IsUseful(node)) pool.Add((node, node.weight * db.config.commonNodeWeight));
+
+            while (choices.Count < db.config.nodeChoices && pool.Count > 0)
             {
-                choices.Add(own[Random.Range(0, own.Count)]);
-                pool.Remove(choices[0]);
+                float total = 0f;
+                foreach (var p in pool) total += Mathf.Max(0.0001f, p.weight);
+                float roll = Random.value * total;
+                int at = 0;
+                while (at < pool.Count - 1 && (roll -= Mathf.Max(0.0001f, pool[at].weight)) > 0f) at++;
+                choices.Add(new NodePick(pool[at].node, TimesPicked(pool[at].node) + 1));
+                pool.RemoveAt(at);
             }
-            while (choices.Count < 3 && pool.Count > 0)
-            {
-                int i = Random.Range(0, pool.Count);
-                choices.Add(pool[i]);
-                pool.RemoveAt(i);
-            }
-            int place = Random.Range(0, choices.Count);
-            (choices[0], choices[place]) = (choices[place], choices[0]);
+        }
+
+        int TimesPicked(TechNode node)
+        {
+            int n = 0;
+            foreach (var p in picked) if (p.node == node) n++;
+            return n;
+        }
+
+        /// <summary>아직 더 고를 수 있고, 지금 가진 것으로 효과를 볼 수 있는 노드인지.</summary>
+        bool IsUseful(TechNode node)
+        {
+            if (TimesPicked(node) >= node.maxPicks) return false;
+            // 특수 능력 피해는 특수 능력이 있는 DNA를 뽑은 뒤에만 나온다. 안 그러면 꽝이다
+            bool forAbility = node.stats.Exists(m => m.stat == StatType.AbilityPower);
+            return !forAbility || dna.Exists(d => d.abilities.Count > 0);
         }
 
         // ───────────────────────── 뽑기 ─────────────────────────
 
-        /// <summary>뽑기권 한 장으로 DNA를 뽑아 보관함에 넣는다. 시작 뽑기에는 A급 이상이 정해진 수만큼 꼭 섞인다.</summary>
+        /// <summary>뽑기권 한 장으로 DNA를 뽑는다. 이미 가진 것은 다시 나오지 않고, 뽑자마자 모든 세포에 적용된다.</summary>
         public DnaData Pull(GameDatabase db)
         {
             if (tickets <= 0) return null;
-            int left = db.config.startPulls - pulls;
-            bool must = left > 0 && db.config.startGuaranteedA - highPulls >= left;
-            var owned = new HashSet<DnaData>(storage);
-            foreach (var cell in CellWorld.Instance.Player.Cells) owned.UnionWith(cell.Dna);
-            var dna = db.RollDna(must ? DnaGrade.A : DnaGrade.C, owned, CellWorld.Instance.Player.SharedStats.Multiplier(StatType.GachaLuck));
-            if (dna == null) { Debug.LogWarning("뽑기에 넣을 DNA가 하나도 없습니다."); return null; }
+            var player = CellWorld.Instance.Player;
+            var got = db.RollDna(dna, tech != null ? tech.type : TechType.None, player.SharedStats.Multiplier(StatType.GachaLuck));
+            if (got == null) { Debug.LogWarning("뽑기에 넣을 DNA가 하나도 없습니다."); return null; }
             tickets--;
             pulls++;
-            if (dna.grade >= DnaGrade.A) highPulls++;
-            storage.Add(dna);
-            return dna;
+            dna.Add(got);
+            player.RebuildStats();
+            return got;
         }
 
         // ───────────────────────── 맵 ─────────────────────────
@@ -124,25 +132,42 @@ namespace CellGame
 
         // ───────────────────────── 능력치 ─────────────────────────
 
-        /// <summary>노드와 연구를 합친, 모든 내 세포가 공유하는 능력치.</summary>
+        /// <summary>연구, DNA, 노드를 합친 능력치. 모든 내 세포가 똑같이 쓴다.</summary>
         public void BuildSharedStats(StatSheet sheet, GameDatabase db, SaveData save)
         {
             sheet.Clear();
             foreach (var meta in db.metaUpgrades)
                 if (meta != null) sheet.Add(meta.stats, save.LevelOf(meta));
+            foreach (var d in dna) sheet.Add(d.stats);
 
             if (tech == null) return;
             sheet.Add(tech.baseStats);
-            foreach (var node in picked) sheet.Add(node.stats);
+            foreach (var pick in picked) sheet.Add(pick.stats);
             sheet.Add(new StatModifier(StatType.SizeLimit, ModifierMode.Percent, db.config.sizeLimitPerStage), cleared.Count);
+        }
+
+        /// <summary>가진 DNA의 숫자를 능력치마다 하나로 더한 목록. 화면에 'DNA 합계'로 적는다.</summary>
+        public List<StatModifier> SumOfDna()
+        {
+            var sum = new List<StatModifier>();
+            foreach (var d in dna)
+                foreach (var m in d.stats)
+                {
+                    int i = sum.FindIndex(s => s.stat == m.stat && s.mode == m.mode);
+                    if (i < 0) sum.Add(m);
+                    else sum[i] = new StatModifier(m.stat, m.mode, sum[i].value + m.value);
+                }
+            sum.Sort((a, b) => a.stat != b.stat ? ((int)a.stat).CompareTo((int)b.stat) : a.mode.CompareTo(b.mode));
+            return sum;
         }
 
         public void CollectAbilities(List<CellAbility> result)
         {
             result.Clear();
+            // DNA가 바닥나서 같은 것을 또 뽑았을 때, 능력까지 두 번 터지지는 않게 한다
+            foreach (var d in dna) foreach (var ability in d.abilities) if (!result.Contains(ability)) result.Add(ability);
             if (tech == null) return;
             result.AddRange(tech.baseAbilities);
-            foreach (var node in picked) result.AddRange(node.abilities);
         }
     }
 }

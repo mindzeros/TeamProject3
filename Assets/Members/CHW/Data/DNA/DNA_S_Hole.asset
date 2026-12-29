@@ -15,11 +15,14 @@ MonoBehaviour:
   isPlaceholder: 0
   displayName: "\uBE14\uB799\uD640"
   grade: 3
-  description: "\uC8FC\uBCC0\uC758 \uBAA8\uB4E0 \uAC83\uC774 \uBE68\uB824 \uB4E4\uC5B4\uC628\uB2E4"
+  description: "\uBAA8\uB4E0 \uAC83\uC774 \uBE68\uB824 \uB4E4\uC5B4\uC640 \uB9E4\uCD08 {a0.drainPercent}%\uC529 \uBE7C\uC557\uAE34\uB2E4"
   icon: {fileID: 21300000, guid: f7a38d352ea5a3847b5eb34dd96a3254, type: 3}
   recommended: 4
+  only: 0
+  uselessFor: 
   inGacha: 1
   weight: 1
+  scene: 
   stats: []
   abilities:
   - {fileID: 11400000, guid: 7b68d67f90d835b44b65e4eb74748599, type: 2}

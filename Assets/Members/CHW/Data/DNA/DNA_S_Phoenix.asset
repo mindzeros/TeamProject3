@@ -15,11 +15,14 @@ MonoBehaviour:
   isPlaceholder: 0
   displayName: "\uBD88\uC0AC\uC870"
   grade: 3
-  description: "{a0.cooldown}\uCD08\uB9C8\uB2E4 \uD55C \uBC88, \uC8FD\uC5B4\uB3C4 \uC628\uC804\uD788 \uC0B4\uC544\uB09C\uB2E4"
+  description: "\uC8FD\uC5B4\uB3C4 {a0.sizePercent}% \uD06C\uAE30\uB85C \uB418\uC0B4\uC544\uB09C\uB2E4. {a0.cooldown}\uCD08\uB9C8\uB2E4"
   icon: {fileID: 21300000, guid: d6e1c7b199d618948b9bda3a659aabd9, type: 3}
   recommended: 0
+  only: 0
+  uselessFor: 
   inGacha: 1
   weight: 1
+  scene: 
   stats: []
   abilities:
   - {fileID: 11400000, guid: 9b493b393b818ca42b2d117a02399414, type: 2}

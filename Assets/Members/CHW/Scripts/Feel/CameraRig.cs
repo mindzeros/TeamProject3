@@ -73,7 +73,10 @@ namespace CellGame
             var config = CellWorld.Instance.Config;
             float reach = 0f;
             foreach (var cell in player.Cells) reach = Mathf.Max(reach, (cell.Position - player.Center).magnitude + cell.Radius);
-            return Mathf.Min(config.cameraMaxSize, config.cameraBaseSize + reach * config.cameraPerRadius);
+            // 큰 보스와 싸울 때는 비킬 자리가 보이게 더 물러난다
+            var boss = CellWorld.Instance.Boss.Active ? CellWorld.Instance.Boss.Leader : null;
+            float far = config.cameraBaseSize + reach * config.cameraPerRadius + (boss != null ? boss.Radius * config.cameraPerBossRadius : 0f);
+            return Mathf.Min(config.cameraMaxSize, far);
         }
 
         void LateUpdate()

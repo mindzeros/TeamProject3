@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CellGame.TendrilAbility
   isPlaceholder: 0
   interval: 0
-  onlyBiggest: 0
-  count: 2
+  onlyBiggest: 1
+  count: 3
   range: 4.5
-  ownPercent: 10
-  healPercent: 55
+  ownPercent: 14
+  healPercent: 35
   slowPercent: 25
   width: 0.16
   color: {r: 1, g: 0.31, b: 0.63, a: 1}

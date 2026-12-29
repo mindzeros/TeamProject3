@@ -17,7 +17,7 @@ MonoBehaviour:
   onlyBiggest: 0
   perCell: 0
   perCellMax: 80
-  whenAlone: 40
+  whenAlone: 100
   againstInfected: 0
   againstSlowed: 0
   againstBigger: 0

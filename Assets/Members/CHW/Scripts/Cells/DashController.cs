@@ -131,7 +131,7 @@ namespace CellGame
         }
 
         /// <summary>대쉬 한 번이 다시 차는 데 걸리는 시간 (초).</summary>
-        public float CooldownNow => Mathf.Max(0.05f, Config.dashCooldown * Stats.Multiplier(StatType.DashCooldown));
+        public float CooldownNow => Mathf.Max(Config.dashCooldownMin, Config.dashCooldown * Stats.Multiplier(StatType.DashCooldown));
 
         void Launch(float charge)
         {

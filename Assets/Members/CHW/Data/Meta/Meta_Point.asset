@@ -19,7 +19,7 @@ MonoBehaviour:
   place: {x: 1, y: 4}
   requires: []
   color: {r: 1, g: 0.6039216, b: 0.5019608, a: 1}
-  maxLevel: 3
+  maxLevel: 2
   firstCost: 80
   costIncrease: 80
   stats:

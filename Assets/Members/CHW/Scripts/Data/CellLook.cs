@@ -14,6 +14,8 @@ namespace CellGame
         [Tooltip("몸 가운데 색")] public Color inner = new Color(0.5f, 0.9f, 1f);
         [Tooltip("몸 가장자리 색")] public Color outer = new Color(0.8f, 0.25f, 0.3f);
 
+        [Tooltip("켜면 눈처럼 구르지 않고 늘 상대를 바라본다. 세포핵 무늬의 한가운데가 눈동자다")] public bool gazes;
+
         [Header("돌기")]
         public Color spike = Color.red;
         [Range(0, 40)] public int spikeCount;

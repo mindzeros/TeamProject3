@@ -19,36 +19,52 @@ MonoBehaviour:
   glow: {r: 0.29411766, g: 1, b: 0.5411765, a: 1}
   bulletColor: {r: 1, g: 0.3529412, b: 0.8156863, a: 1}
   size: 300
-  playerSizeRatio: 2.1
+  bulk: 1
   bodyCount: 1
   sizeCostPerBullet: 0.08
-  minPercentFromBullets: 35
+  minPercentFromBullets: 40
   phases:
   - startsAtPercent: 100
     patterns:
     - {fileID: 11400000, guid: aec0acb6668c7a74a9a4105a685472d2, type: 2}
+    - {fileID: 11400000, guid: 906daefc9d6bd41a4cc1a137be566522, type: 2}
+    - {fileID: 11400000, guid: 028181dc59608e95a38d257a2bf579a0, type: 2}
     - {fileID: 11400000, guid: 24710be1860c6d9418077f90f0ced3a3, type: 2}
+    - {fileID: 11400000, guid: abac90668cda7e11854cfde1d7ff6a6e, type: 2}
     - {fileID: 11400000, guid: 81a17712fdcea38479b59830c7e3bf3e, type: 2}
-    restTime: 0.9
-    speed: 0.36
-  - startsAtPercent: 65
-    patterns:
-    - {fileID: 11400000, guid: fd135829be54bef4bbe2a699a6eef37d, type: 2}
-    - {fileID: 11400000, guid: 8a447501c44c7b9449adc792209995f4, type: 2}
-    - {fileID: 11400000, guid: 240a616e15732884b868081e21b65bc3, type: 2}
     restTime: 0.8
-    speed: 0.44
-    cover: {fileID: 11400000, guid: 5bebd792ee397a50b720ba64ceca7ad1, type: 2}
-    coverRest: 2.4
-  - startsAtPercent: 35
+    speed: 0.4
+    cover: {fileID: 0}
+    coverRest: 2
+    wallRadius: 0
+  - startsAtPercent: 60
     patterns:
-    - {fileID: 11400000, guid: bc158757ff0bc634a81f67064e1d57aa, type: 2}
-    - {fileID: 11400000, guid: 604238c57b56aa047aa14c30ea158b60, type: 2}
+    - {fileID: 11400000, guid: e627c3965da09dfc9d0a3f436ec41ddb, type: 2}
+    - {fileID: 11400000, guid: 7426559b7a45a566466aa59d81c06430, type: 2}
+    - {fileID: 11400000, guid: 028181dc59608e95a38d257a2bf579a0, type: 2}
+    - {fileID: 11400000, guid: fd135829be54bef4bbe2a699a6eef37d, type: 2}
+    - {fileID: 11400000, guid: abac90668cda7e11854cfde1d7ff6a6e, type: 2}
+    - {fileID: 11400000, guid: 8a447501c44c7b9449adc792209995f4, type: 2}
+    restTime: 0.65
+    speed: 0.48
+    cover: {fileID: 0}
+    coverRest: 2.4
+    wallRadius: 0
+  - startsAtPercent: 28
+    patterns:
     - {fileID: 11400000, guid: 964c9891e0b10454387ee581fbb46d6e, type: 2}
-    restTime: 0.55
-    speed: 0.5
-    cover: {fileID: 11400000, guid: 9cf2db6d8a248e3b94281537ae4fa84d, type: 2}
+    - {fileID: 11400000, guid: e627c3965da09dfc9d0a3f436ec41ddb, type: 2}
+    - {fileID: 11400000, guid: 906daefc9d6bd41a4cc1a137be566522, type: 2}
+    - {fileID: 11400000, guid: 604238c57b56aa047aa14c30ea158b60, type: 2}
+    - {fileID: 11400000, guid: 028181dc59608e95a38d257a2bf579a0, type: 2}
+    restTime: 0.45
+    speed: 0.54
+    cover: {fileID: 0}
     coverRest: 2.5
+    wallRadius: 0
+  nextForm: {fileID: 11400000, guid: f654de78ea0e19fd48103d5194da6c43, type: 2}
+  reviveSeconds: 4.6
+  recoverPercent: 45
   xp: 80
   pelletDrop: 40
   stats: []

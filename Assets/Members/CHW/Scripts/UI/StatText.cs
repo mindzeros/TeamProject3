@@ -32,12 +32,12 @@ namespace CellGame
         /// <summary>글 속의 수치만 다른 색으로 칠한다. 글자 칸에 Rich Text가 켜져 있어야 한다.</summary>
         public static string Mark(string text, Color? color = null)
         {
-            string hex = ColorUtility.ToHtmlStringRGB(color ?? Palette.Blood);
+            string hex = ColorUtility.ToHtmlStringRGB(color ?? Palette.Figure);
             return Figure.Replace(text, m => $"<color=#{hex}>{m.Value}</color>");
         }
 
         /// <summary>특수 효과 설명과 능력치를 한 줄씩 이어 붙인다. 수치에는 색이 들어간다.</summary>
-        /// <param name="figure">수치 색. 비우면 종이 위에서 잘 보이는 빨강</param>
+        /// <param name="figure">수치 색. 비우면 늘 쓰는 밝은 호박색</param>
         public static string Describe(string special, IReadOnlyList<StatModifier> stats, IReadOnlyList<CellAbility> abilities = null, Color? figure = null)
         {
             var used = new HashSet<int>();
@@ -91,8 +91,9 @@ namespace CellGame
 
         public static string Number(float value) => value.ToString("0.##");
 
-        static bool IsSwitch(StatType s) => s == StatType.CanMerge || s == StatType.PelletBlock || s == StatType.ThrowReturn || s == StatType.ThrowGiant;
+        public static bool IsSwitch(StatType s) => s == StatType.PelletBlock || s == StatType.ThrowReturn || s == StatType.ThrowGiant;
         /// <summary>더하기로 적어도 단위가 %인 능력치.</summary>
-        static bool IsPercent(StatType s) => s == StatType.DamageResist || s == StatType.BulletResist || s == StatType.SoloSize || s == StatType.Recover || s == StatType.ThrowSizeLimit || s == StatType.ThrowCharge || s == StatType.InfectPower || s == StatType.IdleDrain;
+        static bool IsPercent(StatType s) => s == StatType.DamageResist || s == StatType.BulletResist || s == StatType.SoloSize || s == StatType.Recover || s == StatType.ThrowSizeLimit || s == StatType.ThrowCharge || s == StatType.InfectPower || s == StatType.IdleDrain
+            || s == StatType.Venom || s == StatType.FuryPower || s == StatType.CritChance || s == StatType.Dodge || s == StatType.KillHeal || s == StatType.Rot || s == StatType.LastBurst;
     }
 }

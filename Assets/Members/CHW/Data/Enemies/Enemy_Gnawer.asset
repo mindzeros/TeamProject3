@@ -18,10 +18,10 @@ MonoBehaviour:
   visualScale: 1.2
   glow: {r: 1, g: 0.8509804, b: 0.5411765, a: 1}
   sizeRange: {x: 26, y: 46}
-  followPlayerSize: 0.75
+  followPlayerSize: 0.92
   playerSizeRatio: {x: 0.5, y: 0.9}
   giant: 0
-  ramPercent: 8
+  ramPercent: 4
   speed: 0.62
   ignoreSizeSlow: 0
   sight: 9
@@ -33,7 +33,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ae05a12d850ea1048a1eaf71fe93d91a, type: 2}
   xp: 17
   pelletDrop: 6
-  ticketChance: 3
+  ticketChance: 0.4
   stats:
   - stat: 3
     mode: 0

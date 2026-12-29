@@ -19,6 +19,9 @@ namespace CellGame
         static readonly int DotId = Shader.PropertyToID("_Dot");
         static readonly int DitherId = Shader.PropertyToID("_Dither");
         static readonly int GlobalDotId = Shader.PropertyToID("_CellGameDot");
+        static readonly int ShadeId = Shader.PropertyToID("_CellGameShade");
+        static readonly int LensId = Shader.PropertyToID("_CellGameLens");
+        static readonly int AnchorId = Shader.PropertyToID("_CellGameAnchor");
         const int Steps = 32;
 
         [SerializeField] PixelLook look;
@@ -31,6 +34,8 @@ namespace CellGame
         Texture2D _lut;
         DotPass _pass;
         int _lutKey;
+        Vector2 _seen;
+        int _anchorX, _anchorY;
 
         /// <summary>도트 한 칸이 실제 화면에서 차지하는 픽셀 수.</summary>
         public int Dot => Mathf.Max(1, Mathf.RoundToInt(_camera.pixelHeight / (float)Mathf.Max(90, look.dotsHigh)));
@@ -76,8 +81,25 @@ namespace CellGame
             _material.SetFloat(DotId, Dot);
             _material.SetFloat(DitherId, look.dither);
             Shader.SetGlobalFloat(GlobalDotId, Dot);
+            Shader.SetGlobalFloat(ShadeId, look.dotShading ? 1f : 0f);
+            Shader.SetGlobalFloat(LensId, look.lens);
+            FollowBackdrop();
             _pass.Material = _material;
             camera.GetUniversalAdditionalCameraData().scriptableRenderer.EnqueuePass(_pass);
+        }
+
+        /// <summary>
+        /// 배경의 점무늬가 배경에 붙어 있도록 카메라가 지나간 도트 수를 센다. 위치에서 바로 구하면
+        /// 화면이 커지거나 작아질 때마다 무늬가 통째로 튀므로, 움직인 만큼만 더한다. 무늬는 4칸마다 되풀이된다.
+        /// </summary>
+        void FollowBackdrop()
+        {
+            Vector2 at = _camera.transform.position;
+            Vector2 moved = (at - _seen) / WorldDot;
+            _seen = at;
+            _anchorX = (_anchorX + Mathf.RoundToInt(moved.x)) & 3;
+            _anchorY = (_anchorY + Mathf.RoundToInt(moved.y)) & 3;
+            Shader.SetGlobalVector(AnchorId, new Vector4(_anchorX, _anchorY, 0f, 0f));
         }
 
         // ───────────────────────── 색 목록 ─────────────────────────
@@ -116,7 +138,7 @@ namespace CellGame
         }
 
         /// <summary>사람 눈에 비슷한 정도를 재기 좋은 색 좌표(OKLab).</summary>
-        static Vector3 ToLab(Color c)
+        public static Vector3 ToLab(Color c)
         {
             c = c.linear;
             float l = Cbrt(0.4122214708f * c.r + 0.5363325363f * c.g + 0.0514459929f * c.b);

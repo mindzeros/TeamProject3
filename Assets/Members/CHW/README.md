@@ -1,12 +1,12 @@
-# 세포 게임 틀
+# 미생물
 
 `Scenes/CellGame.unity`를 열고 플레이하면 타이틀부터 엔딩까지 한 판이 돌아간다.
-지금 들어 있는 숫자는 자동 플레이로 여러 판을 돌려 맞춘 값이다. 코드를 열지 않고 `Data` 폴더의 파일만 눌러서 바꾸면 된다.
+지금 들어 있는 숫자는 아직 여러 판을 돌려 맞추지 않은 첫 값이다. 난이도는 **A급 DNA 여러 개나 S급 하나는 있어야 끝까지 깬다**를 기준으로 잡았다. 코드를 열지 않고 `Data` 폴더의 파일만 눌러서 바꾸면 된다.
 칸 이름에 마우스를 올리면 설명이 나온다.
 
 ## 한 판의 순서
 
-시작 뽑기 5번 → 시작 노드 고르기 → 맵 3개 중 하나 → [전투 → 정비] x 2 → 보스 → 정비 → 맵 3개 중 하나 → … → 다섯 번째는 늘 뇌 → 엔딩
+시작 뽑기 3번 → 시작 노드 고르기 → 맵 3개 중 하나 → [전투 → 정비] x 2 → 보스 → 정비 → 맵 3개 중 하나 → … → 다섯 번째는 늘 뇌 → 엔딩
 
 ## 조작
 
@@ -25,9 +25,10 @@
 | 바꾸고 싶은 것 | 파일 |
 |---|---|
 | 시작 크기, 속도, 흡수, **서큐버스 규칙**, 분열, 합체, **차징 대쉬**, 무한맵, 경험치, 뽑기 확률, 카메라, 보상 | `Data/GameConfig` |
-| 시작 노드 4개와 그 뒤 갈림길 | `Data/Tech/Tech_White, Red, Zombie, Succubus` |
-| 갈림길이 끝난 뒤 계속 나오는 노드 | `Data/Tech/Tech_Common` (`only`를 고르면 그 시작 노드 전용) |
-| DNA | `Data/DNA/DNA_*` |
+| 시작 노드 4개와 그 뒤에 나오는 노드 | `Data/Tech/Tech_White, Red, Zombie, Succubus` |
+| 모든 시작 노드에 섞여 나오는 공용 노드 | `Data/Tech/Tech_Common` (`only`를 고르면 그 시작 노드 전용) |
+| DNA | `Data/DNA/DNA_등급_*` |
+| DNA의 등급별 확률 | `Data/GameConfig`의 `weightC~S`, 연구 `정밀 분석`이 A·S급을 올린다 |
 | 숫자로 안 되는 능력 | `Data/Abilities/*` |
 | 적, 거대 적 | `Data/Enemies/Enemy_*`, `Enemy_Giant_*` |
 | 적의 특기 (조준 사격, 탄막, 자폭, 돌진, 순간이동…) | `Data/EnemyTraits/*` |
@@ -38,7 +39,32 @@
 | 연구 노드 | `Data/Meta/Meta_*` |
 | 연구로 사는 뽑기권의 값과 개수 | `Data/GameConfig`의 `ticketCost`, `ticketCostIncrease`, `ticketStock` |
 | 소리, 흔들림, 멈칫, 입자 | `Data/FeelSettings` |
-| 도트 크기, 화면에 나올 수 있는 색 | `Data/PixelLook` |
+| 소리 파일 | `Audio`에서 같은 이름으로 덮어쓴다. 늦게 나는 소리는 `skip`으로 앞을 건너뛰고, 너무 긴 소리는 `length`로 끊는다 |
+| 배경음 | `Data/FeelSettings`의 `menuMusic`, `battleMusic`, `bossMusic`, `gachaMusic` |
+| 도트 크기, 화면에 나올 수 있는 색, 점무늬 명암(`dotShading`), 가장자리가 어두워지는 렌즈(`lens`) | `Data/PixelLook` |
+
+## 화면(UI)
+
+모든 화면이 "내 입 앞에 떠 있는 먹이" 하나로 되어 있다. 종이, 카드, 상자는 쓰지 않는다. **누를 수 있는 것에만 보라 막**을 두르고, 보기만 하는 것은 뼈 색 막이다.
+
+| 색 | 뜻 |
+|---|---|
+| 초록 | 나 |
+| 호박색 | 성장과 수치 |
+| 빨강 | 잃는 것 |
+| 보라 막 | 누를 수 있는 먹이 |
+| 청록 | 연구 데이터 |
+
+- DNA의 등급은 막에서 돋은 것의 모양과 색이다: C 매끈한 막, B 하늘색 섬모, A 분홍 혹, S 금빛 뿔. 성장 노드에는 등급이 없어서 막이 모두 매끈하다.
+- 고르는 것은 같은 크기, 같은 높이로 놓고 그림, 이름, 수치를 늘 같은 자리에 적는다. 한 화면에서 가장 밝은 것은 하나만 둔다. 나중에 눌러도 되는 버튼은 `FleshButton`의 `quiet`를 켠다.
+- 글자 뒤는 늘 어둡게 한다. 메뉴는 조직의 `shade`를 0.7~0.8로, 전투 화면은 글자 뒤에 `Hush`(그늘)를 깐다.
+- 그림으로 알 수 있는 것에는 이름표를 붙이지 않는다 (대쉬 줄, 세포 수, 삼키기 눈금, 맵 특징).
+- 전투 화면: 내 세포를 도는 호박색 줄이 경험치, 그 아래 초록 줄이 대쉬(칸 수 = 이어서 쓸 수 있는 횟수), 보스 체력의 초록 눈금이 지금 크기로 삼킬 수 있는 자리다.
+- 쿠키런 글꼴을 30보다 작게 쓸 때는 `Shaders/DotFont` 재질을 넣는다. 안 넣으면 획이 뭉친다.
+- 아이콘 대신 능력이 실제로 일어나는 장면이 막 안에 들어간다. 장면은 `Scripts/UI/Flesh/AbilityScene.cs`에 `가지.노드 id`, `Dna.파일 이름`, `Meta.파일 이름`으로 적혀 있다. 새로 만든 능력은 장면을 그려 넣기 전까지 데이터에 넣은 아이콘이 대신 나온다.
+- 장면에 나오는 적과 덩어리는 `Data/SceneCast`에서 바꾼다.
+- 움직이는 것은 마우스를 올렸거나 방금 고른 것뿐이다.
+- 색은 `Palette.Dots`의 번호로만 고른다. `Data/PixelLook`의 색 목록과 순서가 같아야 한다.
 
 ## 능력치 넣는 법
 
@@ -54,15 +80,15 @@
 
 Project 창에서 오른쪽 클릭 → Create → **세포게임**.
 
-- **DNA**: 파일만 만들면 뽑기에 들어간다. `Data/DNA`의 것을 Ctrl+D로 복제하는 게 가장 빠르다.
-- **노드**: `Tech_*`의 `nodes`에 한 칸 추가하고, 그 앞 노드의 `next`에 새 노드의 `id`를 적는다. `next`가 비면 거기서 갈림길이 끝나고 `Tech_Common`이 이어진다. 시작 노드 바로 다음 갈림길은 `first`에 적는다.
-- **연구 노드**: 파일을 만들어 `GameDatabase`의 `metaUpgrades`에 넣는다. `place`가 화면에서의 칸(가로, 세로), `requires`가 앞 노드다. 앞 노드가 여럿이면 하나만 연구해도 열리고, 비어 있으면 처음부터 열려 있다. 줄은 저절로 그려진다.
+- **DNA**: 파일만 만들면 뽑기에 들어간다. `Data/DNA`의 것을 Ctrl+D로 복제하는 게 가장 빠르다. 한 세포만 쓸 수 있으면 `only`, 어떤 세포에게 꽝이면 `uselessFor`를 고른다. 먹이 속 그림은 `scene`에 적힌 이름표로 빌려 온다.
+- **노드**: `Tech_*`의 `nodes`에 한 칸 추가하면 바로 후보에 들어간다. `weight`가 클수록 자주 나온다. `maxPicks`가 한 판에 고를 수 있는 횟수다. 적힌 숫자가 그대로 적용된다. 노드에는 평범한 수치만 넣고, 특별한 능력은 A·S급 DNA로 만든다.
+- **연구 노드**: 파일을 만들어 `GameDatabase`의 `metaUpgrades`에 넣는다. `place`가 화면에서의 칸(가로, 세로), `requires`가 앞 노드다. 앞 노드가 여럿이면 하나만 연구해도 열리고, 비어 있으면 처음부터 열려 있다. 핏줄은 저절로 그려진다.
 - **적의 특기**: 특기 파일을 적의 `traits`에 끼운다. 여러 개를 함께 넣을 수 있다.
 - **거대 적**: 적의 `giant`를 켜고 `ramPercent`(대쉬 한 방에 깎이는 양)를 정한다. 화면에는 한 번에 한 마리만 나온다.
-- **맵 특징**: 특징 파일을 맵의 `trait`에 넣는다. 맵 카드에 이름과 아이콘이 저절로 나온다.
+- **맵 특징**: 특징 파일을 맵의 `trait`에 넣는다. 맵 고르기 화면에는 이름 없이 그림만 나온다. 그림은 `Scripts/UI/Flesh/TraitScene.cs`에 장면을 그려 넣기 전까지 아이콘이 대신 나온다.
 - **보스 패턴**: 패턴 파일을 만들어 보스의 `phases` → `patterns`에 끼운다. 같은 패턴도 숫자만 다르게 여러 개 만들 수 있다.
 - **맵**: `GameDatabase`의 `stages`에 넣으면 3개 선택지에 섞여 나온다. `isFinal`을 켠 맵은 섞이지 않고 마지막에 혼자 나온다.
-- **새 특수 능력**: `Scripts/Data/Abilities`의 스크립트를 복사해 고친 뒤 파일을 만들어 DNA나 노드의 `abilities`에 넣는다.
+- **새 특수 능력**: `Scripts/Data/Abilities`의 스크립트를 복사해 고친 뒤 파일을 만들어 DNA의 `abilities`에 넣는다.
 - **새 능력치 종류**: `Scripts/Data/GameEnums.cs`의 `StatType` 맨 아래에 추가한다. 이미 있는 번호는 바꾸지 않는다.
 
 ## 새 세포 그림 넣기
@@ -78,36 +104,50 @@ Project 창에서 오른쪽 클릭 → Create → **세포게임**.
 - **무한맵**: 먹이, 덩어리, 적이 카메라를 따라 반대편에서 다시 나온다. 맵의 `arenaRadius`에 0보다 큰 값을 넣으면 그 맵만 둥근 벽이 생긴다.
 - **보스**: 화면 밖으로 달아나면 빠르게 따라붙는다 (`bossCatchUp`).
 - **서큐버스**: 전투 중에는 커지지 않는다. 흡수하면 잃은 크기만 되찾고, 최대 크기는 맵을 깨거나 노드를 찍을 때만 오른다. 탄막, 돌진, 순간이동, 끌어당기기는 그대로 다 맞는다. 싸우는 중에 멈춰 서면 1초 뒤부터 굶어서 작아지고, 오래 서 있을수록 빨라진다. 적에게 붙어서 밀고 있는 동안은 멈춘 것으로 치지 않는다.
-- **난이도**: 맵이 무작위로 나오므로, 어려워지는 정도는 맵 파일이 아니라 `GameConfig`의 `levels`에 적는다. 첫 줄이 첫 번째로 들어간 맵, 다섯째 줄이 뇌다. 난이도로 커진 피해는 한 번에 지금 크기의 절반까지만 깎는다 (`hardHitMaxPercent`).
-- **적혈구는 던지기, 백혈구는 대쉬**: 적혈구의 노드는 전부 붙잡기와 던지기다. 대쉬 갈래는 백혈구에게 있고, 공용 노드도 대쉬는 백혈구에게만, 던지기는 적혈구에게만 나온다. 차징 대쉬 자체는 누구나 쓴다.
+- **난이도**: 맵이 무작위로 나오므로, 어려워지는 정도는 맵 파일이 아니라 `GameConfig`의 `levels`에 적는다. 첫 줄이 첫 번째로 들어간 맵, 다섯째 줄이 뇌다. 난이도로 커진 피해가 한 번에 깎는 양은 `hitMaxPercent`(지금 크기의 %)로 막혀 있어, 뒤쪽 맵이라도 한 방에 죽지는 않는다.
+- **적혈구는 던지기, 백혈구는 대쉬**: 적혈구의 노드는 전부 붙잡기와 던지기다. 대쉬를 끝까지 키우는 DNA는 백혈구에게 있다. 차징 대쉬 자체는 누구나 쓴다.
 - **라운드 끝**: 시간이 끝나면 곧장 정비로 넘어가고 남은 적은 조용히 사라진다. 적이 차례로 터지고 먹이가 빨려 들어오는 연출은 보스를 잡았을 때만 나온다.
-- **합체**: E키로 합치면 DNA는 등급이 높은 것부터 칸 수만큼만 남고 나머지는 보관함으로 간다. 합체 DNA가 있으면 저절로 합쳐지고 DNA도 전부 남는다.
+- **DNA**: 뽑는 순간부터 그 판이 끝날 때까지 모든 세포에 적용된다. 끼우는 칸은 없다. 같은 DNA는 다시 나오지 않는다. C·B급은 아주 작은 수치, A급은 특별한 강화, S급은 종결 노드다. S급은 한 판에 하나만 나온다. 시작 노드를 고르기 전에는 누구에게나 쓸모 있는 것만 나온다.
+- **성장 노드**: 등급이 없는 평범한 수치 강화다. 같은 노드를 `maxPicks`번까지 고를 수 있다. 특수 능력 피해 노드는 특수 능력이 있는 DNA를 뽑은 뒤에만 나온다.
+- **더 좀비**: 나뉜 세포는 잠깐 더 아프게 문다 (`FuryPower`, `FuryTime`). 대신 나뉘어 있는 동안 몸이 썩어 줄어들고 (`Rot`, `rotPerCell`), 뜯어 먹는 동안만 멈춘다 (`rotFresh`). 합쳐도 썩은 만큼은 돌아오지 않는다. 죽는 세포는 크게 터진다 (`LastBurst`, `lastBurstBossPercent`). 좀비 살을 먹은 적은 먹은 것보다 크게 다치고(`Venom`) 잠깐 아무것도 물지 못한다(`venomSickSeconds`).
+- **마지막 보스**: 쓰러지면 `nextForm`의 모습으로 되살아난다. 쓰러져 있는 동안 내 세포가 살점을 빨아먹고 크기를 되찾는다 (`recoverPercent`). 두 번째 모습은 맵을 전기 벽으로 두르고 점점 좁힌다.
 - **거대 적**: 내 크기로는 먹지 못한다. 끝까지 모은 대쉬나 던지기로 깎고, 작아지면 먹는다. 적혈구의 거인 메치기 노드가 있으면 붙잡아 던질 수 있다. 뜯기는 양은 `giantBitePercent`로 막혀 있다.
-- **보스 상한**: 무엇으로 때리든 한 방에 깎이는 양에 상한이 있다. 거물 피해 능력치가 상한도 함께 올린다. 오래 끌면 보스가 지쳐서 작아진다.
+- **보스의 덩치**: 보스 너비가 내 세포의 몇 배인지로 정한다 (`levels`의 `bossWidth`). 탄보다 몸으로 싸운다: 덮치기(`Pounce_*`)는 그림자 안쪽 원에서, 굴러 지나가기(`Roll_*`)는 바닥에 그려진 길에서 비켜야 한다. 끝나면 잠깐 멍해진다 (`dazed`).
+- **살점과 역전**: 보스를 깎으면 살점이 떨어진다. 먹으면 잃은 몸을 되찾고 보스전을 시작할 때보다 조금 더 커진다 (`fleshPercent`, `fleshOvergrow`).
+- **시간 정지**: 적의 움직임, 특기, 날아오던 탄, 보스 패턴이 모두 멈춘다. 보스 패턴에서는 `WaitForSeconds` 대신 `Pause`를 쓴다.
+- **보스 상한**: 한 방에 온전히 들어가는 양이 정해져 있고 (`...BossMaxPercent`), 넘친 피해는 줄어서 들어간다 (`bossSoftness`). 거물 피해 능력치가 상한도 함께 올린다. 1초에 잃는 양도 `bossLossPerSecond`까지만 그대로 들어가고, 넘친 만큼은 `bossLossLeak`%만 들어간다. 오래 끌면 보스가 지쳐서 작아진다.
+- **필드와 보스의 피해는 따로다**: `levels`의 `damage`는 필드에서, `bossDamage`는 보스전에서 내가 받는 피해다. 필드에서 위협적인 적의 수는 `enemyCount`로 늘린다.
+- **보스의 예고**: 사방으로 쏘는 공격은 몸 둘레에 고리가 차오른 다음에 나온다 (`windup`, 순간이동은 `burstDelay`).
 - **부화**: 적이 죽은 자리에서 태어나는 세포도 먹을 때처럼 내가 클수록 작게 태어난다 (`hatchGrowth`).
 
 - **도감**: DNA와 노드 데이터에서 저절로 만들어진다. 따로 고칠 것이 없다.
 - **연구로 산 뽑기권**: 다음 판을 시작할 때 시작 뽑기에 더해지고 사라진다.
-- **자동 장착**: 큰 세포부터 등급이 높은 DNA를 한 개씩 돌아가며 받는다. 빈칸이 없으면 등급이 더 낮은 것과 바꾼다. 같은 등급이면 지금 시작 노드에 맞는 DNA가 먼저다.
+- **연구 초기화**: 연구 화면의 초기화 버튼을 두 번 누르면 연구가 전부 풀리고 쓴 데이터를 돌려받는다.
 
 ## 난이도를 만질 때 먼저 볼 칸
 
-- 몇 번째 맵만 너무 쉽다 / 어렵다 → `GameConfig`의 `levels`에서 그 줄. 가장 크게 바뀌는 칸은 `damage`(내가 받는 피해), `bossEase`(낮출수록 보스전이 길다), `growth`(먹어서 커지거나 되찾는 양)
+- 몇 번째 맵만 너무 쉽다 / 어렵다 → `GameConfig`의 `levels`에서 그 줄. 가장 크게 바뀌는 칸은 `damage`(필드 피해), `bossDamage`(보스전 피해), `enemyCount`와 `enemySize`(필드 적의 수와 크기), `bossWidth`와 `bossMinSize`(보스 크기), `bossLossPerSecond`(낮출수록 보스전이 길다), `growth`(먹어서 커지거나 되찾는 양)
 - 너무 빨리 커진다 → `GameConfig` 성장 둔화 두 칸
-- 보스전이 너무 짧다 / 길다 → `levels`의 `bossEase`, `bossTireAfter`
-- 마지막 보스의 탄막이 너무 빽빽하다 → `Boss_08_Brain`의 `cover`(다른 패턴과 겹쳐서 쏘는 탄막), `levels` 다섯째 줄의 `bossBullets`
-- 보스에게 너무 아프다 → `bossBitePercent`, `bulletMaxPercent`
+- 보스전이 너무 짧다 / 길다 → `levels`의 `bossLossPerSecond`, `bossEase`, `bossTireAfter`, 넘친 피해가 들어가는 정도는 `bossLossLeak`
+- 마지막 보스의 탄막이 너무 빽빽하다 → `levels` 다섯째 줄의 `bossBullets`와 `bossTempo`
+- 보스에게 너무 아프다 → `levels`의 `bossDamage`, 탄만 아프면 `bulletMaxPercent`, 물리는 게 아프면 `bossBitePercent`
 - 적이 너무 많다 → `maxEnemies`, `levels`의 `extra`, 맵의 `spawns`에서 `maxAlive`와 `interval`
-- 좋은 DNA가 너무 자주 나온다 → `weightS`, `weightA`, `startPulls`, `startGuaranteedA`, 연구 노드 `정밀 분석`
+- 좋은 DNA가 너무 자주 나온다 → `weightS`, `weightA`, 연구 노드 `정밀 분석`
+- 뽑기권이 너무 많다 / 적다 → `startPulls`, 맵의 `ticketsOnMap`과 `clearTickets`, 적의 `ticketChance`(거대 적이 대부분을 준다), 연구 `현장 채취`
+- 노드가 너무 세다 / 약하다 → `Data/Tech`의 숫자와 `maxPicks`
+- 특정 A·S급 DNA가 너무 세다 / 약하다 → 그 DNA의 `stats`와 `Data/Abilities`의 같은 이름 파일
+- 좀비가 너무 세다 / 약하다 → `Tech_Zombie`의 상한 살과 날뛰기 수치, `venomBossMaxPercent`(보스에게만), `bossSwarmShare`(높일수록 나뉜 좀비를 만난 보스가 커진다)
+- 나뉜 좀비가 너무 잘 버틴다 / 빨리 죽는다 → `Tech_Zombie`의 썩는 속도, `rotPerCell`, `rotWorst`, `rotFresh`
 - 연구를 많이 한 뒤에 너무 쉽다 → `Data/Meta`의 단계마다 오르는 값, `ticketStock`(한 판에 가져가는 뽑기권 수)
-- 대쉬가 너무 세다 → `dashAttackMax`, 보스에게만 세면 `dashBossMaxPercent`
+- 대쉬가 너무 세다 → `dashAttackMax`, 보스에게만 세면 `dashBossMinPercent`와 `dashBossMaxPercent`, 거대 적에게만 세면 적의 `ramPercent`
 - 던지기가 너무 세다 → `throwOwnPercent`, `debrisSizeDamage`, 보스에게만 세면 `throwBossMaxPercent`
 - 화면이 너무 흔들린다 → `FeelSettings`의 `shakeMaxDots`, 끄려면 `shakeScale`을 0으로
 - 서큐버스가 너무 세다 / 약하다 → `Tech_Succubus`의 최대 크기, `drainFlat`과 `drainOwnPercent`(빠는 양), `drainHealPercent`(회복), `drainBossMultiplier`(보스에게만)
 - 서큐버스가 멈췄을 때 너무 빨리 / 느리게 굶는다 → `Tech_Succubus`의 `가만히 있으면 잃는 크기`, `idleGrace`(굶기 시작할 때까지), `idleWorst`(가장 빨라졌을 때의 배수)
 - 분열 개수를 막고 싶다 → `baseMaxCells` (0이면 제한 없음)
-- 크기 자연 회복은 세포마다 따로 적용된다. 잘게 나뉠수록 합계가 커진다
-- 보스가 너무 크다 → 보스의 `playerSizeRatio`
+- 크기 자연 회복은 세포 수로 나눠 적용된다. 잘게 나뉘어도 합계는 같다
+- 고기 방패와 부메랑이 너무 오래 간다 → `guardWear`, `returnWear`, `returnTimes`
+- 보스가 너무 크다 → `levels`의 `bossWidth`, 한 보스만이면 그 보스의 `bulk`
 - 보스가 혼자 작아진다 → 보스의 `sizeCostPerBullet` (0이면 탄을 쏴도 안 줄어든다)
 - 노드 포인트가 너무 많다 → `firstPointXp`, `xpIncreasePerPoint`, 적의 `xp`
 

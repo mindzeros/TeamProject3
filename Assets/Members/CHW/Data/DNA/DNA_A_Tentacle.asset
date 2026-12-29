@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a58162101e502fd4090b62158d106597, type: 3}
+  m_Name: DNA_A_Tentacle
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.DnaData
+  isPlaceholder: 0
+  displayName: "\uCD09\uC218 \uB2E4\uBC1C"
+  grade: 2
+  description: "\uAE34 \uCD09\uC218 {a0.count}\uAC1C\uAC00 \uB9E4\uCD08 \uB0B4 \uD06C\uAE30\uC758 {a0.ownPercent}%\uB97C \uBE68\uC544\uBA39\uB294\uB2E4"
+  icon: {fileID: 21300000, guid: 9a8ccda4c550b764a9a3e4dd5f5a9af2, type: 3}
+  recommended: 4
+  only: 4
+  uselessFor: 
+  inGacha: 1
+  weight: 1.6
+  scene: Succubus.bundle
+  stats: []
+  abilities:
+  - {fileID: 11400000, guid: dd90bfea16ae2544f8b34d5a6adc22cd, type: 2}

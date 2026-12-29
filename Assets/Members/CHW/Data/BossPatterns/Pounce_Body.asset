@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d72384ecb5d2ff91bfb492161a82a93, type: 3}
+  m_Name: Pounce_Body
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.PouncePattern
+  isPlaceholder: 0
+  allBodies: 0
+  times: 1
+  crouchTime: 0.45
+  trackTime: 0.9
+  trackSpeed: 0.75
+  lockTime: 0.7
+  hitShare: 0.62
+  hurtPercent: 17
+  dazed: 1.1
+  burstCount: 0
+  burstSpeed: 5
+  bulletRadius: 0.24
+  damage: 6
+  life: 2.6

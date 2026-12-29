@@ -16,7 +16,7 @@ MonoBehaviour:
   interval: 0
   onlyBiggest: 0
   damage: 4
-  ownPercent: 14
+  ownPercent: 38
   hitInterval: 0.35
   push: 10
   blockBullets: 0

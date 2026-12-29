@@ -25,7 +25,7 @@ namespace CellGame
 
             world.ForEnemiesNear(cell.Position, reach, enemy =>
             {
-                if (slowPercent > 0f) enemy.Slow(slowPercent, 0.2f);
+                if (slowPercent > 0f) enemy.SlowBy(this, slowPercent, 0.2f);
                 if (pullEnemies > 0f && !(enemy is BossCell) && !enemy.Giant)
                     enemy.Knock += (cell.Position - enemy.Position).normalized * (pullEnemies * dt * 5f);
                 if (!bite) return;

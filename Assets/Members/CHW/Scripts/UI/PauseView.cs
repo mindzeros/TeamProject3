@@ -6,6 +6,7 @@ namespace CellGame
     /// <summary>설정창. 왼쪽에는 지금 내 세포의 능력치가 보인다.</summary>
     public class PauseView : UiScreen
     {
+        [SerializeField] TissueGraphic tissue;
         [SerializeField] Button resumeButton;
         [SerializeField] Button codexButton;
         [SerializeField] Button titleButton;
@@ -25,6 +26,7 @@ namespace CellGame
 
         protected override void OnShow()
         {
+            tissue.Show(GameFlow.Instance.Stage != null ? GameFlow.Instance.Stage : GameFlow.Instance.Database.stages[0]);
             bgmSlider.SetValueWithoutNotify(GameFlow.Instance.Save.bgmVolume);
             sfxSlider.SetValueWithoutNotify(GameFlow.Instance.Save.sfxVolume);
             stats.Refresh();

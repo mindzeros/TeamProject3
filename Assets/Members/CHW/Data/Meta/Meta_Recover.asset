@@ -27,4 +27,4 @@ MonoBehaviour:
   stats:
   - stat: 82
     mode: 0
-    value: 0.5
+    value: 0.3

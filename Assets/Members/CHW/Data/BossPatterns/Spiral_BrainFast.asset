@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CellGame.BulletSpiralPattern
   isPlaceholder: 1
   allBodies: 0
-  arms: 7
+  arms: 5
   duration: 5
   fireInterval: 0.12
-  spin: 75
+  spin: 62
   reverseHalfway: 1
   speed: 5
   bulletRadius: 0.22

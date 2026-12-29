@@ -12,7 +12,8 @@ namespace CellGame
         [InspectorName("서큐버스")] Succubus,
     }
 
-    public enum DnaGrade
+    /// <summary>DNA와 성장 노드가 같이 쓰는 등급.</summary>
+    public enum Grade
     {
         C, B, A, S
     }
@@ -39,7 +40,6 @@ namespace CellGame
         [InspectorName("부딪히는 힘")] BumpForce = 5,
 
         [InspectorName("최대 세포 수")] MaxCells = 10,
-        [InspectorName("저절로 합체 (1 이상이면 켜짐. 합쳐도 DNA가 전부 남는다)")] CanMerge = 11,
         [InspectorName("분열에 필요한 크기 (줄이려면 음수 %)")] SplitSize = 12,
 
         [InspectorName("큰 세포 흡수 (1 = 일반 흡수와 같은 양)")] DrainBigger = 20,
@@ -70,7 +70,7 @@ namespace CellGame
         [InspectorName("시작 노드 포인트")] StartNodePoints = 61,
         [InspectorName("시작 뽑기권")] StartTickets = 62,
         [InspectorName("A급 이상 DNA 확률 (연구에만)")] GachaLuck = 63,
-        [InspectorName("맵을 깰 때 받는 뽑기권 (연구에만)")] StageTickets = 64,
+        [InspectorName("첫 맵을 깰 때 더 받는 뽑기권 (연구에만)")] StageTickets = 64,
         [InspectorName("연구 데이터 획득량 (연구에만)")] RewardGain = 65,
 
         [InspectorName("대쉬 공격력")] DashPower = 70,
@@ -86,6 +86,17 @@ namespace CellGame
         [InspectorName("탄막 피해 감소 (%)")] BulletResist = 84,
         [InspectorName("삼킬 때 필요한 크기 차이 (줄이려면 음수 %)")] Swallow = 85,
         [InspectorName("먹이로 커지는 양")] PelletGain = 86,
+        [InspectorName("상한 살 (나를 뜯은 적이 커지지 못하고 잃는 크기: 뜯은 양의 %)")] Venom = 87,
+        [InspectorName("광란 피해 (갓 나뉘거나 태어난 세포)")] FuryPower = 88,
+        [InspectorName("광란 시간 (초)")] FuryTime = 89,
+        [InspectorName("급소 확률")] CritChance = 90,
+        [InspectorName("급소 피해")] CritPower = 91,
+        [InspectorName("회피 확률")] Dodge = 92,
+        [InspectorName("끝장내면 되찾는 크기 (잃은 크기 중, 최대 크기의 %)")] KillHeal = 93,
+        // 94는 예전의 '떼 방어'였다. 번호를 다시 쓰지 않는다
+        [InspectorName("썩는 속도 (나뉘어 있을 때 초당 줄어드는 크기 %)")] Rot = 95,
+        [InspectorName("죽을 때 터지는 피해 (그 세포 크기의 %)")] LastBurst = 96,
+        [InspectorName("특수 능력 피해")] AbilityPower = 97,
     }
 
     /// <summary>특수 능력이 언제 터지는지. 새 항목은 맨 아래에 추가한다.</summary>

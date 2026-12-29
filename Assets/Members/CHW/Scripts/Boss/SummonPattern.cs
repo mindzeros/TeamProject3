@@ -25,7 +25,7 @@ namespace CellGame
                 var minion = world.SpawnEnemy(enemy, from.Position + dir * from.Radius, world.Spawner.RollSize(enemy));
                 minion.Knock = dir * launchForce;
                 boss.Muzzle(from, 0.5f);
-                yield return new WaitForSeconds(interval);
+                yield return new Pause(interval);
             }
         }
     }

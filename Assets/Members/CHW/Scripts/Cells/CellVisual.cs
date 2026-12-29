@@ -12,6 +12,7 @@ namespace CellGame
         public const float SpriteFill = 0.78f;
 
         static readonly int CoreId = Shader.PropertyToID("_CoreTex");
+        static readonly int GazeId = Shader.PropertyToID("_Gaze");
         static readonly int InnerId = Shader.PropertyToID("_Inner");
         static readonly int OuterId = Shader.PropertyToID("_Outer");
         static readonly int SpikeId = Shader.PropertyToID("_Spike");
@@ -35,6 +36,8 @@ namespace CellGame
         MaterialPropertyBlock _block;
         Quaternion _roll = Quaternion.identity;
         Vector3 _idleAxis;
+        bool _gazes;
+        Vector2 _gaze;
         float _targetRadius = 1f, _radius, _radiusVel;
         float _visualScale = 1f;
         float _wobble, _phase;
@@ -70,6 +73,8 @@ namespace CellGame
         {
             _glowColor = glowColor;
             if (look == null) return;
+            _gazes = look.gazes;
+            _block.SetFloat(GazeId, look.gazes ? 1f : 0f);
             if (look.core != null) _block.SetTexture(CoreId, look.core);
             _block.SetColor(InnerId, look.inner);
             _block.SetColor(OuterId, look.outer);
@@ -87,6 +92,8 @@ namespace CellGame
         public void SetRim(Color c) => _rim = c;
         public void SetInfected(bool on) => _infectTarget = on ? 1f : 0f;
         public void SetAlpha(float a) => _alpha = a;
+        /// <summary>눈이 바라볼 쪽. 길이가 1이면 한껏 돌아본다. 눈 모양이 아니면 아무 일도 없다.</summary>
+        public void LookAt(Vector2 dir) => _gaze = Vector2.ClampMagnitude(dir, 1f);
         public void SetBoost(float b) => _boost = b;
 
         /// <summary>크기가 톡 튀는 느낌. 양수면 부풀고 음수면 움츠러든다.</summary>
@@ -119,7 +126,11 @@ namespace CellGame
             float accel = (_targetRadius - _radius) * 210f - _radiusVel * 15f;
             _radiusVel += accel * dt;
             if (_radius > _targetRadius * 1.25f && _radiusVel > 0f) _radiusVel = 0f;
-            _radius = Mathf.Max(0.02f, _radius + _radiusVel * dt);
+            // 수십 마리에게 한꺼번에 뜯겨도 안 보일 만큼 쪼그라들지는 않는다. 갓 태어나 커지는 중일 때는 막지 않는다
+            float floor = Mathf.Min(_radius, _targetRadius * 0.74f);
+            _radius += _radiusVel * dt;
+            if (_radius < floor) { _radius = floor; _radiusVel = Mathf.Max(0f, _radiusVel); }
+            _radius = Mathf.Max(0.02f, _radius);
 
             _bulgeVel += (-_bulge * 260f - _bulgeVel * 13f) * dt;
             _bulge += _bulgeVel * dt;
@@ -169,6 +180,14 @@ namespace CellGame
         /// </summary>
         void Roll(float dt)
         {
+            if (_gazes)
+            {
+                // 눈동자가 공 앞면에서 미끄러지듯 돌아간다
+                float tilt = _gaze.magnitude * 46f * Mathf.Deg2Rad;
+                Vector3 to = new Vector3(_gaze.normalized.x * Mathf.Sin(tilt), _gaze.normalized.y * Mathf.Sin(tilt), Mathf.Cos(tilt));
+                _roll = Quaternion.Slerp(_roll, Quaternion.FromToRotation(Vector3.forward, to), 1f - Mathf.Exp(-9f * dt));
+                return;
+            }
             float speed = _velocity.magnitude;
             if (speed > 0.01f)
             {

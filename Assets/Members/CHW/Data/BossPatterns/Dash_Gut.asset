@@ -19,7 +19,7 @@ MonoBehaviour:
   dashSpeed: 19
   dashTime: 0.55
   restBetween: 0.4
-  trailInterval: 0.07
+  trailInterval: 0.055
   trailSpeed: 1.6
   bulletRadius: 0.24
   damage: 8

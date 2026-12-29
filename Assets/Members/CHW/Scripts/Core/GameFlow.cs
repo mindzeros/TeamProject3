@@ -225,7 +225,7 @@ namespace CellGame
             Run.cleared.Add(stage);
             Run.nodePoints += database.config.pointsPerStage;
             world.Player.RebuildStats();
-            Run.tickets += stage.clearTickets + Mathf.RoundToInt(world.Player.SharedStats.Get(StatType.StageTickets));
+            Run.tickets += stage.clearTickets + (Run.cleared.Count == 1 ? Mathf.RoundToInt(world.Player.SharedStats.Get(StatType.StageTickets)) : 0);
             Feel.Instance.Play(FeelEvent.StageClear, world.Player.Center, 1f, Palette.Amber);
             ui.Banner.Show(stage.displayName + " 정복", 2.6f);
             yield return new WaitForSeconds(3.2f);
@@ -241,7 +241,7 @@ namespace CellGame
             State = GameState.Boss;
             _bossDead = false;
             world.Running = true;
-            Feel.Instance.Sound.Music(database.feel.bossMusic);
+            Feel.Instance.Sound.Music(database.feel.bossMusic, database.feel.bossLoopEnd);
             world.Boss.Begin(stage.boss);
             world.Spawner.Begin(stage.bossSpawns);
             ui.Banner.ShowBoss(stage.boss.displayName, 1.7f);
@@ -257,6 +257,15 @@ namespace CellGame
         }
 
         public void OnBossDead() => _bossDead = true;
+
+        /// <summary>쓰러진 보스가 새 모습으로 다시 일어났을 때.</summary>
+        public void OnBossRisen(BossData form)
+        {
+            Feel.Instance.Sound.Music(database.feel.bossMusic, database.feel.bossLoopEnd);
+            world.Spawner.Begin(Stage.bossSpawns);
+            ui.Banner.ShowBoss(form.displayName, 1.9f);
+            ui.Hud.StepAside(1.9f);
+        }
 
         public void AnnounceGiant(EnemyCell giant) => ui.Hud.Announce(giant);
         public void OpenGacha() => ui.Gacha.Open();

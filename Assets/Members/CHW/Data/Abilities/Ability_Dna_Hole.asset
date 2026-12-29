@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CellGame.AuraAbility
   isPlaceholder: 0
   interval: 0
-  onlyBiggest: 0
+  onlyBiggest: 1
   range: 7
   slowPercent: 25
-  drainPercent: 9
-  healPercent: 25
+  drainPercent: 12
+  healPercent: 20
   pullEnemies: 8
   pullPellets: 14
   pullDebris: 8

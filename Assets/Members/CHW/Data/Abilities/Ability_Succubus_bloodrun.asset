@@ -19,5 +19,5 @@ MonoBehaviour:
   chance: 100
   cooldown: 0
   atTarget: 0
-  percent: 30
+  percent: 60
   seconds: 1.5

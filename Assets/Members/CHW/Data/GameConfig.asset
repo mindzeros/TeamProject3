@@ -36,22 +36,22 @@ MonoBehaviour:
   biteStagger: 0.35
   bumpAttacker: 1.2
   giantBitePercent: 18
-  bossBitePercent: 9
+  bossBitePercent: 8
   giantGrowth: 0.3
   giantMaxScreen: 0.7
-  biteBossMaxPercent: 0.9
+  biteBossMaxPercent: 1.1
   bossTirePercent: 3
   bossTireFloor: 12
   bossMinionLimit: 14
-  bulletMaxPercent: 13
+  bulletMaxPercent: 9
   bulletGrowth: 0.8
   maxDamageResist: 85
   drainHealPercent: 70
   sizeLimitPerStage: 15
   drainFlat: 9
-  drainOwnPercent: 10
+  drainOwnPercent: 14.5
   drainMaxRatio: 2.6
-  drainBossMultiplier: 0.28
+  drainBossMultiplier: 0.52
   drainBossCounter: 0
   idleGrace: 1
   idleSpeed: 25
@@ -71,49 +71,51 @@ MonoBehaviour:
   dashDistancePerRadius: 1
   dashDuration: 0.26
   dashAttackMin: 1.5
-  dashAttackMax: 3
+  dashAttackMax: 2.6
   dashJudgeBonus: 25
-  dashRamPercent: 5
-  dashBossMaxPercent: 3
-  dashBossMinPercent: 1.6
+  dashRamPercent: 4
+  dashBossMaxPercent: 2.4
+  dashBossMinPercent: 0.7
   dashRebound: 13
   dashKnock: 5
   abilityBossMultiplier: 0.6
-  abilityBossMaxPercent: 0.6
+  abilityBossMaxPercent: 0.8
   gatherTime: 2.5
   gatherSpeed: 13
   gatherBeat: 0.06
-  mergeCooldown: 6
   fieldRadius: 26
   leaveMargin: 9
   bossCatchUp: 0.8
-  dnaSlots: 2
-  weightC: 38
-  weightB: 36
-  weightA: 20
-  weightS: 6
-  startPulls: 5
-  startGuaranteedA: 1
+  weightC: 52
+  weightB: 32.5
+  weightA: 12.5
+  weightS: 3
+  startPulls: 3
   stagesPerRun: 5
   stageChoices: 3
   levels:
-  - enemySize: 0
-    enemySpeed: 0
-    enemyAttack: 0
+  - enemySize: 12
+    enemySpeed: 7
+    enemyAttack: 20
     giants: 1
     extra: []
-    damage: 0
+    damage: 20
     growth: 100
     bulletSpeed: 0
     bossBullets: 0
-    bossSize: 0
-    bossEase: 1.5
+    bossWidth: 2
+    bossEase: 1.4
     bossTempo: 0
     bossShotCost: 1
-    bossTireAfter: 40
-  - enemySize: 10
-    enemySpeed: 8
-    enemyAttack: 30
+    bossTireAfter: 50
+    bossMinSize: 0
+    bossLossPerSecond: 5
+    hitMaxPercent: 24
+    enemyCount: 15
+    bossDamage: 6
+  - enemySize: 28
+    enemySpeed: 17
+    enemyAttack: 62
     giants: 1
     extra:
     - enemy: {fileID: 11400000, guid: d2bd4030517db404cb32c3fecb43081d, type: 2}
@@ -122,19 +124,24 @@ MonoBehaviour:
       interval: 8
       count: 1
       maxAlive: 2
-    damage: 65
-    growth: 88
+    damage: 72
+    growth: 84
     bulletSpeed: 10
-    bossBullets: 10
-    bossSize: 10
-    bossEase: 0.85
-    bossTempo: 15
+    bossBullets: 8
+    bossWidth: 2.4
+    bossEase: 1.15
+    bossTempo: 14
     bossShotCost: 0.7
-    bossTireAfter: 50
-  - enemySize: 20
-    enemySpeed: 15
-    enemyAttack: 85
-    giants: 1
+    bossTireAfter: 65
+    bossMinSize: 260
+    bossLossPerSecond: 4.2
+    hitMaxPercent: 25
+    enemyCount: 30
+    bossDamage: 28
+  - enemySize: 62
+    enemySpeed: 27
+    enemyAttack: 165
+    giants: 2
     extra:
     - enemy: {fileID: 11400000, guid: d2bd4030517db404cb32c3fecb43081d, type: 2}
       from: 4
@@ -148,18 +155,23 @@ MonoBehaviour:
       interval: 9
       count: 1
       maxAlive: 1
-    damage: 180
-    growth: 68
+    damage: 185
+    growth: 60
     bulletSpeed: 18
-    bossBullets: 22
-    bossSize: 20
-    bossEase: 0.5
-    bossTempo: 34
+    bossBullets: 16
+    bossWidth: 2.9
+    bossEase: 0.95
+    bossTempo: 30
     bossShotCost: 0.4
-    bossTireAfter: 60
-  - enemySize: 30
-    enemySpeed: 21
-    enemyAttack: 140
+    bossTireAfter: 80
+    bossMinSize: 440
+    bossLossPerSecond: 3.5
+    hitMaxPercent: 26
+    enemyCount: 50
+    bossDamage: 95
+  - enemySize: 108
+    enemySpeed: 37
+    enemyAttack: 305
     giants: 2
     extra:
     - enemy: {fileID: 11400000, guid: d2bd4030517db404cb32c3fecb43081d, type: 2}
@@ -180,19 +192,24 @@ MonoBehaviour:
       interval: 60
       count: 1
       maxAlive: 1
-    damage: 290
-    growth: 50
+    damage: 340
+    growth: 38
     bulletSpeed: 26
-    bossBullets: 38
-    bossSize: 32
-    bossEase: 0.27
-    bossTempo: 54
+    bossBullets: 28
+    bossWidth: 3.5
+    bossEase: 0.75
+    bossTempo: 52
     bossShotCost: 0.2
-    bossTireAfter: 75
-  - enemySize: 42
-    enemySpeed: 28
-    enemyAttack: 200
-    giants: 2
+    bossTireAfter: 95
+    bossMinSize: 680
+    bossLossPerSecond: 2.8
+    hitMaxPercent: 28
+    enemyCount: 75
+    bossDamage: 185
+  - enemySize: 160
+    enemySpeed: 46
+    enemyAttack: 470
+    giants: 3
     extra:
     - enemy: {fileID: 11400000, guid: d2bd4030517db404cb32c3fecb43081d, type: 2}
       from: 2
@@ -212,33 +229,37 @@ MonoBehaviour:
       interval: 60
       count: 1
       maxAlive: 1
-    damage: 370
-    growth: 37
+    damage: 520
+    growth: 22
     bulletSpeed: 34
-    bossBullets: 50
-    bossSize: 45
-    bossEase: 0.13
+    bossBullets: 45
+    bossWidth: 4.2
+    bossEase: 0.6
     bossTempo: 80
     bossShotCost: 0.1
-    bossTireAfter: 90
-  hardHitMaxPercent: 50
+    bossTireAfter: 120
+    bossMinSize: 1000
+    bossLossPerSecond: 2.2
+    hitMaxPercent: 30
+    enemyCount: 100
+    bossDamage: 285
   startNodePoints: 2
   pointsPerStage: 1
-  firstPointXp: 75
-  xpIncreasePerPoint: 65
+  firstPointXp: 160
+  xpIncreasePerPoint: 280
   pelletSize: 1.6
   pelletXp: 0.3
   pickupRange: 0.7
   spawnMargin: 2.5
-  maxEnemies: 26
+  maxEnemies: 48
   debrisThrowSpeed: 26
   debrisSizeDamage: 0.25
   throwOwnPercent: 14
-  throwBossMaxPercent: 2.4
+  throwBossMaxPercent: 2.2
   thrownEnemySelfDamage: 0.6
   cameraBaseSize: 6.4
   cameraPerRadius: 1.55
-  cameraMaxSize: 24
+  cameraMaxSize: 30
   rewardPerStage: 30
   rewardPerBoss: 20
   rewardPerGiant: 12
@@ -246,4 +267,31 @@ MonoBehaviour:
   rewardForClear: 150
   ticketCost: 40
   ticketCostIncrease: 20
-  ticketStock: 5
+  ticketStock: 2
+  furySpeed: 35
+  furyBitePercent: 12
+  venomBossMaxPercent: 5
+  critPower: 2.2
+  maxDodge: 60
+  bossWallPercent: 5
+  bossTireFade: 30
+  bossLossLeak: 25
+  nodeChoices: 3
+  commonNodeWeight: 0.55
+  bossSwarmShare: 0.75
+  drainBossRatio: 30
+  venomSickSeconds: 1
+  bossSoftness: 0.55
+  fleshPieces: 100
+  fleshPercent: 95
+  fleshOvergrow: 35
+  dashCooldownMin: 0.4
+  rotFresh: 1.6
+  rotPerCell: 7
+  rotWorst: 3
+  lastBurstRadius: 2.4
+  lastBurstBossPercent: 20
+  cameraPerBossRadius: 0.5
+  guardWear: 3
+  returnWear: 20
+  returnTimes: 3

@@ -17,8 +17,8 @@ MonoBehaviour:
   onlyBiggest: 0
   range: 8
   slowPercent: 30
-  drainPercent: 9
-  healPercent: 40
+  drainPercent: 14
+  healPercent: 25
   pullEnemies: 9
   pullPellets: 0
   pullDebris: 0

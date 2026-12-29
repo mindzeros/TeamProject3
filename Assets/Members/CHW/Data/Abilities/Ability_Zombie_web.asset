@@ -19,5 +19,5 @@ MonoBehaviour:
   maxLinks: 5
   slowPercent: 70
   slowSeconds: 2
-  ownPercent: 24
+  ownPercent: 32
   width: 0.2

@@ -35,7 +35,8 @@ namespace CellGame
 
         public int LevelOf(MetaUpgradeData data)
         {
-            foreach (var e in upgrades) if (e.id == data.id) return e.level;
+            // 단계 수를 줄이기 전에 연구해 둔 저장도 지금 있는 단계까지만 친다
+            foreach (var e in upgrades) if (e.id == data.id) return Mathf.Min(e.level, data.maxLevel);
             return 0;
         }
 
@@ -45,6 +46,18 @@ namespace CellGame
             if (data.requires.Count == 0 || LevelOf(data) > 0) return true;
             foreach (var r in data.requires) if (r != null && LevelOf(r) > 0) return true;
             return false;
+        }
+
+        /// <summary>연구를 전부 처음으로 되돌리고, 쓴 연구 데이터를 돌려준다.</summary>
+        public void ResetResearch(List<MetaUpgradeData> all)
+        {
+            foreach (var e in upgrades)
+            {
+                var data = all.Find(d => d != null && d.id == e.id);
+                for (int i = 0; data != null && i < e.level; i++) currency += data.CostAt(i);
+            }
+            upgrades.Clear();
+            Save();
         }
 
         public bool CanBuyTicket(GameConfig config) => tickets < config.ticketStock && currency >= config.TicketCostAt(tickets);

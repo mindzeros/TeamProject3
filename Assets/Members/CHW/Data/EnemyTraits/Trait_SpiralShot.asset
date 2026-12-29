@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CellGame.ShootTrait
   isPlaceholder: 0
   pattern: 2
-  interval: 3.4
-  volleys: 9
+  interval: 3.8
+  volleys: 5
   volleyGap: 0.1
   count: 2
   spread: 30

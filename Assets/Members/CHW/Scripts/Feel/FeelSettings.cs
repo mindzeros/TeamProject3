@@ -61,6 +61,7 @@ namespace CellGame
         [InspectorName("거대 적 처치")] GiantDie = 57,
         [InspectorName("되살아남")] Revive = 58,
         [InspectorName("덮치기")] Lunge = 59,
+        [InspectorName("라운드가 곧 끝남 (1초마다)")] Countdown = 60,
     }
 
     [Serializable]
@@ -73,6 +74,8 @@ namespace CellGame
         [Range(0f, 1f)] public float volume = 0.6f;
         [Tooltip("음높이")] [Range(0.3f, 3f)] public float pitch = 1f;
         [Tooltip("재생할 때마다 음높이가 흔들리는 정도")] [Range(0f, 0.5f)] public float pitchRandom = 0.06f;
+        [Tooltip("소리 파일의 앞부분을 이만큼(초) 건너뛴다. 소리가 늦게 나는 것처럼 들릴 때 쓴다")] [Min(0f)] public float skip;
+        [Tooltip("이만큼(초)만 내고 끊는다. 0이면 끝까지 낸다")] [Min(0f)] public float length;
 
         [Header("화면")]
         [Tooltip("화면 흔들림 (0~1)")] [Range(0f, 1f)] public float shake;
@@ -95,6 +98,7 @@ namespace CellGame
         [Tooltip("화면 흔들림 전체 세기. 0이면 전혀 흔들리지 않는다")] [Range(0f, 2f)] public float shakeScale = 1f;
         [Tooltip("가장 세게 흔들릴 때(보스 처치) 움직이는 도트 수. 화면 세로는 360도트다")] [Range(0f, 30f)] public float shakeMaxDots = 9f;
         [Range(0f, 2f)] public float hitStopScale = 1f;
+        [Tooltip("같은 일이 이 시간(초) 안에 또 일어나면 멈추지 않는다. 멈춤과 멈춤 사이에도 이만큼은 쉰다. 100밀리초 이상인 큰 멈춤은 예외")] [Range(0f, 2f)] public float hitStopRest = 0.7f;
         [Range(0f, 2f)] public float particleScale = 1f;
         [Tooltip("연속으로 먹을 때 음이 한 단계씩 올라가는 폭")] public float comboPitchStep = 0.06f;
         public float comboWindow = 1.1f;
@@ -103,6 +107,8 @@ namespace CellGame
         public AudioClip menuMusic;
         public AudioClip battleMusic;
         public AudioClip bossMusic;
+        [Tooltip("보스 음악이 이 시각(초)에서 처음으로 돌아간다. 곡 끝의 빈 구간을 건너뛴다. 0이면 끝까지 낸다")] [Min(0f)] public float bossLoopEnd;
+        [Tooltip("뽑기 화면에서만 난다. 닫으면 원래 음악이 이어진다")] public AudioClip gachaMusic;
 
         [Header("순간별 반응")]
         public List<FeelEntry> entries = new List<FeelEntry>();

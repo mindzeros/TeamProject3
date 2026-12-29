@@ -7,6 +7,7 @@ namespace CellGame
     [CreateAssetMenu(menuName = "세포게임/보스 패턴/원형 탄막", fileName = "Pattern_Ring")]
     public class BulletRingPattern : BossPattern
     {
+        [Tooltip("쏘기 전에 힘을 모으는 시간")] public float windup = 0.6f;
         [Tooltip("원 하나의 탄 수")] public int count = 18;
         [Tooltip("몇 번 쏘나")] public int rings = 3;
         public float interval = 0.55f;
@@ -21,6 +22,7 @@ namespace CellGame
 
         public override IEnumerator Run(BossController boss)
         {
+            yield return boss.Charge(boss.Users(this), windup);
             float offset = Random.value * 360f;
             int count = boss.More(this.count);
             for (int r = 0; r < rings; r++)
@@ -37,7 +39,7 @@ namespace CellGame
                     }
                 }
                 offset += angleStep;
-                yield return new WaitForSeconds(interval);
+                yield return new Pause(interval);
             }
         }
 

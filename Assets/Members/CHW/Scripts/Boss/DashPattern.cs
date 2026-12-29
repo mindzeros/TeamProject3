@@ -22,6 +22,8 @@ namespace CellGame
 
         public override IEnumerator Run(BossController boss)
         {
+            // 화면이 멀어진 만큼 멀리, 빠르게 돌진해야 처음과 똑같이 느껴진다
+            float dashSpeed = this.dashSpeed * CellWorld.Instance.ViewScale;
             for (int n = 0; n < times; n++)
             {
                 var users = boss.Users(this);
@@ -37,7 +39,7 @@ namespace CellGame
                     users[i].Visual.Pull(-dirs[i], 0.35f);
                     boss.ShowLine(users[i].Position, angle, dashSpeed * dashTime + users[i].Radius, users[i].Radius * 2f);
                 }
-                yield return new WaitForSeconds(boss.Warn(warnTime));
+                yield return new Pause(boss.Warn(warnTime));
                 boss.HideTelegraphs();
 
                 for (int i = 0; i < users.Count; i++)
@@ -66,7 +68,7 @@ namespace CellGame
                     yield return null;
                 }
                 foreach (var body in users) body.ScriptedVelocity = Vector2.zero;
-                yield return new WaitForSeconds(boss.Quick(restBetween));
+                yield return new Pause(boss.Quick(restBetween));
             }
         }
     }

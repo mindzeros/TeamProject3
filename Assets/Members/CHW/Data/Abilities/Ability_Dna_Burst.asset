@@ -17,13 +17,13 @@ MonoBehaviour:
   onlyBiggest: 0
   trigger: 2
   chance: 100
-  cooldown: 0
+  cooldown: 0.25
   atTarget: 1
   radius: 3
   addCellRadius: 1
   damage: 3
-  ownPercent: 6
-  amountPercent: 45
+  ownPercent: 12
+  amountPercent: 70
   push: 5
   slowPercent: 0
   slowSeconds: 1

@@ -78,9 +78,10 @@ namespace CellGame
             _bullets.Clear();
         }
 
-        /// <summary>원 안에 들어온 적의 탄을 지운다.</summary>
-        public void Erase(Vector2 center, float radius, Color color)
+        /// <summary>원 안에 들어온 적의 탄을 지우고, 지운 수를 돌려준다.</summary>
+        public int Erase(Vector2 center, float radius, Color color)
         {
+            int erased = 0;
             for (int i = _bullets.Count - 1; i >= 0; i--)
             {
                 var b = _bullets[i];
@@ -89,7 +90,9 @@ namespace CellGame
                 Feel.Instance.Splash(b.position, color, 3, 5f, 0.16f);
                 Return(b);
                 _bullets.RemoveAt(i);
+                erased++;
             }
+            return erased;
         }
 
         /// <summary>보스가 죽으면 남은 탄을 전부 먹이로 바꾼다.</summary>
@@ -117,6 +120,8 @@ namespace CellGame
             {
                 if (i >= _bullets.Count) continue;
                 var b = _bullets[i];
+                // 시간이 멈추면 적의 탄은 허공에 굳고, 닿아도 다치지 않는다
+                if (World.Frozen && !b.friendly) continue;
                 b.age += dt;
                 b.life -= dt;
                 if (b.turn != 0f) b.velocity = Quaternion.Euler(0f, 0f, b.turn * dt) * b.velocity;

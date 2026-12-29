@@ -17,7 +17,7 @@ namespace CellGame
         {
             var users = boss.Users(this);
             foreach (var body in users) if (body.Size >= minSize * 2f) body.Visual.Punch(0.6f);
-            yield return new WaitForSeconds(windup);
+            yield return new Pause(windup);
 
             int done = 0;
             foreach (var body in users)
@@ -35,7 +35,7 @@ namespace CellGame
                 child.Visual.Pull(-dir, 0.4f);
                 Feel.Instance.Play(FeelEvent.Split, body.Position, 1f, boss.Data.glow);
                 done++;
-                yield return new WaitForSeconds(0.08f);
+                yield return new Pause(0.08f);
             }
         }
     }

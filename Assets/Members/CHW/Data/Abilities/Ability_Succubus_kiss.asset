@@ -15,10 +15,10 @@ MonoBehaviour:
   isPlaceholder: 0
   interval: 0
   onlyBiggest: 0
-  range: 3.5
+  range: 4.5
   slowPercent: 0
-  drainPercent: 5
-  healPercent: 30
+  drainPercent: 9
+  healPercent: 20
   pullEnemies: 0
   pullPellets: 0
   pullDebris: 0
