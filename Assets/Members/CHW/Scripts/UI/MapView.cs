@@ -12,7 +12,7 @@ namespace CellGame
     public class MapView : UiScreen
     {
         [Tooltip("오른쪽에 펼쳐지는 조직")] [SerializeField] TissueGraphic tissue;
-        [Tooltip("조직의 왼쪽과 위아래를 어둠으로 녹이는 그늘")] [SerializeField] DotPicture shade;
+        [Tooltip("보스 둘레만 남기고 조직을 어둠으로 녹이는 그늘")] [SerializeField] DotPicture shade;
         [SerializeField] StageRegion[] regions;
         [Tooltip("몇 번째 맵인지")] [SerializeField] DotPicture steps;
 
@@ -26,6 +26,8 @@ namespace CellGame
         [Header("자리")]
         [Tooltip("막 사이의 거리 (도트)")] [SerializeField] float gap = 98f;
         [Tooltip("막들의 가운데 높이 (도트)")] [SerializeField] float middle = 186f;
+
+        [Tooltip("조직이 보이는 둥근 자리. 화면 가운데에서 잰 중심과, 다 어두워지는 반지름 (도트)")] [SerializeField] Rect glow = new Rect(140f, -26f, 196f, 158f);
 
         readonly List<EnemyData> _kinds = new List<EnemyData>();
         StageRegion _shown;
@@ -124,9 +126,12 @@ namespace CellGame
             float away = DotCanvas.Smooth(open) * 6f;
             for (int j = c.Top; j <= c.Bottom; j++)
             {
-                float y = j + 180.5f, level = Mathf.Max((72f - y) / 18f, (y - 230f) / 18f);
+                float v = (j + 0.5f - glow.y) / glow.height;
                 for (int i = c.Left; i <= c.Right; i++)
-                    if (Mathf.Max(level, (330f - i - 320.5f) / 74f) - away > DotCanvas.Gate(i, j)) c.Px(i, j, 0);
+                {
+                    float u = (i + 0.5f - glow.x) / glow.width, level = (Mathf.Sqrt(u * u + v * v) - 0.5f) * 2f;
+                    if (level - away > DotCanvas.Gate(i, j)) c.Px(i, j, 0);
+                }
             }
             shade.End();
         }

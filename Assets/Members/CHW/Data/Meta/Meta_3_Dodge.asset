@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0af6b97e78b80d45a4c3a038dd62e4c, type: 3}
+  m_Name: Meta_3_Dodge
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.MetaUpgradeData
+  isPlaceholder: 0
+  id: Dodge3
+  displayName: "\uBE44\uD2C0\uAE30"
+  scene: Dna.Slip
+  icon: {fileID: 21300000, guid: a61c0db39421fb7e07edc778ded64374, type: 3}
+  place: {x: -127, y: 69}
+  requires:
+  - {fileID: 11400000, guid: 891b70aae9fe8cc7b6a300fb1ccad8a1, type: 2}
+  cost: 160
+  stats:
+  - stat: 92
+    mode: 0
+    value: 3

@@ -29,8 +29,7 @@ namespace CellGame
         [Tooltip("보스가 한 번에 쏘는 탄이 많아지는 정도 (%)")] public float bossBullets;
 
         [Header("보스")]
-        [Tooltip("보스의 너비가 내 세포의 몇 배인지. 크기는 이 값의 제곱이라 4면 크기가 16배다")] public float bossWidth = 2f;
-        [Tooltip("보스가 아무리 작아도 이 크기로는 나온다. 뒤쪽 맵에 쪼그라든 채로 도착하면 그만큼 힘들어진다")] public float bossMinSize;
+        [Tooltip("이번 순서의 보스가 등장할 때의 총 크기. 보스별 덩치와 최소 크기도 적용된다")] [Min(1f)] public float bossSize = 600f;
         [Tooltip("보스가 한 방에 온전히 잃는 양의 배율. 낮출수록 보스전이 길어진다")] public float bossEase = 1f;
         [Tooltip("보스가 1초에 이만큼까지는 그대로 깎인다 (처음 크기의 %). 아무리 세도 보스가 순식간에 녹지 않게 한다. 0이면 한도가 없다")] public float bossLossPerSecond = 3f;
         [Tooltip("보스가 패턴 사이에 쉬는 시간이 짧아지는 정도 (%). 예고는 그 절반만 짧아지고, 0.45초보다 짧아지지는 않는다")] public float bossTempo;
@@ -70,7 +69,8 @@ namespace CellGame
         [Tooltip("뜯긴 직후 움직임이 둔해지는 시간 (초). 길수록 한번 문 적을 놓치지 않는다")] public float biteStagger = 0.35f;
         [Tooltip("뜯는 쪽이 반동으로 밀리는 힘")] public float bumpAttacker = 1.2f;
         [Tooltip("거대 적이 한 번에 뜯어가는 최대 양: 내 세포 크기의 %")] [Range(0f, 100f)] public float giantBitePercent = 18f;
-        [Tooltip("보스가 한 번 뜯을 때 내 세포가 잃는 최대치: 내 크기의 %")] public float bossBitePercent = 9f;
+        [Tooltip("난이도 보정 전 보스에게 한 번 물릴 때 잃는 최대 비율 (%)")] [Range(0f, 100f)] public float bossBitePercent = 12f;
+        [Tooltip("난이도 보정 전 보스가 쏜 탄 하나에 잃는 최대 비율 (%)")] [Range(0f, 100f)] public float bossBulletMaxPercent = 13f;
         [Tooltip("거대 적을 먹을 때 커지는 양의 배율. 너무 크면 한 마리로 두 배가 된다")] public float giantGrowth = 0.3f;
         [Tooltip("거대 적 반지름의 최대치: 화면 세로 절반의 배수")] public float giantMaxScreen = 0.7f;
         [Tooltip("한 번 뜯을 때 보스가 온전히 잃는 크기: 처음 크기의 %. 넘친 피해는 아래 bossSoftness만큼 덜 들어간다")] public float biteBossMaxPercent = 1.2f;
@@ -78,7 +78,6 @@ namespace CellGame
         [Tooltip("보스 하나에서 떨어지는 살점 수")] public float fleshPieces = 100f;
         [Tooltip("보스의 살점을 전부 주워 먹었을 때 되찾는 크기: 보스전을 시작할 때 내 크기의 %")] public float fleshPercent = 95f;
         [Tooltip("살점으로는 보스전을 시작할 때보다 이만큼까지만 더 커진다 (%). 성장량 능력치가 곱해진다")] public float fleshOvergrow = 35f;
-        [Tooltip("보스 크기를 정할 때, 여럿으로 나뉜 내 몸을 전부 더한 크기의 이 비율까지만 친다 (가장 큰 세포가 더 크면 그 크기)")] [Range(0f, 1f)] public float bossSwarmShare = 0.6f;
         [Tooltip("지친 보스가 초당 작아지는 양: 처음 크기의 %")] public float bossTirePercent = 3f;
         [Tooltip("지쳐도 이보다는 작아지지 않는다: 처음 크기의 %. 마지막은 직접 먹어야 한다")] public float bossTireFloor = 12f;
         [Tooltip("바닥까지 작아진 채로 버티면 이 시간에 걸쳐 바닥이 2%까지 더 내려간다 (초). 비슷한 크기끼리 끝없이 비기는 일을 막는다")] public float bossTireFade = 40f;
@@ -88,15 +87,9 @@ namespace CellGame
         [Tooltip("내가 커질 때 적의 탄 피해가 따라 커지는 정도. 1이면 크기에 비례, 0이면 그대로")] [Range(0f, 1.2f)] public float bulletGrowth = 0.8f;
         [Tooltip("피해 감소의 최대치 (%)")] [Range(0f, 100f)] public float maxDamageResist = 85f;
 
-        [Header("서큐버스 (커지지 않고 큰 세포를 흡수)")]
+        [Header("서큐버스 (촉수로 싸운다. 촉수의 기본 수치는 Ability_Succubus_Tendrils에 있다)")]
         [Tooltip("흡수한 양 중 잃은 크기로 되돌아오는 비율 (%). 최대 크기를 넘지는 못한다. 최대 크기는 Tech_Succubus에 있다")] public float drainHealPercent = 70f;
         [Tooltip("맵을 하나 깰 때마다 최대 크기가 오르는 양 (%)")] public float sizeLimitPerStage = 15f;
-        [Tooltip("빨아들일 때마다 크기와 상관없이 더해지는 양. 작은 초반에 빨리 크게 한다")] public float drainFlat = 9f;
-        [Tooltip("큰 상대에게서 한 번에 빨아들이는 양: 내 세포 크기의 %. 상대가 아무리 커도 내 크기만큼만 빤다")] public float drainOwnPercent = 10f;
-        [Tooltip("내 세포의 이 배수가 넘는 상대는 빨아먹지 못하고 오히려 먹힌다. 잘게 나뉠수록 위험해진다")] public float drainMaxRatio = 2.6f;
-        [Tooltip("보스는 이 배수까지 커도 빨아먹을 수 있다. 뒤쪽 맵의 보스가 아주 커지기 때문에 따로 둔다")] public float drainBossRatio = 30f;
-        [Tooltip("보스를 흡수할 때의 양 배율. 낮출수록 보스전이 어려워진다")] public float drainBossMultiplier = 0.28f;
-        [Tooltip("보스에게 붙어서 빠는 동안 되물리는 양: 원래 뜯기는 양의 %. 탄막, 돌진, 순간이동 같은 공격은 이 값과 상관없이 전부 맞는다")] public float drainBossCounter = 0f;
         [Tooltip("멈춰 선 뒤 굶기 시작할 때까지의 시간 (초). 굶는 양은 Tech_Succubus의 '가만히 있으면 잃는 크기'에 있다")] public float idleGrace = 1f;
         [Tooltip("원래 속도의 이 % 아래로 움직이면 멈춘 것으로 친다")] [Range(0f, 100f)] public float idleSpeed = 25f;
         [Tooltip("계속 멈춰 있으면 굶는 양이 이 배수까지 커진다")] public float idleWorst = 2.5f;
@@ -167,7 +160,12 @@ namespace CellGame
         public float weightB = 33f;
         public float weightA = 9f;
         public float weightS = 2f;
-        [Tooltip("시작할 때 뽑는 횟수")] public int startPulls = 3;
+        [Tooltip("시작할 때 뽑는 횟수")] public int startPulls = 5;
+        [Tooltip("라운드 하나를 버틸 때마다 받는 뽑기권. 보스전은 맵의 클리어 뽑기권을 따로 받는다")] public int ticketsPerRound = 1;
+
+        [Header("합성 (DNA를 녹여 뽑기권 만들기)")]
+        [Tooltip("이 등급의 DNA만 넣을 수 있다")] public Grade fuseGrade = Grade.C;
+        [Tooltip("뽑기권 한 장에 들어가는 DNA 수. 화면의 칸이 둘이라서 1이나 2만 된다")] [Range(1, 2)] public int fuseCost = 2;
 
         [Header("성장 노드의 선택지")]
         [Tooltip("한 번에 보여 주는 선택지 수")] public int nodeChoices = 3;
@@ -197,6 +195,7 @@ namespace CellGame
         [Header("맵 물체 (적혈구가 던지는 덩어리)")]
         public float debrisThrowSpeed = 26f;
         [Tooltip("덩어리 크기 1당 추가 피해")] public float debrisSizeDamage = 0.25f;
+        [Tooltip("내 세포 크기의 몇 %까지 되는 적을 붙잡아 던질 수 있나")] public float throwSizeLimit = 60f;
         [Tooltip("던지는 세포 크기의 몇 %가 피해에 더해지나")] public float throwOwnPercent = 14f;
         [Tooltip("던진 것 하나에 보스가 온전히 잃는 크기: 처음 크기의 %. 넘친 피해는 덜 들어간다")] public float throwBossMaxPercent = 3f;
         [Tooltip("고기 방패로 탄 하나를 막을 때 붙잡은 것이 깎이는 크기. 내가 커지면 조금씩 같이 커진다")] public float guardWear = 3f;

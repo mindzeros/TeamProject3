@@ -30,8 +30,11 @@ namespace CellGame
 
         [Header("크기")]
         [Tooltip("최소 크기")] public float size = 300f;
-        [Tooltip("덩치. 1이면 난이도 표(GameConfig)의 '보스 너비'만큼 크고, 1.2면 너비가 20% 더 넓다")] public float bulk = 1f;
+        [Tooltip("난이도 표의 고정 크기에 적용하는 너비 배율. 1.2면 너비가 20% 늘고 크기는 1.44배가 된다")] [Min(0.01f)] public float bulk = 1f;
         [Tooltip("몇 마리로 나뉘어 나오나. 2 이상이면 군체 보스. 전부 없애야 이긴다")] [Min(1)] public int bodyCount = 1;
+
+        /// <summary>군체는 모든 몸의 합계. 내 세포의 크기나 개수는 영향을 주지 않는다.</summary>
+        public float StartSizeAt(StageLevel level) => Mathf.Max(size, level.bossSize * bulk * bulk);
 
         [Header("공격 대가")]
         [Tooltip("탄 하나를 쏠 때마다 보스가 잃는 크기 (전체의 %). 쏠수록 작아져서 언젠가 먹을 수 있게 된다")] public float sizeCostPerBullet = 0.08f;

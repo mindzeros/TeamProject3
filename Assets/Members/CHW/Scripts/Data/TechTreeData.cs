@@ -20,6 +20,16 @@ namespace CellGame
         public List<StatModifier> stats = new List<StatModifier>();
     }
 
+    /// <summary>시작 노드 카드에 적는 핵심 수치 한 줄. 값은 baseStats에서 저절로 나온다.</summary>
+    [Serializable]
+    public class TechFigure
+    {
+        public string label = "능력";
+        public StatType stat;
+        [Tooltip("{0}이 값으로 바뀐다. 예: +{0}%, 초당 {0}%, {0}배")] public string format = "+{0}%";
+        [Tooltip("이 세포의 약점이면 켠다. 빨갛게 적힌다")] public bool loss;
+    }
+
     /// <summary>
     /// 시작 노드 하나와 거기에 딸린 노드 전체. 첫 노드로 이것을 고르면 여기 있는 모든 노드가 비중대로 섞여 후보로 나온다.
     /// 종류가 '없음'인 파일은 어느 시작 노드에나 함께 섞이는 공용 변이 모음이다.
@@ -29,7 +39,7 @@ namespace CellGame
     {
         public TechType type;
         public string displayName;
-        [Tooltip("시작 노드 카드에 적히는 짧은 말")] public string description;
+        [Tooltip("시작 노드 카드에 적히는 핵심 수치. 네 줄까지 들어간다")] public List<TechFigure> figures = new List<TechFigure>();
         [Tooltip("이 노드를 골랐을 때 내 세포 모습")] public CellLook look;
         public Color color = Color.white;
 
@@ -37,6 +47,30 @@ namespace CellGame
         public List<CellAbility> baseAbilities = new List<CellAbility>();
 
         public List<TechNode> nodes = new List<TechNode>();
+
+        /// <summary>이 세포로 시작했을 때의 값.</summary>
+        /// <param name="size">던지기 피해처럼 몸 크기를 따라가는 값에 쓰는 크기</param>
+        public string ValueOf(TechFigure figure, GameConfig config, float size)
+        {
+            float add = figure.stat == StatType.ThrowPower ? size * config.throwOwnPercent / 100f : figure.stat == StatType.ThrowSizeLimit ? config.throwSizeLimit : TendrilValue(figure.stat), percent = 0f;
+            foreach (var m in baseStats)
+            {
+                if (m.stat != figure.stat) continue;
+                if (m.mode == ModifierMode.Percent) percent += m.value; else add += m.value;
+            }
+            float value = add != 0f ? add * (1f + percent / 100f) : percent;
+            return string.Format(figure.format, value >= 10f ? Mathf.RoundToInt(value).ToString() : StatText.Number(value));
+        }
+
+        /// <summary>처음부터 가진 촉수. 없으면 null.</summary>
+        public TendrilAbility Tendrils => baseAbilities.Find(a => a is TendrilAbility) as TendrilAbility;
+
+        float TendrilValue(StatType stat)
+        {
+            var arms = Tendrils;
+            if (arms == null) return 0f;
+            return stat == StatType.TendrilCount ? arms.count : stat == StatType.TendrilPower ? arms.ownPercent : stat == StatType.TendrilRange ? arms.range : 0f;
+        }
 
         public TechNode Find(string id)
         {

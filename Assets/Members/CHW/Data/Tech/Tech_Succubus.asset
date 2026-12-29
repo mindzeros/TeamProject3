@@ -15,13 +15,26 @@ MonoBehaviour:
   isPlaceholder: 1
   type: 4
   displayName: "\uC11C\uD050\uBC84\uC2A4"
-  description: "\uD070 \uC138\uD3EC\uB3C4 \uBA39\uC9C0\uB9CC \uBA48\uCD94\uBA74 \uC791\uC544\uC9C4\uB2E4"
+  figures:
+  - label: "\uCD09\uC218"
+    stat: 98
+    format: "{0}\uAC1C"
+    loss: 0
+  - label: "\uCD09\uC218 \uD558\uB098\uAC00 \uCD08\uB2F9"
+    stat: 99
+    format: "{0}%"
+    loss: 0
+  - label: "\uCD5C\uB300 \uD06C\uAE30"
+    stat: 23
+    format: "{0}"
+    loss: 0
+  - label: "\uBA48\uCD94\uBA74 \uCD08\uB2F9"
+    stat: 26
+    format: "-{0}%"
+    loss: 1
   look: {fileID: 11400000, guid: 098d6317d24b49d4285198aebcb4b937, type: 2}
   color: {r: 1, g: 0.30980393, b: 0.627451, a: 1}
   baseStats:
-  - stat: 20
-    mode: 0
-    value: 1
   - stat: 21
     mode: 0
     value: 1
@@ -37,119 +50,78 @@ MonoBehaviour:
   - stat: 26
     mode: 0
     value: 3
-  baseAbilities: []
+  baseAbilities:
+  - {fileID: 11400000, guid: dd90bfea16ae2544f8b34d5a6adc22cd, type: 2}
   nodes:
-  - id: vampire
-    displayName: "\uD761\uD608\uADC0"
+  - id: arms
+    displayName: "\uCD09\uC218 \uD558\uB098 \uB354"
     description: 
     icon: {fileID: 21300000, guid: 74147e1a5acfe4f4c84bf51ee769e332, type: 3}
     only: 0
-    weight: 1
-    maxPicks: 3
+    weight: 0.5
+    maxPicks: 4
     scene: 
     stats:
-    - stat: 20
-      mode: 1
-      value: 15
-  - id: fangs
-    displayName: "\uAE4A\uC740 \uC1A1\uACF3\uB2C8"
+    - stat: 98
+      mode: 0
+      value: 1
+  - id: thick
+    displayName: "\uAD75\uC740 \uCD09\uC218"
     description: 
     icon: {fileID: 21300000, guid: 60745ffb6af02084ab14c0b6870da57e, type: 3}
     only: 0
     weight: 1
-    maxPicks: 3
+    maxPicks: 8
     scene: 
     stats:
-    - stat: 20
+    - stat: 99
       mode: 1
       value: 10
-    - stat: 25
+  - id: long
+    displayName: "\uAE34 \uCD09\uC218"
+    description: 
+    icon: {fileID: 21300000, guid: c51a3a75ea59fd34b95e41ef8edcdf67, type: 3}
+    only: 0
+    weight: 1
+    maxPicks: 5
+    scene: 
+    stats:
+    - stat: 100
       mode: 1
-      value: 12
+      value: 10
   - id: hunger
-    displayName: "\uAD76\uC8FC\uB9BC"
+    displayName: "\uBAA9\uB9C8\uB978 \uCD09\uC218"
     description: 
     icon: {fileID: 21300000, guid: f518f0af037fa8548b9c17ee04afa8d9, type: 3}
     only: 0
     weight: 1
-    maxPicks: 3
+    maxPicks: 6
     scene: 
     stats:
     - stat: 24
       mode: 1
-      value: 30
-  - id: bold
-    displayName: "\uB300\uB2F4\uD568"
+      value: 12
+  - id: sticky
+    displayName: "\uB048\uB048\uD55C \uCD09\uC218"
     description: 
-    icon: {fileID: 21300000, guid: 8d2c0a29db5d1da40a3a60dc94f637b1, type: 3}
+    icon: {fileID: 21300000, guid: f0d8a58800fe7be438fdd611e2754707, type: 3}
     only: 0
     weight: 1
-    maxPicks: 2
+    maxPicks: 5
     scene: 
     stats:
-    - stat: 25
-      mode: 1
-      value: 25
+    - stat: 101
+      mode: 0
+      value: 6
   - id: greed
     displayName: "\uD0D0\uC695"
     description: 
     icon: {fileID: 21300000, guid: 099008d6da5484b45a252f455a9c77d4, type: 3}
     only: 0
     weight: 1
-    maxPicks: 3
+    maxPicks: 6
     scene: 
     stats:
     - stat: 23
       mode: 1
-      value: 15
-  - id: steal
-    displayName: "\uC0DD\uBA85 \uAC08\uCDE8"
-    description: 
-    icon: {fileID: 21300000, guid: 74147e1a5acfe4f4c84bf51ee769e332, type: 3}
-    only: 0
-    weight: 1
-    maxPicks: 3
-    scene: 
-    stats:
-    - stat: 24
-      mode: 1
-      value: 18
-    - stat: 20
-      mode: 1
       value: 8
-  - id: coat
-    displayName: "\uD53C\uC758 \uAC11\uC637"
-    description: 
-    icon: {fileID: 21300000, guid: f0d8a58800fe7be438fdd611e2754707, type: 3}
-    only: 0
-    weight: 1
-    maxPicks: 2
-    scene: 
-    stats:
-    - stat: 84
-      mode: 0
-      value: 10
-  - id: skin
-    displayName: "\uB9E4\uB044\uB7EC\uC6B4 \uD53C\uBD80"
-    description: 
-    icon: {fileID: 21300000, guid: f0d8a58800fe7be438fdd611e2754707, type: 3}
-    only: 0
-    weight: 1
-    maxPicks: 2
-    scene: 
-    stats:
-    - stat: 92
-      mode: 0
-      value: 4
-  - id: walk
-    displayName: "\uC720\uD639\uC758 \uAC78\uC74C"
-    description: 
-    icon: {fileID: 21300000, guid: c51a3a75ea59fd34b95e41ef8edcdf67, type: 3}
-    only: 0
-    weight: 1
-    maxPicks: 3
-    scene: 
-    stats:
-    - stat: 0
-      mode: 1
-      value: 9

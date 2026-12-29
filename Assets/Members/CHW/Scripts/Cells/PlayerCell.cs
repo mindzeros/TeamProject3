@@ -153,7 +153,7 @@ namespace CellGame
             _buffs.Add(new SpeedBuff { key = key, percent = percent, timer = seconds });
         }
 
-        /// <summary>갓 나뉘거나 태어난 세포가 잠깐 미쳐 날뛴다. 더 빠르고 세지고, 자기보다 큰 적도 물어뜯는다.</summary>
+        /// <summary>갓 나뉘거나 태어난 세포가 잠깐 더 빠르고 세진다. 큰 적 선공은 광란 인자가 열어 준다.</summary>
         public void Enrage()
         {
             float seconds = Stats.Get(StatType.FuryTime);

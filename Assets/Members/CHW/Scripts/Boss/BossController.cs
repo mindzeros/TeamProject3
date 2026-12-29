@@ -8,9 +8,6 @@ namespace CellGame
     public class BossController : MonoBehaviour
     {
         [SerializeField] BossCell bodyPrefab;
-        [SerializeField] SpriteRenderer telegraphPrefab;
-        [SerializeField] Sprite circleTelegraph;
-        [SerializeField] Sprite lineTelegraph;
 
         public BossData Data { get; private set; }
         public readonly List<BossCell> Bodies = new List<BossCell>();
@@ -24,8 +21,6 @@ namespace CellGame
         public float StartSize { get; private set; }
 
         readonly Stack<BossCell> _pool = new Stack<BossCell>();
-        readonly Stack<SpriteRenderer> _telegraphPool = new Stack<SpriteRenderer>();
-        readonly List<SpriteRenderer> _telegraphs = new List<SpriteRenderer>();
         int _phase;
         float _fightTime;
         readonly List<BossScript> _scripts = new List<BossScript>();
@@ -66,7 +61,7 @@ namespace CellGame
             Wear(data);
             Active = true;
             EntrySize = World.Player.TotalSize;
-            float total = SizeFor(data);
+            float total = data.StartSizeAt(World.Level);
             // 플레이어에게서 떨어진 곳, 가운데에 가까운 쪽에 나온다
             Vector2 player = PlayerPosition;
             Vector2 dir = World.Endless ? Random.insideUnitCircle.normalized : player.sqrMagnitude > 4f ? -player.normalized : Vector2.up;
@@ -118,18 +113,6 @@ namespace CellGame
             _wall = 0f;
         }
 
-        /// <summary>
-        /// 너비가 내 세포의 몇 배인지로 정한다. 크기는 너비의 제곱이라 너비 4배면 크기는 16배다.
-        /// 군체 보스는 몸 하나하나가 아니라 모두 합친 크기가 이만큼이다.
-        /// </summary>
-        float SizeFor(BossData data)
-        {
-            var player = World.Player;
-            float mine = Mathf.Max(player.Biggest != null ? player.Biggest.Size : 0f, player.TotalSize * World.Config.bossSwarmShare);
-            float width = World.Level.bossWidth * data.bulk;
-            return Mathf.Max(data.size, World.Level.bossMinSize, mine * width * width);
-        }
-
         /// <summary>다른 보스의 모습과 색을 잠깐 빌린다. null이면 제 모습으로 돌아온다.</summary>
         public void Mimic(BossData other)
         {
@@ -154,6 +137,7 @@ namespace CellGame
         {
             Reviving = true;
             var next = Data.nextForm;
+            float total = next.StartSizeAt(World.Level);
             var feel = Feel.Instance;
             float seconds = Mathf.Max(2f, Data.reviveSeconds), quiet = seconds * 0.36f, beat = 0f;
             World.Spawner.Stop();
@@ -195,12 +179,11 @@ namespace CellGame
                     feel.Play(FeelEvent.Heartbeat, at, 1f + k * 0.8f, next.glow, 0.8f + k * 0.5f);
                     feel.ShockwaveInward(at, Mathf.Lerp(9f, 5f, k) * World.ViewScale, next.glow, 0.45f);
                 }
-                WorldDraw.Instance.Ball(RiseKey, at + Random.insideUnitCircle * (0.25f * k), World.Config.RadiusOf(SizeFor(next)) * k * k * 0.55f, next.look, 300);
+                WorldDraw.Instance.Ball(RiseKey, at + Random.insideUnitCircle * (0.25f * k), World.Config.RadiusOf(total) * k * k * 0.55f, next.look, 300);
                 yield return null;
             }
 
             Wear(next);
-            float total = SizeFor(next);
             StartSize = total;
             var body = AddBody(at, total * 0.3f);
             body.Shield(1.6f);
@@ -300,7 +283,6 @@ namespace CellGame
             StopScripts();
             foreach (var b in Bodies) { b.RemoveQuietly(); b.gameObject.SetActive(false); _pool.Push(b); }
             Bodies.Clear();
-            HideTelegraphs();
             Active = Reviving = false;
         }
 
@@ -373,7 +355,6 @@ namespace CellGame
             Feel.Instance.BossBodyDied(body, last);
             if (!last || !Active) return;
             StopScripts();
-            HideTelegraphs();
             World.Bullets.TurnIntoPellets();
             if (Data.nextForm != null)
             {
@@ -445,7 +426,6 @@ namespace CellGame
                 b.Ghost = b.Rolling = false;
                 b.Visual.SetAlpha(1f);
             }
-            HideTelegraphs();
         }
 
         /// <summary>패턴을 쓸 몸들을 복사해서 돌려준다. 도는 도중 몸이 죽어도 안전하다.</summary>
@@ -487,7 +467,7 @@ namespace CellGame
         {
             if (!from.Alive) return;
             Vector2 dir = new Vector2(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad));
-            if (!World.Bullets.Fire(from.Position + dir * (from.Radius * 0.85f), dir * (speed * (1f + World.Level.bulletSpeed / 100f)), radius, damage, life, Ink, turn)) return;
+            if (!World.Bullets.Fire(from.Position + dir * (from.Radius * 0.85f), dir * (speed * (1f + World.Level.bulletSpeed / 100f)), radius, damage, life, Ink, turn, fromBoss: true)) return;
             float share = StartSize / Mathf.Max(1, Data.bodyCount);
             from.Shrink(share * Data.sizeCostPerBullet * World.Level.bossShotCost / 100f, share * Data.minPercentFromBullets / 100f);
         }
@@ -503,49 +483,6 @@ namespace CellGame
             var target = World.Player.Nearest(from.Position, out _);
             Vector2 to = (target != null ? target.Position : PlayerPosition) - from.Position;
             return Mathf.Atan2(to.y, to.x) * Mathf.Rad2Deg;
-        }
-
-        /// <summary>곧 위험해질 원을 바닥에 표시한다.</summary>
-        public SpriteRenderer ShowCircle(Vector2 position, float radius)
-        {
-            var t = GetTelegraph(circleTelegraph);
-            t.transform.position = position;
-            t.transform.rotation = Quaternion.identity;
-            t.transform.localScale = Vector3.one * (radius * 2f / circleTelegraph.bounds.size.x);
-            return t;
-        }
-
-        /// <summary>곧 위험해질 직선을 바닥에 표시한다.</summary>
-        public SpriteRenderer ShowLine(Vector2 from, float angle, float length, float width)
-        {
-            var t = GetTelegraph(lineTelegraph);
-            t.transform.rotation = Quaternion.Euler(0f, 0f, angle);
-            t.transform.position = from + (Vector2)(t.transform.right * (length * 0.5f));
-            t.transform.localScale = new Vector3(length / lineTelegraph.bounds.size.x, width / lineTelegraph.bounds.size.y, 1f);
-            return t;
-        }
-
-        SpriteRenderer GetTelegraph(Sprite sprite)
-        {
-            var t = _telegraphPool.Count > 0 ? _telegraphPool.Pop() : Instantiate(telegraphPrefab, transform);
-            t.gameObject.SetActive(true);
-            t.sprite = sprite;
-            t.color = Ink.WithAlpha(0.35f);
-            _telegraphs.Add(t);
-            return t;
-        }
-
-        public void HideTelegraphs()
-        {
-            foreach (var t in _telegraphs) { t.gameObject.SetActive(false); _telegraphPool.Push(t); }
-            _telegraphs.Clear();
-        }
-
-        void LateUpdate()
-        {
-            if (_telegraphs.Count == 0) return;
-            float a = 0.28f + Mathf.PingPong(Time.time * 2.6f, 0.3f);
-            foreach (var t in _telegraphs) t.color = Ink.WithAlpha(a);
         }
     }
 }

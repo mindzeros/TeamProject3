@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ec938c3a1b374e4eb3915f579fe63e9, type: 3}
+  m_Name: Vfx_Ring
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.VfxClip
+  isPlaceholder: 0
+  sheet: {fileID: 2800000, guid: a5177c1ef5573b541a63f2641d497bf4, type: 3}
+  cell: 64
+  frames: 12
+  reach: 31
+  seconds: 0.38
+  reverse: 0
+  ownColor: 0
+  upright: 0
+  single: 0
+  others: []

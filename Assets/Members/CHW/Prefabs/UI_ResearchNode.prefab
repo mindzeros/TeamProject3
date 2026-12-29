@@ -354,4 +354,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CellGame.ResearchNode
   beads: {fileID: 4755060238314630920}
   costText: {fileID: 6367779755405701528}
-  radius: 18
+  radius: 13
+  rootRadius: 18
+  lockedRadius: 6

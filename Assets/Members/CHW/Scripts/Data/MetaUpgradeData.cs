@@ -3,26 +3,21 @@ using UnityEngine;
 
 namespace CellGame
 {
-    /// <summary>메인 화면에서 연구 데이터로 사는 연구 노드 하나. 산 효과는 영구히 남는다.</summary>
+    /// <summary>메인 화면에서 연구 데이터로 여는 연구 노드 하나. 한 번 사면 끝이고, 산 효과는 영구히 남는다.</summary>
     [CreateAssetMenu(menuName = "세포게임/연구 노드", fileName = "Meta_")]
     public class MetaUpgradeData : GameDataAsset
     {
-        [Tooltip("저장에 쓰는 이름. 출시 후에는 바꾸지 않는다")] public string id = "meta";
+        [Tooltip("저장에 쓰는 이름. 다른 노드와 겹치면 안 되고, 출시 후에는 바꾸지 않는다")] public string id = "meta";
         public string displayName = "연구";
+        [Tooltip("막 속 그림의 이름표. 예: Meta.Growth. 없는 이름표면 아래 아이콘이 나온다")] public string scene;
         public Sprite icon;
 
         [Header("연구 화면")]
-        [Tooltip("놓이는 자리. x는 왼쪽부터 몇 번째 칸(1부터), y는 위에서 몇 번째 줄(0부터). 0.5도 된다")] public Vector2 place = new Vector2(1f, 0f);
-        [Tooltip("이 중 하나를 1단계라도 연구해야 열린다. 비우면 처음부터 열려 있다")] public List<MetaUpgradeData> requires = new List<MetaUpgradeData>();
-        public Color color = Color.white;
+        [Tooltip("나무 한가운데에서 잰 자리 (도트). 오른쪽이 +x, 아래가 +y. 가로 ±235, 세로 ±130 안에 둔다")] public Vector2 place;
+        [Tooltip("이 중 하나를 연구해야 열린다. 비우면 처음부터 열려 있는 뿌리다")] public List<MetaUpgradeData> requires = new List<MetaUpgradeData>();
 
         [Header("비용과 효과")]
-        [Min(1)] public int maxLevel = 5;
-        public int firstCost = 30;
-        [Tooltip("레벨마다 늘어나는 비용")] public int costIncrease = 25;
-
-        [Tooltip("레벨 1마다 적용")] public List<StatModifier> stats = new List<StatModifier>();
-
-        public int CostAt(int level) => firstCost + costIncrease * level;
+        public int cost = 50;
+        public List<StatModifier> stats = new List<StatModifier>();
     }
 }

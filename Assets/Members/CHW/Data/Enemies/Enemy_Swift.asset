@@ -32,5 +32,5 @@ MonoBehaviour:
   traits: []
   xp: 9
   pelletDrop: 4
-  ticketChance: 0.2
+  ticketChance: 0.5
   stats: []

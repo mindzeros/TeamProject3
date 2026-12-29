@@ -36,8 +36,8 @@ namespace CellGame
         }
 
         /// <summary>
-        /// 등급을 먼저 정하고, 그 등급 안에서 아직 없는 것 하나를 뽑는다. 그 등급을 전부 가졌으면 바로 아래 등급에서 뽑는다.
-        /// 모든 DNA를 가졌을 때만 같은 것이 또 나온다.
+        /// 등급을 먼저 정하고, 그 등급 안에서 아직 없는 것 하나를 뽑는다.
+        /// A·S급을 전부 가졌으면 바로 아래 등급에서 뽑고, C·B급을 전부 가졌으면 같은 것이 또 나온다. 숫자뿐이라 겹쳐도 그대로 더해진다.
         /// </summary>
         /// <param name="owned">이미 가진 DNA</param>
         /// <param name="tech">고른 시작 노드. 이 세포에게 쓸모없는 DNA는 빠진다. 아직 안 골랐으면 없음</param>
@@ -50,14 +50,10 @@ namespace CellGame
             for (int g = (int)grade; g >= 0; g--)
             {
                 var found = PickFrom((Grade)g, owned, tech);
+                if (found == null && g <= (int)Grade.B) found = PickFrom((Grade)g, null, tech);
                 if (found != null) return found;
             }
-            for (int g = (int)grade + 1; g < (hasS ? 3 : 4); g++)
-            {
-                var found = PickFrom((Grade)g, owned, tech);
-                if (found != null) return found;
-            }
-            return PickFrom(grade, null, tech);
+            return null;
         }
 
         /// <summary>시작 노드를 고르기 전에는 누구에게나 쓸모 있는 것만 나온다.</summary>

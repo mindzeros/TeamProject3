@@ -15,7 +15,7 @@ MonoBehaviour:
   isPlaceholder: 0
   displayName: "\uCD09\uC218 \uB2E4\uBC1C"
   grade: 2
-  description: "\uAE34 \uCD09\uC218 {a0.count}\uAC1C\uAC00 \uB9E4\uCD08 \uB0B4 \uD06C\uAE30\uC758 {a0.ownPercent}%\uB97C \uBE68\uC544\uBA39\uB294\uB2E4"
+  description: 
   icon: {fileID: 21300000, guid: 9a8ccda4c550b764a9a3e4dd5f5a9af2, type: 3}
   recommended: 4
   only: 4
@@ -23,6 +23,8 @@ MonoBehaviour:
   inGacha: 1
   weight: 1.6
   scene: Succubus.bundle
-  stats: []
-  abilities:
-  - {fileID: 11400000, guid: dd90bfea16ae2544f8b34d5a6adc22cd, type: 2}
+  stats:
+  - stat: 98
+    mode: 0
+    value: 2
+  abilities: []

@@ -7,8 +7,6 @@ namespace CellGame
     [RequireComponent(typeof(CanvasRenderer))]
     public class DotPicture : MaskableGraphic
     {
-        static Color32[] _buffer = new Color32[0];
-
         DotCanvas _dots;
         Texture2D _texture;
 
@@ -35,7 +33,8 @@ namespace CellGame
                 SetMaterialDirty();
                 SetVerticesDirty();
             }
-            if (_buffer.Length != w * h) _buffer = new Color32[w * h];
+            // 핏줄과 작은 노드를 번갈아 그릴 때도 새 배열을 만들지 않고 텍스처에 바로 쓴다.
+            var pixels = _texture.GetPixelData<Color32>(0);
             var from = _dots.Dots;
             var colors = Palette.Dots;
             for (int y = 0; y < h; y++)
@@ -44,10 +43,9 @@ namespace CellGame
                 for (int x = 0; x < w; x++)
                 {
                     int c = from[row + x];
-                    _buffer[to + x] = c < colors.Length ? colors[c] : default;
+                    pixels[to + x] = c < colors.Length ? colors[c] : default;
                 }
             }
-            _texture.SetPixels32(_buffer);
             _texture.Apply(false);
         }
 

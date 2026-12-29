@@ -15,7 +15,7 @@ namespace CellGame
 
         /// <summary>
         /// 화면에 나올 수 있는 색 전부(Data/PixelLook과 같은 순서). 도트를 직접 찍는 그림은 이 번호로 색을 고른다.
-        /// UI에서 색이 뜻하는 것: 초록 = 나, 호박색 = 성장과 수치, 빨강 = 잃는 것, 보라 막 = 누를 수 있는 먹이.
+        /// UI에서 색이 뜻하는 것: 초록 = 나, 호박색 = 성장과 수치, 빨강 = 잃는 것, 크림색 막 = 누를 수 있는 먹이.
         /// </summary>
         public static readonly Color32[] Dots = Table(
             0x12060A, 0x2B1113, 0x4A2A28, 0x7A5A4C, 0xA98A66, 0xD8C59C, 0xEFE2C4, 0xFFF9E6,

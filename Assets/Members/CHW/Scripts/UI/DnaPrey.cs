@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
@@ -7,15 +8,16 @@ using UnityEngine.UI;
 namespace CellGame
 {
     /// <summary>DNA 하나. 목록과 도감에서는 왼쪽의 작은 먹이 옆에, 뽑기 결과에서는 큰 먹이 아래에 이름과 효과가 적힌다.</summary>
-    public class DnaPrey : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+    public class DnaPrey : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
     {
         [SerializeField] PreyPicture picture;
-        [SerializeField] Text gradeText;
+        [Tooltip("등급끼리 모아 놓은 도감에서는 비워 둔다")] [SerializeField] Text gradeText;
         [SerializeField] Text nameText;
         [SerializeField] Text effectText;
         [Tooltip("잘 맞는 시작 노드의 세포 모습")] [SerializeField] CellPortrait match;
         [Tooltip("등급마다의 반지름 (도트). 뾰족한 것까지 넣은 크기가 칸에 들어가야 한다")] [SerializeField] float[] radius = { 17f, 16f, 14f, 14f };
         [SerializeField] float textWidth = 170f;
+        [Tooltip("효과가 짧아도 차지하는 높이")] [SerializeField] float least = 52f;
         [Tooltip("먹이 아래 가운데에 적을 때 켠다")] [SerializeField] bool centered;
         [Tooltip("가운데에 적을 때, 먹이 크기에 맞춰 오르내리는 글")] [SerializeField] RectTransform words;
 
@@ -25,7 +27,10 @@ namespace CellGame
         public PreyPicture Picture => picture;
         /// <summary>목록에서 차지하는 높이. 효과가 길면 늘어난다.</summary>
         public float Height { get; private set; }
-        RectTransform Rect => (RectTransform)transform;
+        public RectTransform Rect => (RectTransform)transform;
+
+        /// <summary>이름과 등급 글자의 색. 가장 흔한 C는 색이 없다.</summary>
+        public static int TintOf(Grade grade) => grade == Grade.S ? 17 : grade == Grade.A ? 42 : grade == Grade.B ? 32 : 6;
 
         public void Bind(DnaData data) => Bind(data, radius[(int)data.grade]);
 
@@ -40,16 +45,19 @@ namespace CellGame
 
         void Write(Grade grade, string title, string effect, CellLook fits)
         {
-            gradeText.text = grade.ToString();
-            gradeText.color = Flesh.ColorOf(grade);
+            if (gradeText != null)
+            {
+                gradeText.text = grade.ToString();
+                gradeText.color = Palette.Dots[TintOf(grade)];
+            }
             nameText.text = title;
+            nameText.color = Palette.Dots[centered ? 7 : TintOf(grade)];
             int lines = effectText.Fit(effect, textWidth);
-            Height = Mathf.Max(58f, -effectText.rectTransform.anchoredPosition.y + lines * 15f + 8f);
-            float g = Mathf.Ceil(gradeText.preferredWidth) + 5f, n = Mathf.Ceil(nameText.preferredWidth);
-            var gr = gradeText.rectTransform;
+            Height = Mathf.Max(least, -effectText.rectTransform.anchoredPosition.y + lines * 15f + 4f);
+            float g = gradeText != null ? Mathf.Ceil(gradeText.preferredWidth) + 5f : 0f, n = Mathf.Ceil(nameText.preferredWidth);
             var nr = nameText.rectTransform;
-            float left = centered ? -Mathf.Round((g + n) * 0.5f) : gr.anchoredPosition.x;
-            gr.anchoredPosition = new Vector2(left, gr.anchoredPosition.y);
+            float left = centered ? -Mathf.Round((g + n) * 0.5f) : gradeText != null ? gradeText.rectTransform.anchoredPosition.x : nr.anchoredPosition.x;
+            if (gradeText != null) gradeText.rectTransform.anchoredPosition = new Vector2(left, gradeText.rectTransform.anchoredPosition.y);
             nr.anchoredPosition = new Vector2(left + g, nr.anchoredPosition.y);
             if (match == null) return;
             match.gameObject.SetActive(fits != null);
@@ -108,10 +116,14 @@ namespace CellGame
 
         void ShowWords(bool on)
         {
-            gradeText.enabled = nameText.enabled = effectText.enabled = on;
+            if (gradeText != null) gradeText.enabled = on;
+            nameText.enabled = effectText.enabled = on;
             if (match != null) match.enabled = on;
         }
 
+        /// <summary>눌렀을 때. 비어 있으면 보기만 하는 DNA다. 합성할 것을 고를 때 쓴다.</summary>
+        public Action<DnaPrey> Clicked;
+        public void OnPointerClick(PointerEventData e) => Clicked?.Invoke(this);
         public void OnPointerEnter(PointerEventData e) => picture.Hot = true;
         public void OnPointerExit(PointerEventData e) => picture.Hot = false;
         void OnDisable() => picture.Hot = false;

@@ -64,7 +64,7 @@ namespace CellGame
         public bool Grab()
         {
             float range = Player.SharedStats.Get(StatType.ThrowRange, grabRange);
-            float limit = Player.SharedStats.Get(StatType.ThrowSizeLimit, 60f) / 100f;
+            float limit = Player.SharedStats.Get(StatType.ThrowSizeLimit, Config.throwSizeLimit) / 100f;
             bool giants = Player.SharedStats.Has(StatType.ThrowGiant);
             float best = float.MaxValue;
             Vector2 aim = Player.AimPoint;

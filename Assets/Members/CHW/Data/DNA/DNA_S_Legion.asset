@@ -15,7 +15,7 @@ MonoBehaviour:
   isPlaceholder: 0
   displayName: "\uC138\uD3EC \uAD70\uB2E8"
   grade: 3
-  description: "\uB05D\uC7A5\uB0B8 \uC801\uC774 {a0.sizePercent}%\uC9DC\uB9AC \uB0B4 \uC138\uD3EC\uB85C \uD0DC\uC5B4\uB09C\uB2E4. \uB0B4 \uC138\uD3EC \uD558\uB098\uB9C8\uB2E4 \uD53C\uD574 +{a1.perCell}%, \uCD5C\uB300 {a1.perCellMax}%"
+  description: "\uB05D\uC7A5\uB0B8 \uC801\uC774 \uADF8 {a0.sizePercent}%\uC9DC\uB9AC \uB0B4 \uC138\uD3EC\uB85C \uD0DC\uC5B4\uB09C\uB2E4"
   icon: {fileID: 21300000, guid: 3a43212a82f7f684ab54ff59a2ade20e, type: 3}
   recommended: 3
   only: 3
@@ -23,7 +23,9 @@ MonoBehaviour:
   inGacha: 1
   weight: 2
   scene: Zombie.army
-  stats: []
+  stats:
+  - stat: 12
+    mode: 1
+    value: -25
   abilities:
   - {fileID: 11400000, guid: 0a2bfc20d4e5b13469dd8d936a8e8813, type: 2}
-  - {fileID: 11400000, guid: e2e8d98c468eda24b915619b5ccc05c7, type: 2}

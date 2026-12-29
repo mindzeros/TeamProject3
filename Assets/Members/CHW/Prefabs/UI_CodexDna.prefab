@@ -35,8 +35,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 100, y: -11}
-  m_SizeDelta: {x: 22, y: 22}
+  m_AnchoredPosition: {x: 100, y: -9}
+  m_SizeDelta: {x: 18, y: 18}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8042632379248278346
 CanvasRenderer:
@@ -105,7 +105,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 70, y: -1}
+  m_AnchoredPosition: {x: 54, y: -1}
   m_SizeDelta: {x: 120, y: 20}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &3548867867844551296
@@ -128,7 +128,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
-  m_Material: {fileID: 2100000, guid: 2496a4c1d9cd23f4aa6d16bf5e93780a, type: 2}
+  m_Material: {fileID: 0}
   m_Color: {r: 1, g: 0.9764706, b: 0.9019608, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -137,8 +137,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 0cb0605b2ed59d043a78907d97e7fb18, type: 3}
-    m_FontSize: 20
+    m_Font: {fileID: 12800000, guid: 747f33cb69b275048becf9fac675ef2f, type: 3}
+    m_FontSize: 15
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
@@ -164,103 +164,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CellGame.DotOutline
   ink: {r: 0.07058824, g: 0.023529412, b: 0.039215688, a: 1}
   width: 1
-  bold: 0
---- !u!1 &1594648088485073062
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3014397542733917322}
-  - component: {fileID: 456308918007365447}
-  - component: {fileID: 1633107782722489283}
-  - component: {fileID: 1907193702450471775}
-  m_Layer: 5
-  m_Name: "\uB4F1\uAE09"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &3014397542733917322
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1594648088485073062}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 6475996348352615194}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 54, y: -1}
-  m_SizeDelta: {x: 14, y: 20}
-  m_Pivot: {x: 0, y: 1}
---- !u!222 &456308918007365447
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1594648088485073062}
-  m_CullTransparentMesh: 1
---- !u!114 &1633107782722489283
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1594648088485073062}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
-  m_Material: {fileID: 2100000, guid: 2496a4c1d9cd23f4aa6d16bf5e93780a, type: 2}
-  m_Color: {r: 0.9411765, g: 0.74509805, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 12800000, guid: 0cb0605b2ed59d043a78907d97e7fb18, type: 3}
-    m_FontSize: 20
-    m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
-    m_Alignment: 0
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 1
-    m_VerticalOverflow: 1
-    m_LineSpacing: 1
-  m_Text: S
---- !u!114 &1907193702450471775
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1594648088485073062}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7cbe35b297b70304296c3384c564cb2b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CellGame.DotOutline
-  ink: {r: 0.07058824, g: 0.023529412, b: 0.039215688, a: 1}
-  width: 1
-  bold: 0
+  bold: 1
 --- !u!1 &2144504968046272831
 GameObject:
   m_ObjectHideFlags: 0
@@ -294,7 +198,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6638737788792043015}
-  - {fileID: 3014397542733917322}
   - {fileID: 6301089538197831910}
   - {fileID: 4323347637511277642}
   - {fileID: 105468081378702710}
@@ -303,7 +206,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 200, y: 58}
+  m_SizeDelta: {x: 268, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2125386437232563645
 CanvasRenderer:
@@ -356,7 +259,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CellGame.DnaPrey
   picture: {fileID: 1771635485414285647}
-  gradeText: {fileID: 1633107782722489283}
+  gradeText: {fileID: 0}
   nameText: {fileID: 3546977983377715743}
   effectText: {fileID: 3289902261350960462}
   match: {fileID: 4355811098602332768}
@@ -365,7 +268,8 @@ MonoBehaviour:
   - 16
   - 14
   - 14
-  textWidth: 144
+  textWidth: 214
+  least: 50
   centered: 0
   words: {fileID: 0}
 --- !u!1 &2780748581775029789
@@ -404,8 +308,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 54, y: -29}
-  m_SizeDelta: {x: 144, y: 30}
+  m_AnchoredPosition: {x: 54, y: -21}
+  m_SizeDelta: {x: 214, y: 30}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &3587849895135853954
 CanvasRenderer:

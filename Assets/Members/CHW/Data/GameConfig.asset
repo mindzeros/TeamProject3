@@ -36,7 +36,8 @@ MonoBehaviour:
   biteStagger: 0.35
   bumpAttacker: 1.2
   giantBitePercent: 18
-  bossBitePercent: 8
+  bossBitePercent: 12
+  bossBulletMaxPercent: 13
   giantGrowth: 0.3
   giantMaxScreen: 0.7
   biteBossMaxPercent: 1.1
@@ -48,11 +49,6 @@ MonoBehaviour:
   maxDamageResist: 85
   drainHealPercent: 70
   sizeLimitPerStage: 15
-  drainFlat: 9
-  drainOwnPercent: 14.5
-  drainMaxRatio: 2.6
-  drainBossMultiplier: 0.52
-  drainBossCounter: 0
   idleGrace: 1
   idleSpeed: 25
   idleWorst: 2.5
@@ -86,11 +82,14 @@ MonoBehaviour:
   fieldRadius: 26
   leaveMargin: 9
   bossCatchUp: 0.8
-  weightC: 52
-  weightB: 32.5
-  weightA: 12.5
-  weightS: 3
-  startPulls: 3
+  weightC: 73
+  weightB: 21
+  weightA: 5
+  weightS: 1
+  startPulls: 5
+  ticketsPerRound: 1
+  fuseGrade: 0
+  fuseCost: 2
   stagesPerRun: 5
   stageChoices: 3
   levels:
@@ -103,12 +102,11 @@ MonoBehaviour:
     growth: 100
     bulletSpeed: 0
     bossBullets: 0
-    bossWidth: 2
+    bossSize: 600
     bossEase: 1.4
     bossTempo: 0
     bossShotCost: 1
     bossTireAfter: 50
-    bossMinSize: 0
     bossLossPerSecond: 5
     hitMaxPercent: 24
     enemyCount: 15
@@ -128,12 +126,11 @@ MonoBehaviour:
     growth: 84
     bulletSpeed: 10
     bossBullets: 8
-    bossWidth: 2.4
+    bossSize: 1500
     bossEase: 1.15
     bossTempo: 14
     bossShotCost: 0.7
     bossTireAfter: 65
-    bossMinSize: 260
     bossLossPerSecond: 4.2
     hitMaxPercent: 25
     enemyCount: 30
@@ -159,12 +156,11 @@ MonoBehaviour:
     growth: 60
     bulletSpeed: 18
     bossBullets: 16
-    bossWidth: 2.9
+    bossSize: 3000
     bossEase: 0.95
     bossTempo: 30
     bossShotCost: 0.4
     bossTireAfter: 80
-    bossMinSize: 440
     bossLossPerSecond: 3.5
     hitMaxPercent: 26
     enemyCount: 50
@@ -196,12 +192,11 @@ MonoBehaviour:
     growth: 38
     bulletSpeed: 26
     bossBullets: 28
-    bossWidth: 3.5
+    bossSize: 5200
     bossEase: 0.75
     bossTempo: 52
     bossShotCost: 0.2
     bossTireAfter: 95
-    bossMinSize: 680
     bossLossPerSecond: 2.8
     hitMaxPercent: 28
     enemyCount: 75
@@ -233,20 +228,19 @@ MonoBehaviour:
     growth: 22
     bulletSpeed: 34
     bossBullets: 45
-    bossWidth: 4.2
+    bossSize: 8500
     bossEase: 0.6
     bossTempo: 80
     bossShotCost: 0.1
     bossTireAfter: 120
-    bossMinSize: 1000
     bossLossPerSecond: 2.2
     hitMaxPercent: 30
     enemyCount: 100
     bossDamage: 285
-  startNodePoints: 2
-  pointsPerStage: 1
-  firstPointXp: 160
-  xpIncreasePerPoint: 280
+  startNodePoints: 3
+  pointsPerStage: 2
+  firstPointXp: 45
+  xpIncreasePerPoint: 70
   pelletSize: 1.6
   pelletXp: 0.3
   pickupRange: 0.7
@@ -278,8 +272,6 @@ MonoBehaviour:
   bossLossLeak: 25
   nodeChoices: 3
   commonNodeWeight: 0.55
-  bossSwarmShare: 0.75
-  drainBossRatio: 30
   venomSickSeconds: 1
   bossSoftness: 0.55
   fleshPieces: 100

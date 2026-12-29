@@ -27,7 +27,7 @@ namespace CellGame
             {
                 var users = boss.Users(this);
                 if (users.Count == 0) yield break;
-                foreach (var body in users) { body.Scripted = true; body.ScriptedVelocity = Vector2.zero; body.Strike(pullTime); }
+                foreach (var body in users) { body.Scripted = true; body.ScriptedVelocity = Vector2.zero; }
 
                 float ring = 0f;
                 for (float t = 0f; t < pullTime; t += Time.deltaTime)

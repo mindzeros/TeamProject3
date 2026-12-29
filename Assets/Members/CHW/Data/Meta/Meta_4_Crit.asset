@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0af6b97e78b80d45a4c3a038dd62e4c, type: 3}
+  m_Name: Meta_4_Crit
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.MetaUpgradeData
+  isPlaceholder: 0
+  id: Crit4
+  displayName: "\uCE58\uBA85 \uC9C0\uB3C4"
+  scene: Dna.Crit
+  icon: {fileID: 21300000, guid: 90a34c31f9ac10843b8cbaf8606c5f83, type: 3}
+  place: {x: 33, y: 130}
+  requires:
+  - {fileID: 11400000, guid: 1d59162f6da40944bf59c92158fb6717, type: 2}
+  cost: 270
+  stats:
+  - stat: 90
+    mode: 0
+    value: 4

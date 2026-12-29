@@ -88,7 +88,7 @@ MonoBehaviour:
   pelletCount: 130
   debrisCount: 14
   ticketsOnMap: 0
-  clearTickets: 1
+  clearTickets: 2
   tissueDark: {r: 0.078431375, g: 0.015686275, b: 0.0627451, a: 1}
   tissueMid: {r: 0.3529412, g: 0.08235294, b: 0.28235295, a: 1}
   tissueLine: {r: 0.84705883, g: 0.3764706, b: 0.627451, a: 1}

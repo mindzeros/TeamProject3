@@ -42,12 +42,11 @@ namespace CellGame
         [InspectorName("최대 세포 수")] MaxCells = 10,
         [InspectorName("분열에 필요한 크기 (줄이려면 음수 %)")] SplitSize = 12,
 
-        [InspectorName("큰 세포 흡수 (1 = 일반 흡수와 같은 양)")] DrainBigger = 20,
+        // 20과 25는 예전의 '큰 세포 흡수'였다. 번호를 다시 쓰지 않는다
         [InspectorName("바닥 먹이 못 먹음 (1 이상이면 켜짐)")] PelletBlock = 21,
         [InspectorName("크기 자연 회복 (초당 크기)")] SizeRegen = 22,
         [InspectorName("최대 크기 (넣으면 이 이상 커지지 않는다. 테크와 연구 노드에만)")] SizeLimit = 23,
         [InspectorName("흡수 회복량 (서큐버스)")] DrainHeal = 24,
-        [InspectorName("빨아먹을 수 있는 상대 크기")] DrainReach = 25,
         [InspectorName("가만히 있으면 잃는 크기 (초당 %)")] IdleDrain = 26,
 
         [InspectorName("감염 피해 (초당 상대 크기 %)")] InfectPower = 30,
@@ -97,6 +96,14 @@ namespace CellGame
         [InspectorName("썩는 속도 (나뉘어 있을 때 초당 줄어드는 크기 %)")] Rot = 95,
         [InspectorName("죽을 때 터지는 피해 (그 세포 크기의 %)")] LastBurst = 96,
         [InspectorName("특수 능력 피해")] AbilityPower = 97,
+
+        [InspectorName("촉수 수 (서큐버스)")] TendrilCount = 98,
+        [InspectorName("촉수 피해")] TendrilPower = 99,
+        [InspectorName("촉수 길이")] TendrilRange = 100,
+        [InspectorName("촉수에 잡힌 적 속도 감소 (%)")] TendrilSlow = 101,
+        [InspectorName("촉수 갈래 (잡힌 적 옆의 적까지 더 뻗는 수)")] TendrilFork = 102,
+        [InspectorName("촉수가 작은 적을 끌어옴 (1 이상이면 켜짐)")] TendrilPull = 103,
+        [InspectorName("광란 중 큰 적 선공 (1 이상이면 켜짐)")] FuryGnaw = 104,
     }
 
     /// <summary>특수 능력이 언제 터지는지. 새 항목은 맨 아래에 추가한다.</summary>

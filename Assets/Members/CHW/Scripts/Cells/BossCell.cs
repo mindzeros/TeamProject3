@@ -18,11 +18,6 @@ namespace CellGame
         /// <summary>무한맵에서 내 세포가 화면 밖으로 달아난 상태.</summary>
         public bool LeftBehind => CellWorld.Instance.Endless && (Position - CameraRig.Instance.Position).magnitude - Radius > CameraRig.Instance.HalfHeight;
 
-        /// <summary>공격하는 중인지. 이때 부딪히면 서큐버스도 빨아먹지 못하고 그대로 맞는다.</summary>
-        public bool Attacking => Time.time < _attackUntil;
-        float _attackUntil;
-        /// <summary>패턴이 몸으로 덮치는 동안 부른다.</summary>
-        public void Strike(float seconds) => _attackUntil = Time.time + seconds;
 
         protected override float TotalXp => _boss.Data.xp / Mathf.Max(1, _boss.Data.bodyCount);
         public override string DisplayName => _boss.Data.displayName;
@@ -33,7 +28,6 @@ namespace CellGame
             Team = Team.Enemy;
             ResetState();
             Scripted = Ghost = Rolling = false;
-            _attackUntil = 0f;
             Stats.Clear();
             Stats.Add(boss.Data.stats);
             visual.Setup(boss.Data.look, boss.Data.visualScale, boss.Data.glow, 300);

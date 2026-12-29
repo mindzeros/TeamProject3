@@ -42,7 +42,7 @@ namespace CellGame
             S.Ring(0f, 0.18f, 0.86f, 0.045f, 18, down < 0.5f ? 14 : 0);
             S.Foe(0, 0.32f, 0.36f, down > 0.9f ? 0.12f : 0.2f, 0f, down > 0.9f ? 0.6f : 0f);
             if (down > 0.95f && p < 0.8f) S.Ring(0f, 0.18f, 0.9f + (p - 0.55f) * 1.4f, 0.06f, 18, 18);
-            int lift = Mathf.RoundToInt((1f - down) * 24f);
+            int lift = Mathf.RoundToInt((1f - down) * 16f);
             if (cast.foot != null)
             {
                 c.Stamp(cast.foot, 2, 4 + lift / 3, 5 + lift / 4, null, 0);

@@ -37,8 +37,15 @@ namespace CellGame
         Vector2 _seen;
         int _anchorX, _anchorY;
 
-        /// <summary>도트 한 칸이 실제 화면에서 차지하는 픽셀 수.</summary>
-        public int Dot => Mathf.Max(1, Mathf.RoundToInt(_camera.pixelHeight / (float)Mathf.Max(90, look.dotsHigh)));
+        /// <summary>도트 한 칸이 실제 화면에서 차지하는 픽셀 수. 어떤 모니터에서도 16:9 화면 한 장이 다 들어가는 가장 큰 수다.</summary>
+        public int Dot
+        {
+            get
+            {
+                float high = Mathf.Max(90, look.dotsHigh);
+                return Mathf.Max(1, Mathf.FloorToInt(Mathf.Min(_camera.pixelHeight / high, _camera.pixelWidth * 9f / (high * 16f))));
+            }
+        }
         /// <summary>도트 한 칸의 월드 크기.</summary>
         public float WorldDot => _camera.orthographicSize * 2f * Dot / Mathf.Max(1, _camera.pixelHeight);
 

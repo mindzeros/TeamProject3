@@ -1,0 +1,1056 @@
+fileFormatVersion: 2
+guid: 0c008038bf1428048a8e4a378c1da193
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6041474585932825088
+    second: Vfx_Drops_0
+  - first:
+      213: -652763576160443177
+    second: Vfx_Drops_1
+  - first:
+      213: 2706963863122718647
+    second: Vfx_Drops_2
+  - first:
+      213: 6078135325723429522
+    second: Vfx_Drops_3
+  - first:
+      213: -6868961080158540523
+    second: Vfx_Drops_4
+  - first:
+      213: -7219582477184999221
+    second: Vfx_Drops_5
+  - first:
+      213: -3131401892945136694
+    second: Vfx_Drops_6
+  - first:
+      213: -2884828505263177978
+    second: Vfx_Drops_7
+  - first:
+      213: 5179299148490715429
+    second: Vfx_Drops_8
+  - first:
+      213: -8990975609076914328
+    second: Vfx_Drops_9
+  - first:
+      213: 1972161880017521770
+    second: Vfx_Drops_10
+  - first:
+      213: 7453963467347807672
+    second: Vfx_Drops_11
+  - first:
+      213: 5236171547209648678
+    second: Vfx_Drops_12
+  - first:
+      213: 772388563183118009
+    second: Vfx_Drops_13
+  - first:
+      213: -1033621883776885660
+    second: Vfx_Drops_14
+  - first:
+      213: 2881109369837863502
+    second: Vfx_Drops_15
+  - first:
+      213: -8944489502457884466
+    second: Vfx_Drops_16
+  - first:
+      213: -2644928105671033609
+    second: Vfx_Drops_17
+  - first:
+      213: 3856928206269434054
+    second: Vfx_Drops_18
+  - first:
+      213: 8360295197095452366
+    second: Vfx_Drops_19
+  - first:
+      213: 1185128401982711718
+    second: Vfx_Drops_20
+  - first:
+      213: -611372305826673172
+    second: Vfx_Drops_21
+  - first:
+      213: -3666514085267998098
+    second: Vfx_Drops_22
+  - first:
+      213: -1241106057898952113
+    second: Vfx_Drops_23
+  - first:
+      213: 9195778099135733191
+    second: Vfx_Drops_24
+  - first:
+      213: 8730224330114633269
+    second: Vfx_Drops_25
+  - first:
+      213: 7243718048573670765
+    second: Vfx_Drops_26
+  - first:
+      213: -5096728517525370693
+    second: Vfx_Drops_27
+  - first:
+      213: 1587991832874353497
+    second: Vfx_Drops_28
+  - first:
+      213: 2882157627276321664
+    second: Vfx_Drops_29
+  - first:
+      213: 1559966104656175206
+    second: Vfx_Drops_30
+  - first:
+      213: 7867388492634222641
+    second: Vfx_Drops_31
+  - first:
+      213: -365606110626858617
+    second: Vfx_Drops_32
+  - first:
+      213: 8084534373338408217
+    second: Vfx_Drops_33
+  - first:
+      213: 6622208362032988690
+    second: Vfx_Drops_34
+  - first:
+      213: 8529716514149646684
+    second: Vfx_Drops_35
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Vfx_Drops_0
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 152
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00e7ce98fde582ca0800000000000000
+      internalID: -6041474585932825088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_1
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 165
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d4a4a86cfae0f6f0800000000000000
+      internalID: -652763576160443177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_2
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 155
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bfaf399a41119520800000000000000
+      internalID: 2706963863122718647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_3
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 141
+        width: 38
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29a8f7a10efd95450800000000000000
+      internalID: 6078135325723429522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_4
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 142
+        width: 36
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51daa297a4c8ca0a0800000000000000
+      internalID: -6868961080158540523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_5
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 146
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc0e0ccecf3eecb90800000000000000
+      internalID: -7219582477184999221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_6
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 141
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac3f40ab1960b84d0800000000000000
+      internalID: -3131401892945136694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_7
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 77
+        width: 38
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60ffdd942c707f7d0800000000000000
+      internalID: -2884828505263177978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_8
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 100
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 521b54b622190e740800000000000000
+      internalID: 5179299148490715429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_9
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 95
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 867e4ccd153a93380800000000000000
+      internalID: -8990975609076914328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_10
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 97
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6cc20ae7c68e5b10800000000000000
+      internalID: 1972161880017521770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_11
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 102
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bd4100e74cc17760800000000000000
+      internalID: 7453963467347807672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_12
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 97
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62a407e974e9aa840800000000000000
+      internalID: 5236171547209648678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_13
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 104
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b6aa115e4318ba00800000000000000
+      internalID: 772388563183118009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_14
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 102
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46c98618f56d7a1f0800000000000000
+      internalID: -1033621883776885660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_15
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 97
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e424c3405b1cbf720800000000000000
+      internalID: 2881109369837863502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_16
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 98
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec099ccff2aced380800000000000000
+      internalID: -8944489502457884466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_17
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 105
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fcf70db6e35b4bd0800000000000000
+      internalID: -2644928105671033609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_18
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 89
+        width: 14
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c8cfdac4cf868530800000000000000
+      internalID: 3856928206269434054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_19
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 99
+        width: 26
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ece5740ef2cb50470800000000000000
+      internalID: 8360295197095452366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_20
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 9
+        width: 68
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a7e765a00c627010800000000000000
+      internalID: 1185128401982711718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_21
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 89
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ced80b58028f387f0800000000000000
+      internalID: -611372305826673172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_22
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 87
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6a72af8ddced1dc0800000000000000
+      internalID: -3666514085267998098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_23
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 91
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4af852bd94b6cee0800000000000000
+      internalID: -1241106057898952113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_24
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 82
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cd5d48b577fd9f70800000000000000
+      internalID: 9195778099135733191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_25
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 85
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53e84f506ccf72970800000000000000
+      internalID: 8730224330114633269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_26
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 77
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d65c152bf2bd68460800000000000000
+      internalID: 7243718048573670765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_27
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 77
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb80c4cba68c449b0800000000000000
+      internalID: -5096728517525370693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_28
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 84
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95382b0982ea90610800000000000000
+      internalID: 1587991832874353497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_29
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 75
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 083ec78771b7ff720800000000000000
+      internalID: 2882157627276321664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_30
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 13
+        width: 14
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6606ea938ec16a510800000000000000
+      internalID: 1559966104656175206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_31
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 74
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 130757d96249e2d60800000000000000
+      internalID: 7867388492634222641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_32
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 44
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 789bf50fd2b1deaf0800000000000000
+      internalID: -365606110626858617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_33
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 10
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9156549cd29023070800000000000000
+      internalID: 8084534373338408217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_34
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 16
+        width: 68
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21209975b6fc6eb50800000000000000
+      internalID: 6622208362032988690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Drops_35
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 13
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c514cac2af3af5670800000000000000
+      internalID: 8529716514149646684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Vfx_Drops_0: -6041474585932825088
+      Vfx_Drops_1: -652763576160443177
+      Vfx_Drops_10: 1972161880017521770
+      Vfx_Drops_11: 7453963467347807672
+      Vfx_Drops_12: 5236171547209648678
+      Vfx_Drops_13: 772388563183118009
+      Vfx_Drops_14: -1033621883776885660
+      Vfx_Drops_15: 2881109369837863502
+      Vfx_Drops_16: -8944489502457884466
+      Vfx_Drops_17: -2644928105671033609
+      Vfx_Drops_18: 3856928206269434054
+      Vfx_Drops_19: 8360295197095452366
+      Vfx_Drops_2: 2706963863122718647
+      Vfx_Drops_20: 1185128401982711718
+      Vfx_Drops_21: -611372305826673172
+      Vfx_Drops_22: -3666514085267998098
+      Vfx_Drops_23: -1241106057898952113
+      Vfx_Drops_24: 9195778099135733191
+      Vfx_Drops_25: 8730224330114633269
+      Vfx_Drops_26: 7243718048573670765
+      Vfx_Drops_27: -5096728517525370693
+      Vfx_Drops_28: 1587991832874353497
+      Vfx_Drops_29: 2882157627276321664
+      Vfx_Drops_3: 6078135325723429522
+      Vfx_Drops_30: 1559966104656175206
+      Vfx_Drops_31: 7867388492634222641
+      Vfx_Drops_32: -365606110626858617
+      Vfx_Drops_33: 8084534373338408217
+      Vfx_Drops_34: 6622208362032988690
+      Vfx_Drops_35: 8529716514149646684
+      Vfx_Drops_4: -6868961080158540523
+      Vfx_Drops_5: -7219582477184999221
+      Vfx_Drops_6: -3131401892945136694
+      Vfx_Drops_7: -2884828505263177978
+      Vfx_Drops_8: 5179299148490715429
+      Vfx_Drops_9: -8990975609076914328
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

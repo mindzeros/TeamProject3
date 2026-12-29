@@ -60,6 +60,7 @@ namespace CellGame
         void Update()
         {
             if (Run != null && world.Running && !Paused) Run.playTime += Time.deltaTime;
+            if (State == GameState.Title) KeepTitleClear(Time.deltaTime);
             var keyboard = Keyboard.current;
             if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame) Back();
         }
@@ -75,6 +76,7 @@ namespace CellGame
 
         public void ApplyVolumes()
         {
+            AudioListener.volume = Save.masterVolume;
             Feel.Instance.Sound.BgmVolume = Save.bgmVolume;
             Feel.Instance.Sound.SfxVolume = Save.sfxVolume;
         }
@@ -120,7 +122,19 @@ namespace CellGame
             var giants = kinds.FindAll(k => k.giant);
             kinds.RemoveAll(k => k.giant);
             if (giants.Count > 0) world.SpawnEnemy(giants[Random.Range(0, giants.Count)], new Vector2(5f, 0.5f), Random.Range(900f, 1400f));
-            for (int i = 0; i < titleCells && kinds.Count > 0; i++) world.SpawnEnemy(kinds[Random.Range(0, kinds.Count)], Random.insideUnitCircle * 15f, Random.Range(25f, 260f));
+            for (int i = 0; i < titleCells && kinds.Count > 0; i++) world.SpawnEnemy(kinds[Random.Range(0, kinds.Count)], new Vector2(Random.Range(1f, 14f), Random.Range(-9f, 9f)), Random.Range(25f, 260f));
+        }
+
+        /// <summary>제목과 메뉴 뒤로는 세포가 지나가지 않게 오른쪽으로 밀어낸다.</summary>
+        void KeepTitleClear(float dt)
+        {
+            var cam = CameraRig.Instance;
+            float edge = cam.Position.x - 24f * cam.DotSize;
+            foreach (var e in world.Enemies)
+            {
+                float over = edge + e.Radius * 1.3f - e.Position.x;
+                if (over > 0f) e.Position += new Vector2(Mathf.Min(over, 4f * dt), 0f);
+            }
         }
 
         /// <summary>메인 화면 배경은 켤 때마다 다른 맵이다.</summary>
@@ -210,6 +224,7 @@ namespace CellGame
                 world.Player.CancelActions();
                 world.Running = false;
                 Feel.Instance.Play(FeelEvent.RoundEnd, world.Player.Center, 1f, Palette.Amber);
+                Run.tickets += database.config.ticketsPerRound;
                 State = GameState.Maintenance;
                 Feel.Instance.Sound.Music(database.feel.menuMusic);
                 // 시간이 끝나면 곧장 정비로 넘어간다. 남은 적과 탄은 화면이 덮인 사이에 조용히 치운다

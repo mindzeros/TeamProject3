@@ -43,10 +43,13 @@ namespace CellGame
         [Tooltip("화면 밖에 있을 때 그쪽 가장자리에 붙는 뿔")] [SerializeField] DotPicture giantArrow;
 
         [Header("아래")]
+        [SerializeField] GameObject moveHint;
         [SerializeField] GameObject splitHint;
         [SerializeField] GameObject mergeHint;
         [SerializeField] GameObject dashHint;
         [SerializeField] GameObject throwHint;
+        [SerializeField] Text throwAction;
+        [SerializeField] Text dashAction;
 
         int _lastPoints, _lastTickets, _lastSecond, _lastCells, _lastRound;
         float _shownSize, _lastSize, _xp, _dash, _ghost, _hp;
@@ -148,13 +151,17 @@ namespace CellGame
             UpdateBoss(world, player, dt);
             UpdateGiantArrow(world);
 
-            // 조작 안내는 한 번에 하나만. 적혈구는 던지기가 전부이므로 그것부터 보여 준다
-            bool toss = player.Thrower.Unlocked && !run.hasThrown;
-            bool merge = !toss && run.hasSplit && !run.hasMerged && player.Cells.Count > 1;
-            throwHint.SetActive(toss);
-            splitHint.SetActive(!toss && !run.hasSplit);
-            mergeHint.SetActive(merge);
-            dashHint.SetActive(!toss && run.hasSplit && !run.hasDashed && !merge);
+            if (world.Running && !flow.Paused && (flow.State == GameState.Fighting || flow.State == GameState.Boss))
+                run.UpdateHint(Time.deltaTime, player.FollowedMouse, player.Cells.Count);
+            moveHint.SetActive(run.Hint == ControlHint.Move);
+            dashHint.SetActive(run.Hint == ControlHint.Dash);
+            throwHint.SetActive(run.Hint == ControlHint.Throw);
+            splitHint.SetActive(run.Hint == ControlHint.Split);
+            mergeHint.SetActive(run.Hint == ControlHint.Merge);
+            if (run.Hint == ControlHint.Dash)
+                dashAction.text = player.Dash.Charging ? "좌클릭을 떼면 그쪽으로 대쉬" : "좌클릭을 꾹 눌렀다 떼서 대쉬";
+            if (run.Hint == ControlHint.Throw)
+                throwAction.text = player.Thrower.Holding ? "우클릭을 떼서 마우스 방향으로 던지기" : "우클릭으로 작은 적이나 덩어리 던지기";
         }
 
         // ───────────────────────── 왼쪽 위 ─────────────────────────
@@ -277,12 +284,12 @@ namespace CellGame
             if (_meterWait > 0f) return;
             _meterWait = Rate;
             var c = timer.Begin();
-            const int wide = 100, high = 5;
+            const int wide = 76, high = 4;
             int n = Mathf.RoundToInt(wide * Mathf.Clamp01(flow.RoundTimeLeft / Mathf.Max(0.01f, flow.RoundDuration)));
             c.Rect(-wide / 2 - 1, -high / 2 - 1, wide + 2, high + 2, 0);
             c.Rect(-wide / 2, -high / 2, wide, high, 2);
             c.Rect(-wide / 2, -high / 2, n, high, left <= 5 ? 10 : 6);
-            c.Rect(-wide / 2, -high / 2, n, 2, left <= 5 ? 11 : 7);
+            c.Rect(-wide / 2, -high / 2, n, 1, left <= 5 ? 11 : 7);
             timer.End();
         }
 

@@ -51,7 +51,7 @@ namespace CellGame
                     {
                         if (!users[i].Alive) continue;
                         Vector2 a = users[i].Position;
-                        WorldDraw.Instance.WarnLine(a, a + dirs[i] * far[i], users[i].Radius * 2f * hitShare, boss.Ink, t / warn);
+                        WorldDraw.Instance.WarnRush(a, a + dirs[i] * far[i], users[i].Radius * hitShare, boss.Ink, t / warn);
                     }
                     yield return null;
                 }
@@ -61,7 +61,6 @@ namespace CellGame
                     if (!users[i].Alive) continue;
                     users[i].Rolling = true;
                     users[i].ScriptedVelocity = users[i].Velocity = dirs[i] * (far[i] / rollTime);
-                    users[i].Strike(rollTime);
                     Feel.Instance.Play(FeelEvent.BossDash, users[i].Position, 1.2f, boss.Ink);
                 }
                 float drop = 0f;

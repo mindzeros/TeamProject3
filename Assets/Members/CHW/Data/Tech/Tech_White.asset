@@ -15,7 +15,19 @@ MonoBehaviour:
   isPlaceholder: 1
   type: 1
   displayName: "\uBC31\uD608\uAD6C"
-  description: "\uC798 \uCEE4\uC9C0\uACE0 \uC138\uAC8C \uB4E4\uC774\uBC1B\uB294\uB2E4"
+  figures:
+  - label: "\uD53C\uD574 \uAC10\uC18C"
+    stat: 3
+    format: '{0}%'
+    loss: 0
+  - label: "\uC131\uC7A5\uB7C9"
+    stat: 1
+    format: +{0}%
+    loss: 0
+  - label: "\uB300\uC26C \uACF5\uACA9\uB825"
+    stat: 70
+    format: +{0}%
+    loss: 0
   look: {fileID: 11400000, guid: 6ae7d581dd5e8074db0219a4ded361f6, type: 2}
   color: {r: 0.7490196, g: 0.8901961, b: 0.9019608, a: 1}
   baseStats:
@@ -36,153 +48,153 @@ MonoBehaviour:
     icon: {fileID: 21300000, guid: 099008d6da5484b45a252f455a9c77d4, type: 3}
     only: 0
     weight: 1
-    maxPicks: 3
+    maxPicks: 6
     scene: 
     stats:
     - stat: 1
       mode: 1
-      value: 22
+      value: 11
   - id: devour
     displayName: "\uD3EC\uC2DD"
     description: 
     icon: {fileID: 21300000, guid: d23c485705f052345b078b26c4733cca, type: 3}
     only: 0
     weight: 1
-    maxPicks: 3
+    maxPicks: 6
     scene: 
     stats:
     - stat: 2
       mode: 1
-      value: 18
+      value: 9
   - id: judge
     displayName: "\uC704\uC555\uAC10"
     description: 
     icon: {fileID: 21300000, guid: 8d2c0a29db5d1da40a3a60dc94f637b1, type: 3}
     only: 0
     weight: 1
-    maxPicks: 3
+    maxPicks: 6
     scene: 
     stats:
     - stat: 4
       mode: 1
-      value: 10
+      value: 5
   - id: whole
     displayName: "\uD1B5\uC9F8\uB85C \uC0BC\uD0A4\uAE30"
     description: 
     icon: {fileID: 21300000, guid: d23c485705f052345b078b26c4733cca, type: 3}
     only: 0
     weight: 1
-    maxPicks: 2
+    maxPicks: 4
     scene: 
     stats:
     - stat: 85
       mode: 1
-      value: -20
+      value: -10
     - stat: 2
       mode: 1
-      value: 8
+      value: 4
   - id: heavy
     displayName: "\uC721\uC911\uD55C \uAC78\uC74C"
     description: 
     icon: {fileID: 21300000, guid: e6b4013fa0fa9744fbed0f5ab938fa2b, type: 3}
     only: 0
     weight: 1
-    maxPicks: 2
+    maxPicks: 4
     scene: 
     stats:
     - stat: 80
       mode: 1
-      value: -30
+      value: -15
     - stat: 5
       mode: 1
-      value: 40
+      value: 20
   - id: thick
     displayName: "\uB450\uAEBC\uC6B4 \uB9C9"
     description: 
     icon: {fileID: 21300000, guid: f0d8a58800fe7be438fdd611e2754707, type: 3}
     only: 0
     weight: 1
-    maxPicks: 3
+    maxPicks: 6
     scene: 
     stats:
     - stat: 3
       mode: 0
-      value: 7
+      value: 4
   - id: heal
     displayName: "\uBE60\uB978 \uC7AC\uC0DD"
     description: 
     icon: {fileID: 21300000, guid: d8551eb2275c54743a4521bac8561d2d, type: 3}
     only: 0
     weight: 1
-    maxPicks: 3
+    maxPicks: 6
     scene: 
     stats:
     - stat: 82
       mode: 0
-      value: 1.5
+      value: 0.75
   - id: run
     displayName: "\uCD94\uACA9"
     description: 
     icon: {fileID: 21300000, guid: 4884f60efab6a5b43889ce87abffa985, type: 3}
     only: 0
     weight: 1
-    maxPicks: 3
+    maxPicks: 6
     scene: 
     stats:
     - stat: 70
       mode: 1
-      value: 30
+      value: 15
   - id: legs
     displayName: "\uC7AC\uBE60\uB978 \uC704\uC871"
     description: 
     icon: {fileID: 21300000, guid: 3b114ba0c823fd8479a116157787c335, type: 3}
     only: 0
     weight: 1
-    maxPicks: 3
+    maxPicks: 6
     scene: 
     stats:
     - stat: 0
       mode: 1
-      value: 9
+      value: 5
   - id: breath
     displayName: "\uC228 \uACE0\uB974\uAE30"
     description: 
     icon: {fileID: 21300000, guid: d9902751341b4f746aede3a2eb1e4a7e, type: 3}
     only: 0
     weight: 1
-    maxPicks: 3
+    maxPicks: 6
     scene: 
     stats:
     - stat: 72
       mode: 1
-      value: -15
+      value: -8
   - id: rush
     displayName: "\uAE09\uAC00\uC18D"
     description: 
     icon: {fileID: 21300000, guid: 4884f60efab6a5b43889ce87abffa985, type: 3}
     only: 0
     weight: 1
-    maxPicks: 2
+    maxPicks: 4
     scene: 
     stats:
     - stat: 73
       mode: 1
-      value: 30
+      value: 15
     - stat: 71
       mode: 1
-      value: 12
+      value: 6
   - id: armor
     displayName: "\uCCA0\uAC11 \uB3CC\uACA9"
     description: 
     icon: {fileID: 21300000, guid: f0d8a58800fe7be438fdd611e2754707, type: 3}
     only: 0
     weight: 1
-    maxPicks: 3
+    maxPicks: 6
     scene: 
     stats:
     - stat: 70
       mode: 1
-      value: 18
+      value: 9
     - stat: 3
       mode: 0
-      value: 4
+      value: 2

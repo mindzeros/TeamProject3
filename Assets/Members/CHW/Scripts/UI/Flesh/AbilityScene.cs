@@ -35,7 +35,7 @@ namespace CellGame
                 foreach (string name in new[] { "count", "jumps", "ring" })
                     if (ability != null && ability.GetType().GetField(name)?.GetValue(ability) is int n && n > 0) return n;
             foreach (var m in stats)
-                if (m.stat == StatType.ThrowCount || m.stat == StatType.ThrowPierce || m.stat == StatType.ThrowBounce || m.stat == StatType.DashCharges) return Mathf.RoundToInt(m.value);
+                if (m.stat == StatType.ThrowCount || m.stat == StatType.ThrowPierce || m.stat == StatType.ThrowBounce || m.stat == StatType.DashCharges || m.stat == StatType.TendrilCount) return Mathf.RoundToInt(m.value);
             return 0;
         }
 
@@ -249,6 +249,10 @@ namespace CellGame
             ["Succubus.bold"] = a => { float p = a.on ? Mathf.Abs(Sin(a.t * 4f)) * 0.06f : 0.05f; a.Giant(0.42f, 0.05f, 0.94f); a.Ring(-0.66f, 0.1f, 0.34f, 0.04f, 18, 12); a.Me(-0.66f + p, 0.1f, 0.26f); a.Tentacle(-0.5f + p, 0.05f, -0.12f, 0f, 0f, 0.07f); },
             ["Succubus.twice"] = a => { a.Foe(1, 0.6f, 0f, 0.38f); a.Me(-0.52f, 0f, 0.44f); Suck(a, 0.42f, -0.16f, -0.3f, -0.18f, 4, 0.4f, 0.08f); Suck(a, 0.42f, 0.16f, -0.3f, 0.18f, 4, -0.4f, 0.08f); },
             ["Succubus.arms"] = a => Tentacles(a, a.N(3, 8), 0.4f, 0.8f),
+            ["Succubus.thick"] = a => { a.Foe(1, 0.62f, 0f, 0.3f, 0f, 0f, -0.25f); a.Tentacle(-0.4f, 0f, 0.5f, 0f, 0f, 0.24f); a.Me(-0.6f, 0f, 0.4f); Suck(a, 0.36f, 0f, -0.3f, 0f, 3, 0f, 0.08f); },
+            ["Succubus.long"] = a => { a.Foe(0, 0.72f, -0.62f, 0.19f, 0f, 0f, -0.2f, 0.2f); a.Ring(-0.6f, 0.58f, 0.46f, 0.04f, 3, 14); a.Tentacle(-0.5f, 0.48f, 0.64f, -0.54f, 0f, 0.09f); a.Me(-0.6f, 0.58f, 0.3f); },
+            ["Succubus.sticky"] = a => { a.Goo(0.36f, 0.36f, 0.5f, 40, 41); a.Foe(1, 0.36f + (a.on ? Sin(a.t * 26f) * 0.015f : 0f), 0f, 0.36f); a.Tentacle(-0.4f, -0.1f, 0.62f, -0.34f, 0f, 0.09f); a.Tentacle(-0.4f, 0.14f, 0.62f, 0.32f, 2f, 0.09f); a.Me(-0.58f, 0f, 0.36f); },
+            ["Succubus.fork"] = a => { a.Tentacle(-0.5f, 0f, 0.02f, 0f, 0f, 0.13f); a.Tentacle(0.02f, 0f, 0.62f, -0.5f, 1f, 0.08f); a.Tentacle(0.02f, 0f, 0.62f, 0.5f, 2.4f, 0.08f); a.Foe(1, 0.04f, 0f, 0.24f); a.Foe(0, 0.68f, -0.54f, 0.2f); a.Foe(2, 0.68f, 0.54f, 0.2f); a.Me(-0.62f, 0f, 0.34f); },
             ["Succubus.greed"] = a => { float p = a.Beat(0.7f, 0.9f); a.Me(0f, 0f, Mix(0.55f, 0.9f, Ease(p))); a.Ring(0f, 0f, 0.62f, 0.06f, 7, 20); for (int i = 0; i < 4; i++) { float q = i * Tau / 4f + Pi * 0.25f, d = 0.72f + 0.06f * p; a.Tri(Cos(q) * d - Sin(q) * 0.08f, Sin(q) * d + Cos(q) * 0.08f, Cos(q) * d + Sin(q) * 0.08f, Sin(q) * d - Cos(q) * 0.08f, Cos(q) * (d + 0.13f), Sin(q) * (d + 0.13f), 7); } },
             ["Succubus.bigprey"] = a => { a.Giant(0.25f, 0.28f, 0.86f); for (int i = 0; i < 4; i++) { float q = 0.15f + i * 0.42f; a.Tentacle(-0.4f, -0.42f, -0.4f + Cos(q) * 0.95f, -0.42f + Sin(q) * 0.95f, i * 2f, 0.08f); } a.Me(-0.45f, -0.45f, 0.4f, 0.5f, 0.8f); },
             ["Succubus.coat"] = a => { a.Me(0f, 0f, 0.56f); a.Ring(0f, 0f, 0.84f, 0.26f, 9); a.Ring(0f, 0f, 0.8f, 0.16f, 10); a.Arc(0f, 0f, 0.76f, 0.07f, 12, -2.3f, 0.8f); for (int i = 0; i < 5; i++) { float u = -0.5f + i * 0.25f, l = a.on ? Mathf.Repeat(a.t * 0.8f + i * 0.31f, 1f) * 0.2f : 0.1f + 0.05f * (i % 3); float v = Mathf.Sqrt(Mathf.Max(0f, 0.7f - u * u)); a.Line(u, v, u, v + l, 10, 0.1f); a.Disc(u, v + l, 0.06f, 11); } },

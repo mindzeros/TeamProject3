@@ -34,7 +34,7 @@ namespace CellGame
             if (target != null && m.timer > windup * 0.35f) m.dir = Vector2.Lerp(m.dir, (target.Position - enemy.Position).normalized, dt * 6f).normalized;
             enemy.Brake(0.1f);
             enemy.Visual.Pull(-m.dir, 0.3f);
-            WorldDraw.Instance.WarnLine(enemy.Position, enemy.Position + m.dir * (enemy.Radius + distance), enemy.Radius * 1.6f, color, 1f - m.timer / windup);
+            WorldDraw.Instance.WarnRush(enemy.Position, enemy.Position + m.dir * distance, enemy.Radius, color, 1f - m.timer / windup);
             if (m.timer > 0f) return;
 
             m.step = 0;

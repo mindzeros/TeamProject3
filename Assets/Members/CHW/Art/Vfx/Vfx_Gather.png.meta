@@ -1,0 +1,1108 @@
+fileFormatVersion: 2
+guid: a3eeadddf5aeda74d878df2663bfca44
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2211280829739709548
+    second: Vfx_Gather_0
+  - first:
+      213: -1270561728649550007
+    second: Vfx_Gather_1
+  - first:
+      213: 7534657722300764748
+    second: Vfx_Gather_2
+  - first:
+      213: 1389957655007391780
+    second: Vfx_Gather_3
+  - first:
+      213: -7760910079094991088
+    second: Vfx_Gather_4
+  - first:
+      213: 3110682672277024832
+    second: Vfx_Gather_5
+  - first:
+      213: 8790072456640145595
+    second: Vfx_Gather_6
+  - first:
+      213: -5894049643337720874
+    second: Vfx_Gather_7
+  - first:
+      213: 5028447710015148289
+    second: Vfx_Gather_8
+  - first:
+      213: 4372931472024353775
+    second: Vfx_Gather_9
+  - first:
+      213: 5942154518554920043
+    second: Vfx_Gather_10
+  - first:
+      213: -8164358693778346740
+    second: Vfx_Gather_11
+  - first:
+      213: -2057633023397112592
+    second: Vfx_Gather_12
+  - first:
+      213: -1824850833317323822
+    second: Vfx_Gather_13
+  - first:
+      213: -8844842573856655959
+    second: Vfx_Gather_14
+  - first:
+      213: -6269735622647203763
+    second: Vfx_Gather_15
+  - first:
+      213: 4591805977824178970
+    second: Vfx_Gather_16
+  - first:
+      213: 4344292693863858399
+    second: Vfx_Gather_17
+  - first:
+      213: 5154258201002629396
+    second: Vfx_Gather_18
+  - first:
+      213: -3697900052805381715
+    second: Vfx_Gather_19
+  - first:
+      213: 4686870583578884361
+    second: Vfx_Gather_20
+  - first:
+      213: 4561386845605692019
+    second: Vfx_Gather_21
+  - first:
+      213: -1826692399832267629
+    second: Vfx_Gather_22
+  - first:
+      213: 2597600484423230868
+    second: Vfx_Gather_23
+  - first:
+      213: -6597204618313776803
+    second: Vfx_Gather_24
+  - first:
+      213: 7494337113482912911
+    second: Vfx_Gather_25
+  - first:
+      213: -935458636516228116
+    second: Vfx_Gather_26
+  - first:
+      213: -6883027013474163175
+    second: Vfx_Gather_27
+  - first:
+      213: -3063653421784659183
+    second: Vfx_Gather_28
+  - first:
+      213: 7200116614520817496
+    second: Vfx_Gather_29
+  - first:
+      213: -2489918978443599392
+    second: Vfx_Gather_30
+  - first:
+      213: -1466377243038926019
+    second: Vfx_Gather_31
+  - first:
+      213: -8218834341711989146
+    second: Vfx_Gather_32
+  - first:
+      213: 2080269035100659743
+    second: Vfx_Gather_33
+  - first:
+      213: -5105310554397597284
+    second: Vfx_Gather_34
+  - first:
+      213: 4171355873112537638
+    second: Vfx_Gather_35
+  - first:
+      213: 1881288796599710194
+    second: Vfx_Gather_36
+  - first:
+      213: 1532783641929895303
+    second: Vfx_Gather_37
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Vfx_Gather_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 155
+        width: 100
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49bcbbc1dc3ff41e0800000000000000
+      internalID: -2211280829739709548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_1
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 182
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94723aae6de0e5ee0800000000000000
+      internalID: -1270561728649550007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_2
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 178
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4214e1374b709860800000000000000
+      internalID: 7534657722300764748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_3
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 149
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 420fc877f1f1a4310800000000000000
+      internalID: 1389957655007391780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_4
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 158
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0175bc1f665bb4490800000000000000
+      internalID: -7760910079094991088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_5
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 161
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 040f80ac86d5b2b20800000000000000
+      internalID: 3110682672277024832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_6
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 146
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb82bf7d35c9cf970800000000000000
+      internalID: 8790072456640145595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_7
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 99
+        width: 19
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6db5650d311243ea0800000000000000
+      internalID: -5894049643337720874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_8
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 102
+        width: 28
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1015417ec82a8c540800000000000000
+      internalID: 5028447710015148289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_9
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 95
+        width: 21
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: feb33294106cfac30800000000000000
+      internalID: 4372931472024353775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_10
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 102
+        width: 31
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b64c2fe3d06c67250800000000000000
+      internalID: 5942154518554920043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_11
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 81
+        width: 25
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0d287e460f52be80800000000000000
+      internalID: -8164358693778346740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_12
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 103
+        width: 42
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f45d42caa1d173e0800000000000000
+      internalID: -2057633023397112592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_13
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 98
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2db9b08e5d3dca6e0800000000000000
+      internalID: -1824850833317323822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_14
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 70
+        width: 42
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a5b5038a8ec04580800000000000000
+      internalID: -8844842573856655959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_15
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 102
+        width: 42
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4830807bac6df8a0800000000000000
+      internalID: -6269735622647203763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_16
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 80
+        width: 28
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a13b9b9553f59bf30800000000000000
+      internalID: 4591805977824178970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_17
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 65
+        width: 10
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd0841220370a4c30800000000000000
+      internalID: 4344292693863858399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_18
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 80
+        width: 31
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 419d76f768a978740800000000000000
+      internalID: 5154258201002629396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_19
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 66
+        width: 10
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da113a98e7b6eacc0800000000000000
+      internalID: -3697900052805381715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_20
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 80
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9097272b6fb1b0140800000000000000
+      internalID: 4686870583578884361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_21
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 69
+        width: 14
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37287773b2d4d4f30800000000000000
+      internalID: 4561386845605692019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_22
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 33
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 394871ac0f846a6e0800000000000000
+      internalID: -1826692399832267629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_23
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 31
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 495ed6eb0e78c0420800000000000000
+      internalID: 2597600484423230868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_24
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 33
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5147d66a550274a0800000000000000
+      internalID: -6597204618313776803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_25
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 33
+        width: 21
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f84ec24e5eb310860800000000000000
+      internalID: 7494337113482912911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_26
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 31
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce3016c83559403f0800000000000000
+      internalID: -935458636516228116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_27
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 34
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 916647a26639a70a0800000000000000
+      internalID: -6883027013474163175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_28
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 27
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11b8d9fd177bb75d0800000000000000
+      internalID: -3063653421784659183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_29
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 36
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 857c6edb9e3fbe360800000000000000
+      internalID: 7200116614520817496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_30
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 25
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e1ad5a91e7027dd0800000000000000
+      internalID: -2489918978443599392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_31
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 16
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3bb2f9aaa166abe0800000000000000
+      internalID: -1466377243038926019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_32
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 14
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 666b97226b5d0fd80800000000000000
+      internalID: -8218834341711989146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_33
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 18
+        width: 21
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f106b6a6aa99edc10800000000000000
+      internalID: 2080269035100659743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_34
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 10
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c912411991b4629b0800000000000000
+      internalID: -5105310554397597284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_35
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 15
+        width: 24
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62abc98d012a3e930800000000000000
+      internalID: 4171355873112537638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_36
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 15
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f17f39613eab1a10800000000000000
+      internalID: 1881288796599710194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Gather_37
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 18
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78dc2cee99a854510800000000000000
+      internalID: 1532783641929895303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Vfx_Gather_0: -2211280829739709548
+      Vfx_Gather_1: -1270561728649550007
+      Vfx_Gather_10: 5942154518554920043
+      Vfx_Gather_11: -8164358693778346740
+      Vfx_Gather_12: -2057633023397112592
+      Vfx_Gather_13: -1824850833317323822
+      Vfx_Gather_14: -8844842573856655959
+      Vfx_Gather_15: -6269735622647203763
+      Vfx_Gather_16: 4591805977824178970
+      Vfx_Gather_17: 4344292693863858399
+      Vfx_Gather_18: 5154258201002629396
+      Vfx_Gather_19: -3697900052805381715
+      Vfx_Gather_2: 7534657722300764748
+      Vfx_Gather_20: 4686870583578884361
+      Vfx_Gather_21: 4561386845605692019
+      Vfx_Gather_22: -1826692399832267629
+      Vfx_Gather_23: 2597600484423230868
+      Vfx_Gather_24: -6597204618313776803
+      Vfx_Gather_25: 7494337113482912911
+      Vfx_Gather_26: -935458636516228116
+      Vfx_Gather_27: -6883027013474163175
+      Vfx_Gather_28: -3063653421784659183
+      Vfx_Gather_29: 7200116614520817496
+      Vfx_Gather_3: 1389957655007391780
+      Vfx_Gather_30: -2489918978443599392
+      Vfx_Gather_31: -1466377243038926019
+      Vfx_Gather_32: -8218834341711989146
+      Vfx_Gather_33: 2080269035100659743
+      Vfx_Gather_34: -5105310554397597284
+      Vfx_Gather_35: 4171355873112537638
+      Vfx_Gather_36: 1881288796599710194
+      Vfx_Gather_37: 1532783641929895303
+      Vfx_Gather_4: -7760910079094991088
+      Vfx_Gather_5: 3110682672277024832
+      Vfx_Gather_6: 8790072456640145595
+      Vfx_Gather_7: -5894049643337720874
+      Vfx_Gather_8: 5028447710015148289
+      Vfx_Gather_9: 4372931472024353775
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

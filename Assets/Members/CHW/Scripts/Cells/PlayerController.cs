@@ -27,6 +27,10 @@ namespace CellGame
         public PlayerCell Biggest { get; private set; }
         public ThrowController Thrower => thrower;
         public DashController Dash => dash;
+        public bool FollowedMouse { get; private set; }
+        bool _mouseMoved;
+        Vector2? _firstPointer;
+        float _followDistance;
 
         /// <summary>자동 시연이나 테스트에서 마우스 대신 쓸 목표 지점. 비어 있으면 마우스를 따른다.</summary>
         public Vector2? AimOverride { get; set; }
@@ -73,6 +77,9 @@ namespace CellGame
         public void BeginRun()
         {
             ClearCells();
+            FollowedMouse = _mouseMoved = false;
+            _firstPointer = null;
+            _followDistance = 0f;
             RebuildStats();
             SpawnCell(Vector2.zero, SharedStats.Get(StatType.StartSize, Config.startSize));
             Refresh();
@@ -172,7 +179,15 @@ namespace CellGame
                 float slow = Mathf.Clamp01(to.magnitude / Mathf.Max(0.4f, cell.Radius));
                 Vector2 want = to.sqrMagnitude > 0.0001f ? to.normalized * (speed * slow) : Vector2.zero;
                 cell.Velocity = Vector2.Lerp(cell.Velocity, want, 1f - Mathf.Exp(-Config.moveResponse * dt));
+                Vector2 before = cell.Position;
                 cell.Tick(dt);
+                // 첫 화면에서 커서가 이미 세포 밖에 있거나, 밀려나기만 한 경우는 제외한다.
+                if (!FollowedMouse && _mouseMoved && cell == Biggest && !AimOverride.HasValue)
+                {
+                    float forward = Vector2.Dot(cell.Position - before, to.normalized);
+                    _followDistance += Mathf.Clamp(forward, 0f, cell.Velocity.magnitude * dt);
+                    FollowedMouse = _followDistance >= 0.4f;
+                }
             }
 
             TickIdle(dt);
@@ -209,7 +224,7 @@ namespace CellGame
 
         /// <summary>
         /// 가만히 있으면 굶는 세포(서큐버스)를 줄인다. 오래 서 있을수록 빨리 줄어든다.
-        /// 밀고 있는데 큰 적에게 막힌 것은 멈춘 것으로 치지 않는다. 그래야 붙어서 빨아먹을 수 있다.
+        /// 밀고 있는데 큰 적에게 막힌 것은 멈춘 것으로 치지 않는다. 굶기려는 것은 가만히 서 있을 때뿐이다.
         /// </summary>
         void TickIdle(float dt)
         {
@@ -242,6 +257,11 @@ namespace CellGame
             var mouse = Mouse.current;
             if (mouse == null) return;
             Vector2 screen = mouse.position.ReadValue();
+            if (!_mouseMoved && Time.deltaTime > 0f)
+            {
+                _firstPointer ??= screen;
+                _mouseMoved = (screen - _firstPointer.Value).sqrMagnitude >= 4f || mouse.delta.ReadValue().sqrMagnitude > 0f;
+            }
             AimPoint = _camera.ScreenToWorldPoint(new Vector3(screen.x, screen.y, -_camera.transform.position.z));
         }
 
@@ -323,7 +343,6 @@ namespace CellGame
             }
             _gather = Config.gatherTime;
             _mergeBeat = 0f;
-            Run.hasMerged = true;
             foreach (var cell in Cells)
                 if (cell != Biggest) cell.Visual.Pull((Biggest.Position - cell.Position).normalized, 0.4f);
         }
@@ -396,6 +415,7 @@ namespace CellGame
             keep.ResetPeak();
             Cells.Remove(gone);
             Recycle(gone);
+            Run.hasMerged = true;
             keep.Raise(AbilityTrigger.Merge, null, keep.Position, keep.Size);
             keep.Visual.Pull(dir, 0.35f);
             keep.Visual.Punch(0.5f);

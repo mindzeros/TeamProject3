@@ -1,0 +1,1680 @@
+fileFormatVersion: 2
+guid: f64bfab32cd19b2478cf15c0980b6d7c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -392369575085518363
+    second: Vfx_Volt_0
+  - first:
+      213: 4140835021659923414
+    second: Vfx_Volt_1
+  - first:
+      213: -1218688279916307007
+    second: Vfx_Volt_2
+  - first:
+      213: 1066017110612863525
+    second: Vfx_Volt_3
+  - first:
+      213: -2222574892239132506
+    second: Vfx_Volt_4
+  - first:
+      213: -7064985234276405680
+    second: Vfx_Volt_5
+  - first:
+      213: -6353352782371984743
+    second: Vfx_Volt_6
+  - first:
+      213: -7400902745728218763
+    second: Vfx_Volt_7
+  - first:
+      213: -717934508497581320
+    second: Vfx_Volt_8
+  - first:
+      213: 1216741249652533999
+    second: Vfx_Volt_9
+  - first:
+      213: 3872522084096881496
+    second: Vfx_Volt_10
+  - first:
+      213: -6637591009146650651
+    second: Vfx_Volt_11
+  - first:
+      213: -5011309932666575996
+    second: Vfx_Volt_12
+  - first:
+      213: -6493585157295752726
+    second: Vfx_Volt_13
+  - first:
+      213: 5143071913904531206
+    second: Vfx_Volt_14
+  - first:
+      213: 2174106358566344427
+    second: Vfx_Volt_15
+  - first:
+      213: 3409319984900459612
+    second: Vfx_Volt_16
+  - first:
+      213: -3518185681140505791
+    second: Vfx_Volt_17
+  - first:
+      213: 483022380834846397
+    second: Vfx_Volt_18
+  - first:
+      213: -8715716198689988419
+    second: Vfx_Volt_19
+  - first:
+      213: -7043865447141574127
+    second: Vfx_Volt_20
+  - first:
+      213: 3276355077883688208
+    second: Vfx_Volt_21
+  - first:
+      213: -2557402077279363554
+    second: Vfx_Volt_22
+  - first:
+      213: -7060414516808037549
+    second: Vfx_Volt_23
+  - first:
+      213: -4520678659894449989
+    second: Vfx_Volt_24
+  - first:
+      213: -2058955568905682201
+    second: Vfx_Volt_25
+  - first:
+      213: 138343447446258947
+    second: Vfx_Volt_26
+  - first:
+      213: 4902061435924222105
+    second: Vfx_Volt_27
+  - first:
+      213: 5799439921704102148
+    second: Vfx_Volt_28
+  - first:
+      213: -7249747804940259462
+    second: Vfx_Volt_29
+  - first:
+      213: -5989939927039097315
+    second: Vfx_Volt_30
+  - first:
+      213: -9118065527448479663
+    second: Vfx_Volt_31
+  - first:
+      213: -6227103806246904480
+    second: Vfx_Volt_32
+  - first:
+      213: -4902635488361749444
+    second: Vfx_Volt_33
+  - first:
+      213: -6560289859130504313
+    second: Vfx_Volt_34
+  - first:
+      213: 4278269201201097654
+    second: Vfx_Volt_35
+  - first:
+      213: -4571992411907801526
+    second: Vfx_Volt_36
+  - first:
+      213: -3991681053567269411
+    second: Vfx_Volt_37
+  - first:
+      213: 5478568562774497352
+    second: Vfx_Volt_38
+  - first:
+      213: -4676616290133775322
+    second: Vfx_Volt_39
+  - first:
+      213: 1508391240501490422
+    second: Vfx_Volt_40
+  - first:
+      213: -8786173652296674741
+    second: Vfx_Volt_41
+  - first:
+      213: 1047079263265578266
+    second: Vfx_Volt_42
+  - first:
+      213: 8480496807249621413
+    second: Vfx_Volt_43
+  - first:
+      213: -7514139283036747393
+    second: Vfx_Volt_44
+  - first:
+      213: -5943849011393452376
+    second: Vfx_Volt_45
+  - first:
+      213: -4262808775727520734
+    second: Vfx_Volt_46
+  - first:
+      213: 1781392449275394420
+    second: Vfx_Volt_47
+  - first:
+      213: -2356833022954442266
+    second: Vfx_Volt_48
+  - first:
+      213: 3393667264138866936
+    second: Vfx_Volt_49
+  - first:
+      213: -6629945732587276126
+    second: Vfx_Volt_50
+  - first:
+      213: 4963311382532281821
+    second: Vfx_Volt_51
+  - first:
+      213: -6006586213940010633
+    second: Vfx_Volt_52
+  - first:
+      213: 7093211195116460278
+    second: Vfx_Volt_53
+  - first:
+      213: -2283441299678138704
+    second: Vfx_Volt_54
+  - first:
+      213: 3649200333170583962
+    second: Vfx_Volt_55
+  - first:
+      213: -2704406135371989536
+    second: Vfx_Volt_56
+  - first:
+      213: -7515482102149108117
+    second: Vfx_Volt_57
+  - first:
+      213: 3720375420225659047
+    second: Vfx_Volt_58
+  - first:
+      213: -4338532267312980440
+    second: Vfx_Volt_59
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Vfx_Volt_0
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 169
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e15b5843f50e8af0800000000000000
+      internalID: -392369575085518363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_1
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 162
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d3698b5383377930800000000000000
+      internalID: 4140835021659923414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_2
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 170
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cd18af5779561fe0800000000000000
+      internalID: -1218688279916307007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_3
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 166
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52a61920ae04bce00800000000000000
+      internalID: 1066017110612863525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_4
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 169
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a8626549e3d721e0800000000000000
+      internalID: -2222574892239132506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_5
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 175
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05e239f7c5124fd90800000000000000
+      internalID: -7064985234276405680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_6
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 171
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99a6af15e4b54d7a0800000000000000
+      internalID: -6353352782371984743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_7
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 161
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57908a71a26ba4990800000000000000
+      internalID: -7400902745728218763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_8
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 165
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fac1094e526906f0800000000000000
+      internalID: -717934508497581320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_9
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 158
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: feaaa1158bbb2e010800000000000000
+      internalID: 1216741249652533999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_10
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 164
+        width: 17
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85333776156fdb530800000000000000
+      internalID: 3872522084096881496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_11
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 150
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5efbc77052a82e3a0800000000000000
+      internalID: -6637591009146650651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_12
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 155
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 483a504da20447ab0800000000000000
+      internalID: -5011309932666575996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_13
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 165
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae933a434b622e5a0800000000000000
+      internalID: -6493585157295752726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_14
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 153
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 607619218acdf5740800000000000000
+      internalID: 5143071913904531206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_15
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 159
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be6d346d63afb2e10800000000000000
+      internalID: 2174106358566344427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_16
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 165
+        width: 14
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5cc1a18676505f20800000000000000
+      internalID: 3409319984900459612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_17
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 154
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14321cd53c4ec2fc0800000000000000
+      internalID: -3518185681140505791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_18
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 153
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db67934db4a04b600800000000000000
+      internalID: 483022380834846397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_19
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 147
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db027fd8b4e8b0780800000000000000
+      internalID: -8715716198689988419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_20
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 150
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11a7a7122b92f3e90800000000000000
+      internalID: -7043865447141574127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_21
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 144
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 015fd4f9593f77d20800000000000000
+      internalID: 3276355077883688208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_22
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 146
+        width: 17
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1edae34c58428cd0800000000000000
+      internalID: -2557402077279363554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_23
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 148
+        width: 14
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35b45a6976e540e90800000000000000
+      internalID: -7060414516808037549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_24
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 147
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb86d4dd5b25341c0800000000000000
+      internalID: -4520678659894449989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_25
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 145
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e28013a1de1d63e0800000000000000
+      internalID: -2058955568905682201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_26
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 146
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 305890ae1ae7be100800000000000000
+      internalID: 138343447446258947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_27
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 143
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 990976b57ee970440800000000000000
+      internalID: 4902061435924222105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_28
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 133
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 409646dc1efbb7050800000000000000
+      internalID: 5799439921704102148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_29
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 142
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7f2e5f38c8b36b90800000000000000
+      internalID: -7249747804940259462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_30
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 133
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d16c7e65f557fdca0800000000000000
+      internalID: -5989939927039097315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_31
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 141
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 158d2bd56bf167180800000000000000
+      internalID: -9118065527448479663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_32
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 60
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06d9b21b412e499a0800000000000000
+      internalID: -6227103806246904480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_33
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 101
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3469f4aff656fbb0800000000000000
+      internalID: -4902635488361749444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_34
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 104
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78bcdea812b25f4a0800000000000000
+      internalID: -6560289859130504313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_35
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 88
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bbe517db277f5b30800000000000000
+      internalID: 4278269201201097654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_36
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 77
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4e3474ff150d80c0800000000000000
+      internalID: -4571992411907801526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_37
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 68
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd547790b33ba98c0800000000000000
+      internalID: -3991681053567269411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_38
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 93
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 848dbc5c419c70c40800000000000000
+      internalID: 5478568562774497352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_39
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 83
+        width: 15
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62c65cb0342591fb0800000000000000
+      internalID: -4676616290133775322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_40
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 107
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f2f66867d1eee410800000000000000
+      internalID: 1508391240501490422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_41
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 102
+        width: 15
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b42d5f74d9d311680800000000000000
+      internalID: -8786173652296674741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_42
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 113
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1d5f92da09f78e00800000000000000
+      internalID: 1047079263265578266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_43
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 84
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a1b2f22ae6c0b570800000000000000
+      internalID: 8480496807249621413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_44
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 107
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7949c9322a68b790800000000000000
+      internalID: -7514139283036747393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_45
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 91
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a62655e0d4338da0800000000000000
+      internalID: -5943849011393452376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_46
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 80
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 224e759f00677d4c0800000000000000
+      internalID: -4262808775727520734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_47
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 82
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4797f909ef6c8b810800000000000000
+      internalID: 1781392449275394420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_48
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 102
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e1f3e74ad8da4fd0800000000000000
+      internalID: -2356833022954442266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_49
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 76
+        width: 40
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f07ed4756ab81f20800000000000000
+      internalID: 3393667264138866936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_50
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 106
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a8b401bb73bdf3a0800000000000000
+      internalID: -6629945732587276126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_51
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 77
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd55d79d76931e440800000000000000
+      internalID: 4963311382532281821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_52
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 67
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 771e855a9a154aca0800000000000000
+      internalID: -6006586213940010633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_53
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 108
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f89db12006207260800000000000000
+      internalID: 7093211195116460278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_54
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 79
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0be6a337c369f40e0800000000000000
+      internalID: -2283441299678138704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_55
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 82
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a99aed46e5094a230800000000000000
+      internalID: 3649200333170583962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_56
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 87
+        width: 15
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0edf3ccc2f4087ad0800000000000000
+      internalID: -2704406135371989536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_57
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 75
+        width: 39
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6ea899c8d4a3b790800000000000000
+      internalID: -7515482102149108117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_58
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 66
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a025a9bbbd61a330800000000000000
+      internalID: 3720375420225659047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Volt_59
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 82
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82e5d30b3ef6ac3c0800000000000000
+      internalID: -4338532267312980440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Vfx_Volt_0: -392369575085518363
+      Vfx_Volt_1: 4140835021659923414
+      Vfx_Volt_10: 3872522084096881496
+      Vfx_Volt_11: -6637591009146650651
+      Vfx_Volt_12: -5011309932666575996
+      Vfx_Volt_13: -6493585157295752726
+      Vfx_Volt_14: 5143071913904531206
+      Vfx_Volt_15: 2174106358566344427
+      Vfx_Volt_16: 3409319984900459612
+      Vfx_Volt_17: -3518185681140505791
+      Vfx_Volt_18: 483022380834846397
+      Vfx_Volt_19: -8715716198689988419
+      Vfx_Volt_2: -1218688279916307007
+      Vfx_Volt_20: -7043865447141574127
+      Vfx_Volt_21: 3276355077883688208
+      Vfx_Volt_22: -2557402077279363554
+      Vfx_Volt_23: -7060414516808037549
+      Vfx_Volt_24: -4520678659894449989
+      Vfx_Volt_25: -2058955568905682201
+      Vfx_Volt_26: 138343447446258947
+      Vfx_Volt_27: 4902061435924222105
+      Vfx_Volt_28: 5799439921704102148
+      Vfx_Volt_29: -7249747804940259462
+      Vfx_Volt_3: 1066017110612863525
+      Vfx_Volt_30: -5989939927039097315
+      Vfx_Volt_31: -9118065527448479663
+      Vfx_Volt_32: -6227103806246904480
+      Vfx_Volt_33: -4902635488361749444
+      Vfx_Volt_34: -6560289859130504313
+      Vfx_Volt_35: 4278269201201097654
+      Vfx_Volt_36: -4571992411907801526
+      Vfx_Volt_37: -3991681053567269411
+      Vfx_Volt_38: 5478568562774497352
+      Vfx_Volt_39: -4676616290133775322
+      Vfx_Volt_4: -2222574892239132506
+      Vfx_Volt_40: 1508391240501490422
+      Vfx_Volt_41: -8786173652296674741
+      Vfx_Volt_42: 1047079263265578266
+      Vfx_Volt_43: 8480496807249621413
+      Vfx_Volt_44: -7514139283036747393
+      Vfx_Volt_45: -5943849011393452376
+      Vfx_Volt_46: -4262808775727520734
+      Vfx_Volt_47: 1781392449275394420
+      Vfx_Volt_48: -2356833022954442266
+      Vfx_Volt_49: 3393667264138866936
+      Vfx_Volt_5: -7064985234276405680
+      Vfx_Volt_50: -6629945732587276126
+      Vfx_Volt_51: 4963311382532281821
+      Vfx_Volt_52: -6006586213940010633
+      Vfx_Volt_53: 7093211195116460278
+      Vfx_Volt_54: -2283441299678138704
+      Vfx_Volt_55: 3649200333170583962
+      Vfx_Volt_56: -2704406135371989536
+      Vfx_Volt_57: -7515482102149108117
+      Vfx_Volt_58: 3720375420225659047
+      Vfx_Volt_59: -4338532267312980440
+      Vfx_Volt_6: -6353352782371984743
+      Vfx_Volt_7: -7400902745728218763
+      Vfx_Volt_8: -717934508497581320
+      Vfx_Volt_9: 1216741249652533999
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

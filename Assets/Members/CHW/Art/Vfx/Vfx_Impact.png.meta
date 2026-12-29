@@ -1,0 +1,952 @@
+fileFormatVersion: 2
+guid: 75ebff5b9dcce4c418ccbde4197be56a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1631349130387582429
+    second: Vfx_Impact_0
+  - first:
+      213: -5408603265984153843
+    second: Vfx_Impact_1
+  - first:
+      213: 1129897048775112585
+    second: Vfx_Impact_2
+  - first:
+      213: 2958639319656488522
+    second: Vfx_Impact_3
+  - first:
+      213: -7031314195362455579
+    second: Vfx_Impact_4
+  - first:
+      213: 5493877618686325174
+    second: Vfx_Impact_5
+  - first:
+      213: -8150768553448297282
+    second: Vfx_Impact_6
+  - first:
+      213: -6205074171969562208
+    second: Vfx_Impact_7
+  - first:
+      213: -7892159496239283025
+    second: Vfx_Impact_8
+  - first:
+      213: 5354295090713207585
+    second: Vfx_Impact_9
+  - first:
+      213: -16163109823178194
+    second: Vfx_Impact_10
+  - first:
+      213: -2950450347042857377
+    second: Vfx_Impact_11
+  - first:
+      213: -1147873635505134177
+    second: Vfx_Impact_12
+  - first:
+      213: 79063286240678239
+    second: Vfx_Impact_13
+  - first:
+      213: -8894095223622843288
+    second: Vfx_Impact_14
+  - first:
+      213: -4399955585948246480
+    second: Vfx_Impact_15
+  - first:
+      213: -656166882092927735
+    second: Vfx_Impact_16
+  - first:
+      213: -1885297573899305791
+    second: Vfx_Impact_17
+  - first:
+      213: -4499321816427771206
+    second: Vfx_Impact_18
+  - first:
+      213: 962874779798953784
+    second: Vfx_Impact_19
+  - first:
+      213: 1850905152650183359
+    second: Vfx_Impact_20
+  - first:
+      213: 5611690459826090566
+    second: Vfx_Impact_21
+  - first:
+      213: -2059466548874031253
+    second: Vfx_Impact_22
+  - first:
+      213: 1616579425817826516
+    second: Vfx_Impact_23
+  - first:
+      213: 1929270523626979463
+    second: Vfx_Impact_24
+  - first:
+      213: -7489176892492727152
+    second: Vfx_Impact_25
+  - first:
+      213: 7968233073765707274
+    second: Vfx_Impact_26
+  - first:
+      213: 1863826450779716484
+    second: Vfx_Impact_27
+  - first:
+      213: -7691649897840639136
+    second: Vfx_Impact_28
+  - first:
+      213: 908689245399068344
+    second: Vfx_Impact_29
+  - first:
+      213: -3412037026960590555
+    second: Vfx_Impact_30
+  - first:
+      213: -5302112578248071952
+    second: Vfx_Impact_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Vfx_Impact_0
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 219
+        width: 64
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3221b92fb984c59e0800000000000000
+      internalID: -1631349130387582429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Impact_1
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 219
+        width: 70
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d073fff4cf7c0f4b0800000000000000
+      internalID: -5408603265984153843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Impact_2
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 217
+        width: 75
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 987b00121633eaf00800000000000000
+      internalID: 1129897048775112585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Impact_3
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 120
+        width: 79
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4ed0a229c23f0920800000000000000
+      internalID: 2958639319656488522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Impact_4
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 151
+        width: 12
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ef52492ef0cb6e90800000000000000
+      internalID: -7031314195362455579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Impact_5
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 144
+        width: 28
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b1744d169c2e3c40800000000000000
+      internalID: 5493877618686325174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Impact_6
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 160
+        width: 16
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebc2a4d6f27a2ee80800000000000000
+      internalID: -8150768553448297282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Impact_7
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 155
+        width: 11
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a99dce9ae523e9a0800000000000000
+      internalID: -6205074171969562208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Impact_8
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 148
+        width: 25
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa48eeba0ca697290800000000000000
+      internalID: -7892159496239283025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Impact_9
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 165
+        width: 14
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 123249844074e4a40800000000000000
+      internalID: 5354295090713207585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Impact_10
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 139
+        width: 27
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2a168cbcb396cff0800000000000000
+      internalID: -16163109823178194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Impact_11
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 137
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5e1511aa05ed07d0800000000000000
+      internalID: -2950450347042857377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Impact_12
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 134
+        width: 25
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f952eac920fe110f0800000000000000
+      internalID: -1147873635505134177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Impact_13
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 141
+        width: 23
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f519623d3a3e81100800000000000000
+      internalID: 79063286240678239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Impact_14
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 124
+        width: 44
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 864467d5483d19480800000000000000
+      internalID: -8894095223622843288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Impact_15
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 120
+        width: 27
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03e1f00e4b730f2c0800000000000000
+      internalID: -4399955585948246480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Impact_16
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 125
+        width: 24
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 905b97f72b3d4e6f0800000000000000
+      internalID: -656166882092927735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Impact_17
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 119
+        width: 22
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cc73d368d316d5e0800000000000000
+      internalID: -1885297573899305791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Impact_18
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 124
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aba48a975a23f81c0800000000000000
+      internalID: -4499321816427771206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Impact_19
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 125
+        width: 19
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83f591db281dc5d00800000000000000
+      internalID: 962874779798953784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Impact_20
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 63
+        width: 9
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb287a80e6cbfa910800000000000000
+      internalID: 1850905152650183359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Impact_21
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 56
+        width: 23
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 642f16fbdbab0ed40800000000000000
+      internalID: 5611690459826090566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Impact_22
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 67
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6f4097d51e4b63e0800000000000000
+      internalID: -2059466548874031253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Impact_23
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 60
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d4931b3c6e3f6610800000000000000
+      internalID: 1616579425817826516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Impact_24
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 29
+        width: 73
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7800b6cc15526ca10800000000000000
+      internalID: 1929270523626979463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Impact_25
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 45
+        width: 16
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09c38eeab49111890800000000000000
+      internalID: -7489176892492727152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Impact_26
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 48
+        width: 23
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0ee25953c9d49e60800000000000000
+      internalID: 7968233073765707274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Impact_27
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 28
+        width: 23
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48bb3b13844add910800000000000000
+      internalID: 1863826450779716484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Impact_28
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 51
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0630a868b25c14590800000000000000
+      internalID: -7691649897840639136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Impact_29
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 24
+        width: 36
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8beaa33ed005c9c00800000000000000
+      internalID: 908689245399068344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Impact_30
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 29
+        width: 15
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 529b887d66206a0d0800000000000000
+      internalID: -3412037026960590555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Impact_31
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 28
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f4a46ea3bc1b66b0800000000000000
+      internalID: -5302112578248071952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Vfx_Impact_0: -1631349130387582429
+      Vfx_Impact_1: -5408603265984153843
+      Vfx_Impact_10: -16163109823178194
+      Vfx_Impact_11: -2950450347042857377
+      Vfx_Impact_12: -1147873635505134177
+      Vfx_Impact_13: 79063286240678239
+      Vfx_Impact_14: -8894095223622843288
+      Vfx_Impact_15: -4399955585948246480
+      Vfx_Impact_16: -656166882092927735
+      Vfx_Impact_17: -1885297573899305791
+      Vfx_Impact_18: -4499321816427771206
+      Vfx_Impact_19: 962874779798953784
+      Vfx_Impact_2: 1129897048775112585
+      Vfx_Impact_20: 1850905152650183359
+      Vfx_Impact_21: 5611690459826090566
+      Vfx_Impact_22: -2059466548874031253
+      Vfx_Impact_23: 1616579425817826516
+      Vfx_Impact_24: 1929270523626979463
+      Vfx_Impact_25: -7489176892492727152
+      Vfx_Impact_26: 7968233073765707274
+      Vfx_Impact_27: 1863826450779716484
+      Vfx_Impact_28: -7691649897840639136
+      Vfx_Impact_29: 908689245399068344
+      Vfx_Impact_3: 2958639319656488522
+      Vfx_Impact_30: -3412037026960590555
+      Vfx_Impact_31: -5302112578248071952
+      Vfx_Impact_4: -7031314195362455579
+      Vfx_Impact_5: 5493877618686325174
+      Vfx_Impact_6: -8150768553448297282
+      Vfx_Impact_7: -6205074171969562208
+      Vfx_Impact_8: -7892159496239283025
+      Vfx_Impact_9: 5354295090713207585
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

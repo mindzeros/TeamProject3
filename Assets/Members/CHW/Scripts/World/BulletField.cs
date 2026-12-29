@@ -14,7 +14,7 @@ namespace CellGame
             public float radius, damage, life, turn, age;
             /// <summary>쏜 내 세포. 적의 탄이면 null.</summary>
             public PlayerCell owner;
-            public bool friendly;
+            public bool friendly, fromBoss;
         }
 
         [SerializeField] GameObject prefab;
@@ -38,7 +38,7 @@ namespace CellGame
 
         /// <summary>적의 탄. 피해는 처음 크기의 내 세포가 맞았을 때를 기준으로 적고, 내가 커지면 같이 커진다.</summary>
         /// <param name="turn">초당 휘는 각도</param>
-        public bool Fire(Vector2 position, Vector2 velocity, float radius, float damage, float life, Color color, float turn = 0f)
+        public bool Fire(Vector2 position, Vector2 velocity, float radius, float damage, float life, Color color, float turn = 0f, bool fromBoss = false)
         {
             if (_bullets.Count >= maxBullets) return false;
             Bullet b;
@@ -64,6 +64,7 @@ namespace CellGame
             b.age = 0f;
             b.owner = null;
             b.friendly = false;
+            b.fromBoss = fromBoss;
             b.halo.color = color;
             b.transform.gameObject.SetActive(true);
             b.transform.position = position;
@@ -142,7 +143,8 @@ namespace CellGame
                     var cell = cells[c];
                     float reach = cell.Radius + b.radius * 0.7f;
                     if ((cell.Position - b.position).sqrMagnitude > reach * reach) continue;
-                    float hurt = Mathf.Min(b.damage * scale, cell.Size * World.Config.bulletMaxPercent / 100f) * (1f - Mathf.Clamp(cell.Stats.Get(StatType.BulletResist), 0f, 90f) / 100f);
+                    float cap = b.fromBoss ? World.Config.bossBulletMaxPercent : World.Config.bulletMaxPercent;
+                    float hurt = Mathf.Min(b.damage * scale, cell.Size * cap / 100f) * (1f - Mathf.Clamp(cell.Stats.Get(StatType.BulletResist), 0f, 90f) / 100f);
                     float lost = cell.TakeDamage(hurt, null);
                     cell.Raise(AbilityTrigger.BulletHit, null, b.position, lost);
                     cell.Knock += b.velocity.normalized * 2.4f;

@@ -12,12 +12,14 @@ namespace CellGame
     public class TissueGraphic : MaskableGraphic
     {
         const float Far = 9999f;
-        static readonly int SizeId = Shader.PropertyToID("_Size"), BorderId = Shader.PropertyToID("_Border"), ClockId = Shader.PropertyToID("_Clock"), DimId = Shader.PropertyToID("_Dim"), ZoomId = Shader.PropertyToID("_Zoom");
+        static readonly int SizeId = Shader.PropertyToID("_Size"), BorderId = Shader.PropertyToID("_Border"), ClockId = Shader.PropertyToID("_Clock"), DimId = Shader.PropertyToID("_Dim"), ZoomId = Shader.PropertyToID("_Zoom"), PaleId = Shader.PropertyToID("_Pale");
         static readonly int[] DarkId = Ids("_Dark"), MidId = Ids("_Mid"), VeinId = Ids("_Vein"), GrainId = Ids("_Grain");
 
         [SerializeField] Material tissueMaterial;
         [Tooltip("무늬를 크게 보는 정도")] [SerializeField] float zoom = 1.2f;
         [Tooltip("어둡게 하는 정도. 글자가 많은 화면일수록 어둡게 둔다")] [Range(0f, 1f)] [SerializeField] float shade = 0.15f;
+
+        [Tooltip("빛깔을 빼는 정도. 글자를 읽는 화면에서는 색이 튀지 않게 한다")] [Range(0f, 1f)] [SerializeField] float pale;
 
         Material _mine;
         Vector4 _clock = new Vector4(4f, 9f, 15f, 0f), _dim;
@@ -93,6 +95,7 @@ namespace CellGame
             Mine.SetVector(ClockId, _clock);
             Mine.SetVector(DimId, _dim);
             Mine.SetFloat(ZoomId, zoom);
+            Mine.SetFloat(PaleId, pale);
             Resize();
         }
 

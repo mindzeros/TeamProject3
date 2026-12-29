@@ -35,8 +35,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 100, y: -11}
-  m_SizeDelta: {x: 22, y: 22}
+  m_AnchoredPosition: {x: 100, y: -9}
+  m_SizeDelta: {x: 18, y: 18}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4557916587493583103
 CanvasRenderer:
@@ -220,8 +220,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
-  m_Material: {fileID: 2100000, guid: 2496a4c1d9cd23f4aa6d16bf5e93780a, type: 2}
-  m_Color: {r: 0.9411765, g: 0.74509805, b: 1, a: 1}
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.9372549, g: 0.8862745, b: 0.76862746, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -229,8 +229,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 0cb0605b2ed59d043a78907d97e7fb18, type: 3}
-    m_FontSize: 20
+    m_Font: {fileID: 12800000, guid: 747f33cb69b275048becf9fac675ef2f, type: 3}
+    m_FontSize: 15
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
@@ -256,7 +256,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CellGame.DotOutline
   ink: {r: 0.07058824, g: 0.023529412, b: 0.039215688, a: 1}
   width: 1
-  bold: 0
+  bold: 1
 --- !u!1 &4349839818588551890
 GameObject:
   m_ObjectHideFlags: 0
@@ -293,7 +293,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 54, y: -29}
+  m_AnchoredPosition: {x: 54, y: -21}
   m_SizeDelta: {x: 240, y: 30}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &6458926522683802111
@@ -412,7 +412,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
-  m_Material: {fileID: 2100000, guid: 2496a4c1d9cd23f4aa6d16bf5e93780a, type: 2}
+  m_Material: {fileID: 0}
   m_Color: {r: 1, g: 0.9764706, b: 0.9019608, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -421,8 +421,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 0cb0605b2ed59d043a78907d97e7fb18, type: 3}
-    m_FontSize: 20
+    m_Font: {fileID: 12800000, guid: 747f33cb69b275048becf9fac675ef2f, type: 3}
+    m_FontSize: 15
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
@@ -448,7 +448,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CellGame.DotOutline
   ink: {r: 0.07058824, g: 0.023529412, b: 0.039215688, a: 1}
   width: 1
-  bold: 0
+  bold: 1
 --- !u!1 &8779970943338259049
 GameObject:
   m_ObjectHideFlags: 0
@@ -637,5 +637,6 @@ MonoBehaviour:
   - 14
   - 14
   textWidth: 240
+  least: 54
   centered: 0
   words: {fileID: 0}

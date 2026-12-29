@@ -3,6 +3,8 @@ using UnityEngine;
 
 namespace CellGame
 {
+    public enum ControlHint { Move, Dash, Throw, Split, Merge, Done }
+
     /// <summary>한 판 동안만 유지되는 상태. 죽으면 통째로 버린다.</summary>
     public class RunState
     {
@@ -29,8 +31,43 @@ namespace CellGame
         public int bossKills;
         public float playTime;
         public float biggestSize;
-        /// <summary>조작 안내는 처음 한 번 써 볼 때까지만 보여 준다.</summary>
+        // 안내 전에 성공한 동작도 기억한다. 라운드가 바뀌어도 이어서 안내한다.
         public bool hasSplit, hasMerged, hasDashed, hasThrown;
+        public ControlHint Hint { get; private set; } = ControlHint.Move;
+        float _hintTime;
+
+        public void UpdateHint(float dt, bool moved, int cellCount)
+        {
+            if (Hint == ControlHint.Done) return;
+            _hintTime += dt;
+            // 이미 해 본 조작도 순서대로 잠깐 보여 준다.
+            if (_hintTime < (Hint == ControlHint.Move ? 2f : 0.9f)) return;
+            switch (Hint)
+            {
+                case ControlHint.Move when moved:
+                    Hint = ControlHint.Dash;
+                    break;
+                case ControlHint.Dash when hasDashed:
+                    Hint = tech != null && tech.type == TechType.Red ? ControlHint.Throw : ControlHint.Split;
+                    break;
+                case ControlHint.Throw when hasThrown:
+                    Hint = ControlHint.Split;
+                    break;
+                case ControlHint.Split when hasSplit && (cellCount > 1 || hasMerged):
+                    Hint = ControlHint.Merge;
+                    break;
+                case ControlHint.Merge when hasMerged:
+                    Hint = ControlHint.Done;
+                    break;
+                case ControlHint.Merge when cellCount == 1:
+                    // 분열한 세포가 잡아먹혔다면 다시 나눌 수 있게 안내한다.
+                    Hint = ControlHint.Split;
+                    hasSplit = false;
+                    break;
+                default: return;
+            }
+            _hintTime = 0f;
+        }
 
         // ───────────────────────── 노드 ─────────────────────────
 
@@ -90,14 +127,14 @@ namespace CellGame
         bool IsUseful(TechNode node)
         {
             if (TimesPicked(node) >= node.maxPicks) return false;
-            // 특수 능력 피해는 특수 능력이 있는 DNA를 뽑은 뒤에만 나온다. 안 그러면 꽝이다
+            // 특수 능력 피해는 특수 능력이 있는 DNA를 뽑은 뒤에만 나온다. 안 그러면 꽝이다. 서큐버스의 촉수도 특수 능력이다
             bool forAbility = node.stats.Exists(m => m.stat == StatType.AbilityPower);
-            return !forAbility || dna.Exists(d => d.abilities.Count > 0);
+            return !forAbility || tech.Tendrils != null || dna.Exists(d => d.abilities.Count > 0);
         }
 
         // ───────────────────────── 뽑기 ─────────────────────────
 
-        /// <summary>뽑기권 한 장으로 DNA를 뽑는다. 이미 가진 것은 다시 나오지 않고, 뽑자마자 모든 세포에 적용된다.</summary>
+        /// <summary>뽑기권 한 장으로 DNA를 뽑는다. 뽑자마자 모든 세포에 적용된다.</summary>
         public DnaData Pull(GameDatabase db)
         {
             if (tickets <= 0) return null;
@@ -109,6 +146,21 @@ namespace CellGame
             dna.Add(got);
             player.RebuildStats();
             return got;
+        }
+
+        // ───────────────────────── 합성 ─────────────────────────
+
+        /// <summary>합성에 넣을 수 있는 DNA. 지금 가진 순서대로다.</summary>
+        public List<DnaData> Fusable(GameConfig config) => dna.FindAll(d => d.grade == config.fuseGrade);
+
+        /// <summary>DNA를 녹여 뽑기권 한 장을 만든다. 녹인 DNA의 효과는 바로 사라진다.</summary>
+        public bool Fuse(List<DnaData> given, GameConfig config)
+        {
+            if (given.Count != config.fuseCost || given.Exists(d => d.grade != config.fuseGrade)) return false;
+            foreach (var d in given) dna.Remove(d);
+            tickets++;
+            CellWorld.Instance.Player.RebuildStats();
+            return true;
         }
 
         // ───────────────────────── 맵 ─────────────────────────
@@ -137,7 +189,7 @@ namespace CellGame
         {
             sheet.Clear();
             foreach (var meta in db.metaUpgrades)
-                if (meta != null) sheet.Add(meta.stats, save.LevelOf(meta));
+                if (meta != null && save.Has(meta)) sheet.Add(meta.stats);
             foreach (var d in dna) sheet.Add(d.stats);
 
             if (tech == null) return;

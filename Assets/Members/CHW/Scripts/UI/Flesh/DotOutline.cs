@@ -8,7 +8,7 @@ namespace CellGame
     public class DotOutline : BaseMeshEffect
     {
         [SerializeField] Color ink = new Color32(0x12, 0x06, 0x0A, 255);
-        [Tooltip("테두리 굵기 (도트)")] [Range(1, 2)] [SerializeField] int width = 1;
+        [Tooltip("테두리 굵기 (도트). 0이면 테두리 없이 bold만 쓴다")] [Range(0, 2)] [SerializeField] int width = 1;
 
         [Tooltip("가는 글꼴을 오른쪽으로 한 도트 겹쳐 두껍게 한다")] [SerializeField] bool bold;
 

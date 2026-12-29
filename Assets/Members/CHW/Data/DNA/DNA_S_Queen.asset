@@ -24,13 +24,10 @@ MonoBehaviour:
   weight: 2
   scene: Succubus.queen
   stats:
-  - stat: 20
+  - stat: 99
     mode: 1
     value: 150
-  - stat: 25
+  - stat: 24
     mode: 1
-    value: 100
-  - stat: 23
-    mode: 1
-    value: 50
+    value: 80
   abilities: []

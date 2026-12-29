@@ -25,6 +25,8 @@ namespace CellGame
         [Tooltip("능력치 하나만 오를 때 크게 적는 수치")] [SerializeField] Text figureText;
         [Tooltip("그 능력치의 이름")] [SerializeField] Text statText;
         [SerializeField] Text effectText;
+        [Tooltip("시작 노드의 핵심 수치. 왼쪽에 이름, 오른쪽에 값")] [SerializeField] Text[] rowNames;
+        [SerializeField] Text[] rowValues;
         [Tooltip("시작 노드와 잘 맞는 DNA 중 이미 가진 것")] [SerializeField] DotPicture match;
         [Tooltip("막 가운데에서 장면까지의 높이 (도트)")] [SerializeField] float sceneUp = 48f;
         [Tooltip("장면의 반지름 (도트)")] [SerializeField] float sceneRadius = 48f;
@@ -47,7 +49,9 @@ namespace CellGame
             _click = click;
             Sac.Show(half, Grade.C, transform.GetSiblingIndex() * 2.1f);
             picture.Show(tech.look, sceneRadius - 3f);
-            Write(tech.displayName, StatText.Mark(tech.description), can, half.x * 2f - 26f, 10f);
+            Write(tech.displayName, "", can, half.x * 2f - 26f, 20f);
+            picture.Rect.anchoredPosition = new Vector2(0f, sceneUp + 6f);
+            ShowFigures(tech, can);
             var list = run.dna.FindAll(d => d.recommended == tech.type);
             list.Sort((a, b) => b.grade.CompareTo(a.grade));
             ShowMatch(list);
@@ -61,6 +65,7 @@ namespace CellGame
             Sac.Show(half, NodePick.Look, transform.GetSiblingIndex() * 2.1f);
             picture.Show(pick, tech, sceneRadius);
             Write(pick.Title, StatText.Describe(pick.node.description, pick.stats), can, Sac.Half.x * 2f - 30f, 5f);
+            ShowFigures(null, can);
             ShowMatch(null);
         }
 
@@ -94,6 +99,22 @@ namespace CellGame
             effectText.color = Palette.Dots[can ? 6 : 4];
             int lines = effectText.Fit(can ? effect : DotText.Plain(effect), width);
             effectText.rectTransform.sizeDelta = new Vector2(width, lines * 15f);
+        }
+
+        void ShowFigures(TechTreeData tech, bool can)
+        {
+            var player = CellWorld.Instance.Player;
+            var config = GameFlow.Instance.Database.config;
+            for (int i = 0; i < rowNames.Length; i++)
+            {
+                bool on = tech != null && i < tech.figures.Count;
+                rowNames[i].enabled = rowValues[i].enabled = on;
+                if (!on) continue;
+                rowNames[i].text = tech.figures[i].label;
+                rowNames[i].color = Palette.Dots[can ? 5 : 4];
+                rowValues[i].text = tech.ValueOf(tech.figures[i], config, player.Cells.Count > 0 ? player.TotalSize : config.startSize);
+                rowValues[i].color = Palette.Dots[!can ? 4 : tech.figures[i].loss ? 11 : 18];
+            }
         }
 
         void ShowMatch(List<DnaData> list)

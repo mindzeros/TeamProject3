@@ -30,7 +30,6 @@ namespace CellGame
                 Vector2 dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
                 var child = boss.AddBody(body.Position + dir * body.Radius, half);
                 child.Knock = dir * launchForce;
-                child.Strike(0.5f);
                 body.Knock -= dir * (launchForce * 0.4f);
                 child.Visual.Pull(-dir, 0.4f);
                 Feel.Instance.Play(FeelEvent.Split, body.Position, 1f, boss.Data.glow);

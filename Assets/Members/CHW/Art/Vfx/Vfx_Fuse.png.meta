@@ -1,0 +1,744 @@
+fileFormatVersion: 2
+guid: f50346806c6faaa46aa369766556aeb4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 25451095783243760
+    second: Vfx_Fuse_0
+  - first:
+      213: -6537664037503545407
+    second: Vfx_Fuse_1
+  - first:
+      213: -4942049661056197553
+    second: Vfx_Fuse_2
+  - first:
+      213: 511998508901562822
+    second: Vfx_Fuse_3
+  - first:
+      213: -7429093181949125793
+    second: Vfx_Fuse_4
+  - first:
+      213: -948509740392648429
+    second: Vfx_Fuse_5
+  - first:
+      213: 4286289037181729230
+    second: Vfx_Fuse_6
+  - first:
+      213: -2552892154369406085
+    second: Vfx_Fuse_7
+  - first:
+      213: 7116525546055777911
+    second: Vfx_Fuse_8
+  - first:
+      213: -865060252737154792
+    second: Vfx_Fuse_9
+  - first:
+      213: -2084178348209092269
+    second: Vfx_Fuse_10
+  - first:
+      213: 3181366620468851389
+    second: Vfx_Fuse_11
+  - first:
+      213: -4150523260413003601
+    second: Vfx_Fuse_12
+  - first:
+      213: -3596422972370403428
+    second: Vfx_Fuse_13
+  - first:
+      213: 2857560767229391582
+    second: Vfx_Fuse_14
+  - first:
+      213: 1436218531621506865
+    second: Vfx_Fuse_15
+  - first:
+      213: -2287649942402963650
+    second: Vfx_Fuse_16
+  - first:
+      213: -900456917084123800
+    second: Vfx_Fuse_17
+  - first:
+      213: -3422823662166617087
+    second: Vfx_Fuse_18
+  - first:
+      213: 5439340633444969223
+    second: Vfx_Fuse_19
+  - first:
+      213: -2980761412843901413
+    second: Vfx_Fuse_20
+  - first:
+      213: -58696109415851847
+    second: Vfx_Fuse_21
+  - first:
+      213: -6837171125030746459
+    second: Vfx_Fuse_22
+  - first:
+      213: 3328350948735450590
+    second: Vfx_Fuse_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Vfx_Fuse_0
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 165
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fffd4303ab6a5000800000000000000
+      internalID: 25451095783243760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Fuse_1
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 164
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cf41c7223d8545a0800000000000000
+      internalID: -6537664037503545407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Fuse_2
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 161
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4cd76274005a6bb0800000000000000
+      internalID: -4942049661056197553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Fuse_3
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 156
+        width: 16
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c97b906eebfa1700800000000000000
+      internalID: 511998508901562822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Fuse_4
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 141
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5b55aeac1f86e890800000000000000
+      internalID: -7429093181949125793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Fuse_5
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 141
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 311f5e1aa6736d2f0800000000000000
+      internalID: -948509740392648429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Fuse_6
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 141
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec93ed96b25fb7b30800000000000000
+      internalID: 4286289037181729230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Fuse_7
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 142
+        width: 16
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7b0ee48c1e429cd0800000000000000
+      internalID: -2552892154369406085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Fuse_8
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 84
+        width: 26
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77eb5a7774af2c260800000000000000
+      internalID: 7116525546055777911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Fuse_9
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 82
+        width: 22
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 811da4e8840bef3f0800000000000000
+      internalID: -865060252737154792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Fuse_10
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 94
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 359cf62b5d28313e0800000000000000
+      internalID: -2084178348209092269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Fuse_11
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 100
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db2b451f51c762c20800000000000000
+      internalID: 3181366620468851389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Fuse_12
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 95
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa83617c5116666c0800000000000000
+      internalID: -4150523260413003601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Fuse_13
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 97
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9fbecd7c50f61ec0800000000000000
+      internalID: -3596422972370403428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Fuse_14
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 80
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed2fcc6b06818a720800000000000000
+      internalID: 2857560767229391582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Fuse_15
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 13
+        width: 24
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13f022525297ee310800000000000000
+      internalID: 1436218531621506865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Fuse_16
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 87
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e37e0a47f72a040e0800000000000000
+      internalID: -2287649942402963650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Fuse_17
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 91
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86d48a9643fe083f0800000000000000
+      internalID: -900456917084123800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Fuse_18
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 34
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 104d1cf9300bf70d0800000000000000
+      internalID: -3422823662166617087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Fuse_19
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 34
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70be5dcbc7b6c7b40800000000000000
+      internalID: 5439340633444969223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Fuse_20
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 35
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1e6f3ba94532a6d0800000000000000
+      internalID: -2980761412843901413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Fuse_21
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 14
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b8129013387f2ff0800000000000000
+      internalID: -58696109415851847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Fuse_22
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 13
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a60cff261d7d11a0800000000000000
+      internalID: -6837171125030746459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Fuse_23
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 13
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eddf533bd8da03e20800000000000000
+      internalID: 3328350948735450590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Vfx_Fuse_0: 25451095783243760
+      Vfx_Fuse_1: -6537664037503545407
+      Vfx_Fuse_10: -2084178348209092269
+      Vfx_Fuse_11: 3181366620468851389
+      Vfx_Fuse_12: -4150523260413003601
+      Vfx_Fuse_13: -3596422972370403428
+      Vfx_Fuse_14: 2857560767229391582
+      Vfx_Fuse_15: 1436218531621506865
+      Vfx_Fuse_16: -2287649942402963650
+      Vfx_Fuse_17: -900456917084123800
+      Vfx_Fuse_18: -3422823662166617087
+      Vfx_Fuse_19: 5439340633444969223
+      Vfx_Fuse_2: -4942049661056197553
+      Vfx_Fuse_20: -2980761412843901413
+      Vfx_Fuse_21: -58696109415851847
+      Vfx_Fuse_22: -6837171125030746459
+      Vfx_Fuse_23: 3328350948735450590
+      Vfx_Fuse_3: 511998508901562822
+      Vfx_Fuse_4: -7429093181949125793
+      Vfx_Fuse_5: -948509740392648429
+      Vfx_Fuse_6: 4286289037181729230
+      Vfx_Fuse_7: -2552892154369406085
+      Vfx_Fuse_8: 7116525546055777911
+      Vfx_Fuse_9: -865060252737154792
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

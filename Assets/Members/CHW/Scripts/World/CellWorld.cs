@@ -248,34 +248,15 @@ namespace CellGame
             Vector2 point = mine.Position + dir * (mine.Radius - overlap * 0.5f);
 
             if (ratio >= Config.evenRatio) { Bite(mine, enemy, dir, point, ratio, 1f); return; }
-            // 광란하는 세포는 먹을 수 없는 적에게도 한 입 물어뜯고 나서 당한다
-            if (mine.Fury > 0f)
+            // 광란 인자가 있어야 크기 차이를 무시하고 먼저 한 입 뜯는다.
+            if (mine.Fury > 0f && mine.Stats.Has(StatType.FuryGnaw))
             {
                 Gnaw(mine, enemy, dir, point);
                 if (!mine.Alive || !enemy.Alive) return;
             }
-            if (CanDrain(mine, enemy, ratio))
-            {
-                // 서큐버스: 큰 상대에게 닿아도 먹히지 않고 오히려 빨아들인다. 보스는 빨리는 동안 같이 뜯는다
-                Drain(mine, enemy, dir, point, 1f, Config.biteBossMaxPercent);
-                if (enemy is BossCell && enemy.Alive && Config.drainBossCounter > 0f) Bite(enemy, mine, -dir, point, 1f / ratio, Config.drainBossCounter / 100f);
-            }
-            else if (enemy.Sick || Frozen) return;
-            else if (1f / Mathf.Max(0.01f, ratio) >= Config.evenRatio) Bite(enemy, mine, -dir, point, 1f / ratio, 1f);
+            if (enemy.Sick || Frozen) return;
+            if (1f / Mathf.Max(0.01f, ratio) >= Config.evenRatio) Bite(enemy, mine, -dir, point, 1f / ratio, 1f);
             else Clash(mine, enemy, dir, point);
-        }
-
-        /// <summary>서큐버스가 자기보다 큰 상대를 빨아먹을 수 있는지. 너무 크거나, 보스가 덮쳐 오는 중이면 안 된다.</summary>
-        bool CanDrain(PlayerCell mine, EnemyCell enemy, float ratio) =>
-            ratio * (enemy is BossCell ? Config.drainBossRatio : Config.drainMaxRatio) * mine.Stats.Multiplier(StatType.DrainReach) >= 1f && mine.Stats.Has(StatType.DrainBigger) && !(enemy is BossCell { Attacking: true });
-
-        /// <summary>큰 상대에게서 내 크기에 비례한 만큼만 빨아들인다.</summary>
-        void Drain(PlayerCell mine, EnemyCell enemy, Vector2 dir, Vector2 point, float power, float bossPercent)
-        {
-            float plain = (Config.drainFlat + mine.Size * Config.drainOwnPercent / 100f) * power * (enemy is BossCell ? Config.drainBossMultiplier : 1f);
-            float amount = plain * mine.Stats.Get(StatType.DrainBigger) * mine.Stats.Multiplier(StatType.AbsorbPower) * mine.PowerAgainst(enemy);
-            // 흡수 배율은 상대를 더 깎기만 한다. 되찾는 크기는 배율을 뺀 양으로 정하고, 흡수 회복량 능력치로만 늘린다
-            Absorb(mine, enemy, dir, point, ToBoss(Mathf.Min(amount, enemy.Size * Config.biteMaxPercent / 100f), mine, enemy, bossPercent), plain);
         }
 
         /// <summary>광란하는 세포가 크기와 상관없이 물어뜯는다. 뜯는 양은 내 크기를 따른다.</summary>
@@ -318,7 +299,6 @@ namespace CellGame
             Feel.Instance.Play(FeelEvent.DashHit, point, Mathf.Clamp(0.5f + charge * 0.25f, 0.6f, 1.5f), Palette.Paper);
 
             if (ratio >= Config.evenRatio) { Bite(mine, enemy, dir, point, ratio, power, power); return; }
-            if (CanDrain(mine, enemy, ratio)) { Drain(mine, enemy, dir, point, power, Config.dashBossMaxPercent); return; }
 
             float boost = power * mine.Stats.Multiplier(StatType.AbsorbPower) * mine.PowerAgainst(enemy) * mine.ImpactAt(mine.Velocity.magnitude);
             float damage = mine.Size * Config.dashRamPercent / 100f * boost;
@@ -390,8 +370,7 @@ namespace CellGame
         }
 
         /// <summary>정해진 양을 뜯어 와서 커지고, 튕기고, 감염되고, 연출까지 한다.</summary>
-        /// <param name="feed">뜯은 양이 이보다 많아도, 몸이 되는 것은 여기까지다</param>
-        void Absorb(Cell attacker, Cell victim, Vector2 dirToVictim, Vector2 point, float amount, float feed = float.MaxValue)
+        void Absorb(Cell attacker, Cell victim, Vector2 dirToVictim, Vector2 point, float amount)
         {
             bool playerAttacks = attacker.Team == Team.Player;
             float infect = victim.Stats.Get(StatType.InfectPower);
@@ -401,7 +380,7 @@ namespace CellGame
             float taken = victim.TakeDamage(amount, attacker);
             if (taken <= 0f) return;
             float before = attacker.Size;
-            if (venom <= 0f) attacker.Grow(Mathf.Min(taken, feed) * Config.absorbEfficiency * (victim is EnemyCell { Giant: true } ? Config.giantGrowth : 1f));
+            if (venom <= 0f) attacker.Grow(taken * Config.absorbEfficiency * (victim is EnemyCell { Giant: true } ? Config.giantGrowth : 1f));
 
             float bump = attacker.Stats.Multiplier(StatType.BumpForce);
             victim.Knock += dirToVictim * (Config.bumpVictim * bump * Mathf.Clamp(attacker.Size / Mathf.Max(1f, victim.Size), 0.25f, 1.2f) * (attacker is EnemyCell { Giant: true } ? 3f : 1f));
@@ -647,7 +626,7 @@ namespace CellGame
             for (float t = 0f; t < delay; t += Running ? Time.deltaTime : 0f)
             {
                 float k = t / delay;
-                WorldDraw.Instance.WarnCircle(at, radius, color, k);
+                WorldDraw.Instance.DropCircle(at, radius, color, k);
                 WorldDraw.Instance.Ball(key, at + sky * (1f - k * k), radius * Mathf.Lerp(0.9f, 0.6f, k), look, 710);
                 yield return null;
             }
@@ -843,13 +822,12 @@ namespace CellGame
             if (biggest == null) return;
             float judge = biggest.JudgeSize;
             float pulse = 0.55f + Mathf.Sin(Time.time * 6f) * 0.25f;
-            Color danger = new Color(1f, 0.16f, 0.12f, pulse), drainable = new Color(1f, 0.25f, 0.65f, pulse);
+            Color danger = new Color(1f, 0.16f, 0.12f, pulse);
             for (int i = 0; i < Enemies.Count; i++) Enemies[i].Visual.SetRim(RimOf(Enemies[i], Color.clear));
             foreach (var body in boss.Bodies) body.Visual.SetRim(RimOf(body, Palette.Amber.WithAlpha(0.8f)));
 
-            // 붉은색 = 먹힌다, 분홍색 = 서큐버스가 빨아먹을 수 있다
-            Color RimOf(EnemyCell enemy, Color edible) =>
-                enemy.JudgeSize <= judge * Config.evenRatio ? edible : CanDrain(biggest, enemy, judge / enemy.JudgeSize) ? drainable : danger;
+            // 붉은색 = 먹힌다
+            Color RimOf(EnemyCell enemy, Color edible) => enemy.JudgeSize <= judge * Config.evenRatio ? edible : danger;
         }
     }
 }

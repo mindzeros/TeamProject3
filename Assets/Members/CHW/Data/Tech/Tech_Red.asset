@@ -15,7 +15,19 @@ MonoBehaviour:
   isPlaceholder: 1
   type: 2
   displayName: "\uC801\uD608\uAD6C"
-  description: "\uB369\uC5B4\uB9AC\uC640 \uC801\uC744 \uBD99\uC7A1\uC544 \uB358\uC9C4\uB2E4"
+  figures:
+  - label: "\uB358\uC9C0\uAE30 \uD53C\uD574"
+    stat: 40
+    format: '{0}'
+    loss: 0
+  - label: "\uB358\uC9C8 \uC801 \uD06C\uAE30"
+    stat: 42
+    format: '{0}%'
+    loss: 0
+  - label: "\uD53C\uD574 \uAC10\uC18C"
+    stat: 3
+    format: '{0}%'
+    loss: 0
   look: {fileID: 11400000, guid: fef01b45f44e7e14e98bdb70f95b685b, type: 2}
   color: {r: 1, g: 0.3529412, b: 0.27450982, a: 1}
   baseStats:
@@ -33,48 +45,48 @@ MonoBehaviour:
     icon: {fileID: 21300000, guid: 33624bd6e18e26341970d7d16f5dcc3d, type: 3}
     only: 0
     weight: 1
-    maxPicks: 3
+    maxPicks: 6
     scene: 
     stats:
     - stat: 40
       mode: 1
-      value: 25
+      value: 13
   - id: reach
     displayName: "\uAE34 \uD314"
     description: 
     icon: {fileID: 21300000, guid: c3790c8aebdab3d45b14279e989b7f43, type: 3}
     only: 0
     weight: 1
-    maxPicks: 2
+    maxPicks: 4
     scene: 
     stats:
     - stat: 41
       mode: 1
-      value: 25
+      value: 13
     - stat: 40
       mode: 1
-      value: 8
+      value: 4
   - id: cata
     displayName: "\uD22C\uC11D\uAE30"
     description: 
     icon: {fileID: 21300000, guid: 33624bd6e18e26341970d7d16f5dcc3d, type: 3}
     only: 0
     weight: 1
-    maxPicks: 3
+    maxPicks: 6
     scene: 
     stats:
     - stat: 40
       mode: 1
-      value: 18
+      value: 9
     - stat: 45
       mode: 0
-      value: 25
+      value: 13
   - id: both
     displayName: "\uB450 \uC190 \uB358\uC9C0\uAE30"
     description: "\uD55C \uBC88\uC5D0 {s0}\uAC1C \uB354 \uB358\uC9C4\uB2E4"
     icon: {fileID: 21300000, guid: eccf2a1e55c404d43af8725b775a6f44, type: 3}
     only: 0
-    weight: 1
+    weight: 0.5
     maxPicks: 1
     scene: 
     stats:
@@ -86,7 +98,7 @@ MonoBehaviour:
     description: "\uB358\uC9C4 \uAC83\uC774 \uC801\uC744 {s0}\uB9C8\uB9AC \uB354 \uAFF0\uB6AB\uB294\uB2E4"
     icon: {fileID: 21300000, guid: e01c845f78f5a39459bae24e1654b760, type: 3}
     only: 0
-    weight: 1
+    weight: 0.5
     maxPicks: 2
     scene: 
     stats:
@@ -98,7 +110,7 @@ MonoBehaviour:
     description: "\uB358\uC9C4 \uB369\uC5B4\uB9AC\uAC00 \uB2E4\uB978 \uC801\uC5D0\uAC8C {s0}\uBC88 \uB354 \uD295\uAE34\uB2E4"
     icon: {fileID: 21300000, guid: 1deb7b1a09cbc444fb54d2894c093f61, type: 3}
     only: 0
-    weight: 1
+    weight: 0.5
     maxPicks: 2
     scene: 
     stats:
@@ -111,60 +123,60 @@ MonoBehaviour:
     icon: {fileID: 21300000, guid: 768b7039e23810f4baf812330d2aa199, type: 3}
     only: 0
     weight: 1
-    maxPicks: 2
+    maxPicks: 4
     scene: 
     stats:
     - stat: 42
       mode: 0
-      value: 30
+      value: 15
     - stat: 40
       mode: 1
-      value: 8
+      value: 4
   - id: wind
     displayName: "\uD798 \uBAA8\uC73C\uAE30"
     description: "\uC624\uB798 \uBD99\uC7A1\uC744\uC218\uB85D \uCD5C\uB300 {s0}% \uB354 \uC138\uAC8C \uB358\uC9C4\uB2E4"
     icon: {fileID: 21300000, guid: d9902751341b4f746aede3a2eb1e4a7e, type: 3}
     only: 0
     weight: 1
-    maxPicks: 2
+    maxPicks: 4
     scene: 
     stats:
     - stat: 45
       mode: 0
-      value: 50
+      value: 25
   - id: r_shell
     displayName: "\uC9C8\uAE34 \uAECD\uC9C8"
     description: 
     icon: {fileID: 21300000, guid: f0d8a58800fe7be438fdd611e2754707, type: 3}
     only: 0
     weight: 1
-    maxPicks: 3
+    maxPicks: 6
     scene: Common.c_shell
     stats:
     - stat: 3
       mode: 0
-      value: 8
+      value: 4
   - id: r_heal
     displayName: "\uB9D1\uC740 \uD53C"
     description: 
     icon: {fileID: 21300000, guid: d8551eb2275c54743a4521bac8561d2d, type: 3}
     only: 0
     weight: 1
-    maxPicks: 2
+    maxPicks: 4
     scene: Common.c_heal
     stats:
     - stat: 82
       mode: 0
-      value: 1.5
+      value: 0.75
   - id: r_grow
     displayName: "\uAC74\uAC15\uD55C \uD53C"
     description: 
     icon: {fileID: 21300000, guid: 099008d6da5484b45a252f455a9c77d4, type: 3}
     only: 0
     weight: 1
-    maxPicks: 3
+    maxPicks: 6
     scene: Dna.Hormone
     stats:
     - stat: 1
       mode: 1
-      value: 20
+      value: 10

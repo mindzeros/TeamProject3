@@ -15,10 +15,14 @@ MonoBehaviour:
   isPlaceholder: 0
   interval: 0
   onlyBiggest: 1
+  main: 0
   count: 3
+  perEnemy: 1
   range: 4.5
+  flat: 0
   ownPercent: 14
   healPercent: 35
   slowPercent: 25
+  forkRange: 3.2
   width: 0.16
   color: {r: 1, g: 0.31, b: 0.63, a: 1}

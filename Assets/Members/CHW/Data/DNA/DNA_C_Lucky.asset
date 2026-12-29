@@ -26,5 +26,5 @@ MonoBehaviour:
   stats:
   - stat: 90
     mode: 0
-    value: 2
+    value: 1
   abilities: []

@@ -27,126 +27,126 @@ MonoBehaviour:
     icon: {fileID: 21300000, guid: 8d2c0a29db5d1da40a3a60dc94f637b1, type: 3}
     only: 0
     weight: 1
-    maxPicks: 3
+    maxPicks: 6
     scene: 
     stats:
     - stat: 4
       mode: 1
-      value: 8
+      value: 4
   - id: c_bite
     displayName: "\uAC15\uD55C \uD6A8\uC18C"
     description: 
     icon: {fileID: 21300000, guid: d23c485705f052345b078b26c4733cca, type: 3}
     only: 0
     weight: 1
-    maxPicks: 3
+    maxPicks: 6
     scene: 
     stats:
     - stat: 2
       mode: 1
-      value: 14
+      value: 7
   - id: c_speed
     displayName: "\uAE34 \uC12C\uBAA8"
     description: 
     icon: {fileID: 21300000, guid: dcb4eb960845e6b4f8e5d0c924f3cf1c, type: 3}
     only: 0
     weight: 1
-    maxPicks: 3
+    maxPicks: 6
     scene: 
     stats:
     - stat: 0
       mode: 1
-      value: 7
+      value: 4
   - id: c_dash
     displayName: "\uBB35\uC9C1\uD55C \uB300\uC26C"
     description: 
     icon: {fileID: 21300000, guid: 4884f60efab6a5b43889ce87abffa985, type: 3}
     only: 0
     weight: 1
-    maxPicks: 3
+    maxPicks: 6
     scene: 
     stats:
     - stat: 70
       mode: 1
-      value: 22
+      value: 11
   - id: c_cool
     displayName: "\uAC00\uBCBC\uC6B4 \uC228"
     description: 
     icon: {fileID: 21300000, guid: abba684beb49ea3478bb801d8beeead4, type: 3}
     only: 0
     weight: 1
-    maxPicks: 3
+    maxPicks: 6
     scene: 
     stats:
     - stat: 72
       mode: 1
-      value: -10
+      value: -5
   - id: c_far
     displayName: "\uAE34 \uB3C4\uC57D"
     description: 
     icon: {fileID: 21300000, guid: c51a3a75ea59fd34b95e41ef8edcdf67, type: 3}
     only: 0
     weight: 1
-    maxPicks: 2
+    maxPicks: 4
     scene: 
     stats:
     - stat: 71
       mode: 1
-      value: 15
+      value: 8
     - stat: 73
       mode: 1
-      value: 18
+      value: 9
   - id: c_boss
     displayName: "\uAC70\uBB3C \uC0AC\uB0E5\uAFBC"
     description: 
     icon: {fileID: 21300000, guid: e01c845f78f5a39459bae24e1654b760, type: 3}
     only: 0
     weight: 1
-    maxPicks: 1
+    maxPicks: 2
     scene: 
     stats:
     - stat: 83
       mode: 1
-      value: 15
+      value: 8
   - id: c_crit
     displayName: "\uAE09\uC18C \uAC10\uAC01"
     description: 
     icon: {fileID: 21300000, guid: 90a34c31f9ac10843b8cbaf8606c5f83, type: 3}
     only: 0
     weight: 1
-    maxPicks: 3
+    maxPicks: 6
     scene: Dna.Crit
     stats:
     - stat: 90
       mode: 0
-      value: 4
+      value: 2
     - stat: 91
       mode: 1
-      value: 12
+      value: 6
   - id: c_pulse
     displayName: "\uAE68\uC5B4\uB09C \uD575"
     description: "DNA\uC758 \uD2B9\uC218 \uB2A5\uB825\uC774 \uC138\uC9C4\uB2E4"
     icon: {fileID: 21300000, guid: 5fc8cd605d459d54f9ba14ca588ea6a6, type: 3}
     only: 0
     weight: 1
-    maxPicks: 3
+    maxPicks: 6
     scene: 
     stats:
     - stat: 97
       mode: 1
-      value: 20
+      value: 10
   - id: c_xp
     displayName: "\uBE60\uB978 \uD559\uC2B5"
     description: 
     icon: {fileID: 21300000, guid: 7b00eff064b2f2846acf4b50a867ce55, type: 3}
     only: 0
     weight: 1
-    maxPicks: 2
+    maxPicks: 4
     scene: 
     stats:
     - stat: 51
       mode: 1
-      value: 12
+      value: 6
     - stat: 50
       mode: 1
-      value: 40
+      value: 20

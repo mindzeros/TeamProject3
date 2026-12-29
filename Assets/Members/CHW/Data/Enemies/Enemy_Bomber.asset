@@ -33,5 +33,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 76be6b23df882d64b8681cd0ca91060b, type: 2}
   xp: 13
   pelletDrop: 5
-  ticketChance: 0.25
+  ticketChance: 0.63
   stats: []

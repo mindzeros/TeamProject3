@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0af6b97e78b80d45a4c3a038dd62e4c, type: 3}
+  m_Name: Meta_3_Luck
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.MetaUpgradeData
+  isPlaceholder: 0
+  id: Luck3
+  displayName: "\uCD18\uCD18\uD55C \uCCB4"
+  scene: Meta.Luck
+  icon: {fileID: 21300000, guid: 716b893701506314388f3643fb98cc23, type: 3}
+  place: {x: -56, y: 97}
+  requires:
+  - {fileID: 11400000, guid: b024dc6da4d348bd43b4d99abe96077a, type: 2}
+  cost: 190
+  stats:
+  - stat: 63
+    mode: 1
+    value: 60

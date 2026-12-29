@@ -19,18 +19,33 @@ namespace CellGame
 
         public override IEnumerator Run(BossController boss)
         {
-            foreach (var body in boss.Users(this))
+            var users = boss.Users(this);
+            foreach (var body in users)
             {
                 body.Scripted = true;
                 body.ScriptedVelocity = Vector2.zero;
                 body.Visual.Punch(-0.5f);
-                boss.ShowLine(body.Position, boss.AngleToPlayer(body), 14f, 0.5f);
             }
-            yield return new Pause(boss.Warn(windup));
-            boss.HideTelegraphs();
-
             // 한 줄로 쏘는 탄은 늘려 봐야 겹치기만 하므로 그대로 둔다
             int fan = perShot > 1 ? boss.More(perShot) : perShot;
+            float warn = boss.Warn(windup);
+            for (float t = 0f; t < warn; t += Time.deltaTime)
+            {
+                foreach (var body in users)
+                {
+                    if (!body.Alive) continue;
+                    float aim = boss.AngleToPlayer(body);
+                    float scale = CellWorld.Instance.ViewScale;
+                    for (int i = 0; i < fan; i++)
+                    {
+                        Vector2 dir = Quaternion.Euler(0f, 0f, ShotAngle(aim, i, fan)) * Vector2.right;
+                        Vector2 from = body.Position + dir * (body.Radius * 0.85f);
+                        WorldDraw.Instance.WarnLine(from, from + dir * (Mathf.Min(14f, speed * life) * scale),
+                            bulletRadius * 1.4f * scale, boss.Ink, t / warn);
+                    }
+                }
+                yield return null;
+            }
             for (int s = 0; s < shots; s++)
             {
                 foreach (var body in boss.Users(this))
@@ -38,13 +53,13 @@ namespace CellGame
                     boss.Muzzle(body, 0.7f);
                     float aim = boss.AngleToPlayer(body);
                     for (int i = 0; i < fan; i++)
-                    {
-                        float t = fan > 1 ? (float)i / (fan - 1) - 0.5f : 0f;
-                        boss.Fire(body, aim + spread * t, speed, bulletRadius, damage, life);
-                    }
+                        boss.Fire(body, ShotAngle(aim, i, fan), speed, bulletRadius, damage, life);
                 }
                 yield return new Pause(interval);
             }
         }
+
+        float ShotAngle(float aim, int index, int count) =>
+            count > 1 ? aim + spread * (index / (count - 1f) - 0.5f) : aim;
     }
 }

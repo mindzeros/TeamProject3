@@ -11,6 +11,7 @@ Shader "CellGame/TissueUi"
         _Clock ("Clock", Vector) = (0,0,0,0)
         _Dim ("Dim", Vector) = (0,0,0,0)
         _Zoom ("Zoom", Float) = 1.2
+        _Pale ("Pale", Float) = 0
         _Dark0 ("Dark 0", Color) = (0,0,0,1)
         _Mid0 ("Mid 0", Color) = (0,0,0,1)
         _Vein0 ("Vein 0", Color) = (0,0,0,1)
@@ -47,7 +48,7 @@ Shader "CellGame/TissueUi"
                 float4 _MainTex_ST, _Color, _Size, _Border, _Clock, _Dim;
                 half4 _Dark0, _Mid0, _Vein0, _Dark1, _Mid1, _Vein1, _Dark2, _Mid2, _Vein2;
                 float4 _Grain0, _Grain1, _Grain2;
-                float _Zoom;
+                float _Zoom, _Pale;
             CBUFFER_END
 
             Varyings Vert(Attributes v)
@@ -93,7 +94,7 @@ Shader "CellGame/TissueUi"
                 float2 seed = float2(3.7 + at * 13.1, 8.2 - at * 7.3);
                 float2 world = float2(p.x - 320, 180 - p.y) / (18 * _Zoom) + seed;
                 half3 c = Tissue(look, world, seed, t, 0, gate);
-                c *= 1 - dim;
+                c = lerp(c, dot(c, half3(0.3, 0.59, 0.11)) * half3(1.35, 0.8, 0.8), _Pale) * (1 - dim);
 
                 // 이웃한 조직 사이의 두꺼운 막. 양쪽이 제 색의 막을 한 겹씩 갖는다
                 float near = abs(a) < abs(b) ? a : b, d = abs(near);

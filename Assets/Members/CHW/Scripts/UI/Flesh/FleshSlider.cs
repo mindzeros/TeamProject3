@@ -4,12 +4,12 @@ using UnityEngine.UI;
 
 namespace CellGame
 {
-    /// <summary>소리 크기. 막으로 된 관 속을 채운 만큼 커지고, 끝에 달린 알을 끌어서 바꾼다.</summary>
+    /// <summary>소리 크기. 가는 줄 위의 알을 끌어서 바꾼다.</summary>
     [RequireComponent(typeof(DotPicture))]
     [RequireComponent(typeof(Slider))]
     public class FleshSlider : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
-        [Tooltip("관의 길이와 굵기 (도트)")] [SerializeField] Vector2 body = new Vector2(120f, 10f);
+        [Tooltip("줄의 길이와 굵기 (도트)")] [SerializeField] Vector2 body = new Vector2(120f, 4f);
 
         DotPicture _picture;
         Slider _slider;
@@ -34,12 +34,12 @@ namespace CellGame
             _shown = v;
             _wasInside = _inside;
             var c = _picture.Begin();
-            var skin = Flesh.Prey(2f, 2f, _inside);
-            Flesh.Pill(c, 0f, 0f, body.x, body.y, skin);
-            float left = -body.x * 0.5f + 5f, x = left + (body.x - 10f) * v;
-            if (x > left + 1f) c.Line(left, 0f, x, 0f, 37, body.y - 6f);
-            Flesh.Round(c, x, 0f, 7f, skin);
-            c.Disc(x, 0f, 3.4f, 38);
+            int wide = Mathf.RoundToInt(body.x), high = Mathf.RoundToInt(body.y), left = -wide / 2, x = left + Mathf.RoundToInt(5f + (wide - 10f) * v);
+            c.Rect(left - 1, -high / 2 - 1, wide + 2, high + 2, 0);
+            c.Rect(left, -high / 2, wide, high, 2);
+            c.Rect(left, -high / 2, x - left, high, 5);
+            c.Disc(x, 0f, 6.2f, 0);
+            c.Disc(x, 0f, 5.2f, _inside ? 7 : 6);
             _picture.End();
         }
     }

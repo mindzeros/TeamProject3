@@ -87,7 +87,8 @@ namespace CellGame
         public int particles;
         public float particleSpeed = 6f;
         public float particleSize = 0.22f;
-        [Tooltip("퍼지는 고리의 반지름. 0이면 없음")] public float ring;
+        [Tooltip("이 순간에 터지는 그림. 비워 두면 둘레로 퍼지는 물결이 나온다")] public VfxClip effect;
+        [Tooltip("그림이나 물결의 반지름. 0이면 없음. 화면이 멀어지면 그만큼 커진다")] public float ring;
     }
 
     /// <summary>타격감 조절판. 소리, 흔들림, 멈칫, 입자를 순간마다 한 줄씩 정한다. 플레이 중에 바꿔도 바로 적용된다.</summary>
@@ -109,6 +110,13 @@ namespace CellGame
         public AudioClip bossMusic;
         [Tooltip("보스 음악이 이 시각(초)에서 처음으로 돌아간다. 곡 끝의 빈 구간을 건너뛴다. 0이면 끝까지 낸다")] [Min(0f)] public float bossLoopEnd;
         [Tooltip("뽑기 화면에서만 난다. 닫으면 원래 음악이 이어진다")] public AudioClip gachaMusic;
+
+        [Header("여러 곳에서 함께 쓰는 이펙트")]
+        [Tooltip("큰 물결의 둘레를 이루는 작은 그림")] public VfxClip wave;
+        [Tooltip("작게 퍼지는 물결")] public VfxClip waveSmall;
+        [Tooltip("작게 빨려 드는 물결")] public VfxClip pullSmall;
+        [Tooltip("감염된 세포에서 떠오르는 방울")] public VfxClip infectBubble;
+        [Tooltip("뜯겨서 빨려 가는 살점들. 한 칸이 한 조각이다")] public VfxClip shreds;
 
         [Header("순간별 반응")]
         public List<FeelEntry> entries = new List<FeelEntry>();

@@ -70,7 +70,7 @@ namespace CellGame
             me.ShowFood = growth;
             RefreshHeader();
             if (growth) techPage.Open(this);
-            else dnaPage.Open();
+            else dnaPage.Open(this);
         }
 
         public void RefreshAll()
@@ -87,8 +87,8 @@ namespace CellGame
             growthTab.Quiet = !_growth;
             dnaTab.Chosen = !_growth;
             dnaTab.Quiet = _growth;
-            Count(pointText, Run.nodePoints);
-            Count(ticketText, Run.tickets);
+            Count(pointText, Run.nodePoints, _growth);
+            Count(ticketText, Run.tickets, !_growth);
 
             fightButton.Label.text = GameFlow.Instance.State == GameState.Preparing ? "맵 고르기" : "전투";
             fightButton.Dead = Run.tech == null;
@@ -96,9 +96,10 @@ namespace CellGame
             fightButton.Quiet = _growth ? Run.nodePoints > 0 : Run.tickets > 0;
         }
 
-        static void Count(Text text, int value)
+        /// <param name="full">밝게 찬 버튼 위라서 글자가 어두워야 한다</param>
+        static void Count(Text text, int value, bool full)
         {
-            text.color = Palette.Dots[value > 0 ? 18 : 4];
+            text.color = Palette.Dots[full ? value > 0 ? 0 : 4 : value > 0 ? 18 : 4];
             if (text.text == value.ToString()) return;
             text.text = value.ToString();
             text.Hop();

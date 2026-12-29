@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,7 +7,7 @@ namespace CellGame
 {
     /// <summary>
     /// 연구. 게임이 끝나면 받는 연구 데이터로 노드를 하나씩 열어 가고, 오른쪽에서는 다음 판에 쓸 뽑기권을 산다.
-    /// 노드는 내 세포에서 뻗은 핏줄로 이어진다. 자리와 이어짐은 전부 데이터 파일(MetaUpgradeData)에 적혀 있다.
+    /// 한가운데의 노드 하나에서 핏줄이 사방으로 갈라지고, 바깥으로 갈수록 값도 효과도 커진다. 자리와 이어짐은 전부 데이터 파일(MetaUpgradeData)에 적혀 있다.
     /// </summary>
     public class MetaView : UiScreen
     {
@@ -19,22 +18,29 @@ namespace CellGame
         [Tooltip("한 번 누르면 되묻고, 이어서 한 번 더 누르면 연구를 전부 되돌린다")] [SerializeField] FleshButton resetButton;
 
         [Header("연구 노드")]
-        [Tooltip("왼쪽 위가 기준점이다")] [SerializeField] RectTransform nodeRoot;
+        [Tooltip("나무의 한가운데. 뿌리 노드가 여기에 놓인다")] [SerializeField] RectTransform nodeRoot;
         [SerializeField] ResearchNode nodePrefab;
         [Tooltip("노드 사이의 핏줄. 화면 전체 크기다")] [SerializeField] DotPicture vessels;
-        [Tooltip("모든 가지가 시작되는 내 세포")] [SerializeField] CellPortrait core;
-        [Tooltip("칸 하나의 너비와 높이")] [SerializeField] Vector2 cell = new Vector2(84f, 62f);
 
         [Header("뽑기권")]
         [SerializeField] PreySlot ticketButton;
         [SerializeField] Text ticketCost;
         [Tooltip("사 둔 뽑기권")] [SerializeField] DotPicture ticketStock;
 
-        class Link { public MetaUpgradeData from, to; public Vector2 a, b; public float grown = 1f; }
+        /// <summary>depth는 뿌리에서 몇 번째 마디인지. 바깥으로 갈수록 핏줄이 가늘다.</summary>
+        class Link
+        {
+            public MetaUpgradeData from;
+            public Vector2 a, b;
+            public int depth;
+            public float bow, start, duration, grown;
+        }
 
         readonly Dictionary<MetaUpgradeData, ResearchNode> _nodes = new Dictionary<MetaUpgradeData, ResearchNode>();
         readonly List<Link> _links = new List<Link>();
-        float _askUntil;
+        const float BranchTime = 0.2f;
+        float _askUntil, _elapsed, _nextFrame, _arrival;
+        bool _growing;
 
         public event Action Closed;
 
@@ -53,6 +59,12 @@ namespace CellGame
         void Update()
         {
             if (_askUntil > 0f && Time.unscaledTime > _askUntil) Ask(false);
+
+            _elapsed += Mathf.Min(Time.unscaledDeltaTime, 0.08f);
+            if (_elapsed < _nextFrame) return;
+            _nextFrame = _elapsed + 1f / 30f;
+            foreach (var node in _nodes.Values) node.Pulse(_elapsed);
+            if (_growing) AdvanceVessels();
         }
 
         void Ask(bool on)
@@ -64,12 +76,12 @@ namespace CellGame
 
         void ResetAll()
         {
-            if (Flow.Save.upgrades.Count == 0) { Feel.Instance.Ui(FeelEvent.Denied); return; }
+            if (Flow.Save.research.Count == 0) { Feel.Instance.Ui(FeelEvent.Denied); return; }
             if (_askUntil <= 0f) { Ask(true); return; }
             Ask(false);
             Flow.Save.ResetResearch(Flow.Database.metaUpgrades);
             Feel.Instance.Ui(FeelEvent.NodeBuy, 0.7f);
-            Refresh();
+            BeginSpread();
         }
 
         protected override void OnShow()
@@ -77,13 +89,11 @@ namespace CellGame
             tissue.Show(Flow.Stage != null ? Flow.Stage : Flow.Database.stages[0]);
             if (_nodes.Count == 0) Build();
             Ask(false);
-            Refresh();
+            BeginSpread();
         }
 
         void Build()
         {
-            core.Show(Flow.Database.sceneCast.me);
-            core.Rim(Palette.Dots[23]);
             ticketButton.Picture.Show("Meta.Buy", null, Grade.C, 42f);
             var c = currencySign.Begin();
             FleshSigns.Research(c, 0f, 0f, 1.3f);
@@ -92,24 +102,65 @@ namespace CellGame
             {
                 if (data == null) continue;
                 var node = Instantiate(nodePrefab, nodeRoot);
-                Vector2 at = At(data);
-                node.Rect.anchoredPosition = new Vector2(at.x, -at.y);
+                node.Rect.anchoredPosition = new Vector2(data.place.x, -data.place.y);
+                node.CostSpot = CostSpot(data, node.RadiusOf(data));
+                node.BudTime = DepthOf(data) * BranchTime;
                 _nodes.Add(data, node);
             }
             foreach (var data in _nodes.Keys)
-            {
-                if (data.requires.Count == 0) Connect(null, data);
                 foreach (var from in data.requires) if (from != null && _nodes.ContainsKey(from)) Connect(from, data);
-            }
         }
 
-        /// <summary>노드 자리. 왼쪽 위가 0이고 아래가 +y다.</summary>
-        Vector2 At(MetaUpgradeData data) => new Vector2(Mathf.Round(data.place.x * cell.x), Mathf.Round(data.place.y * cell.y));
+        /// <summary>다른 가격까지 고려해 여덟 방향 중 가장 여유 있는 자리를 고른다.</summary>
+        Vector2 CostSpot(MetaUpgradeData data, float radius)
+        {
+            float dx = radius + 8f, dy = radius + 5f;
+            var spots = new[]
+            {
+                new Vector2(0f, radius + 13f), new Vector2(radius + 16f, 0f), new Vector2(-radius - 16f, 0f), new Vector2(0f, -radius - 12f),
+                new Vector2(dx, dy), new Vector2(dx, -dy), new Vector2(-dx, dy), new Vector2(-dx, -dy)
+            };
+            Vector2 best = spots[0];
+            float most = float.MinValue;
+            foreach (var spot in spots)
+            {
+                Vector2 at = data.place + spot;
+                float Gap(Vector2 p) => new Vector2(Mathf.Max(0f, Mathf.Abs(p.x - at.x) - 11f), Mathf.Max(0f, Mathf.Abs(p.y - at.y) - 6f)).magnitude;
+                float room = float.MaxValue;
+                foreach (var other in Flow.Database.metaUpgrades)
+                {
+                    if (other == null) continue;
+                    // 값이 보이는 동안 다음 노드는 아직 작은 알이다
+                    if (other != data) room = Mathf.Min(room, Gap(other.place) - (other.requires.Contains(data) ? 7f : 14f));
+                    foreach (var from in other.requires)
+                        for (int k = 0; from != null && k <= 10; k++) room = Mathf.Min(room, Gap(Vector2.Lerp(other.place, from.place, k / 10f)) - 3f);
+                }
+                foreach (var node in _nodes.Values)
+                {
+                    Vector2 price = node.Rect.anchoredPosition + node.CostSpot;
+                    if (Mathf.Abs(price.x - at.x) < 26f && Mathf.Abs(price.y + at.y) < 16f) { room -= 50f; break; }
+                }
+                float x = nodeRoot.anchoredPosition.x + at.x, y = -nodeRoot.anchoredPosition.y + at.y;
+                if (x < 15f || x > 520f || y < 50f || y > 352f) room -= 50f;
+                if (room <= most + 1f) continue;
+                most = room;
+                best = spot;
+            }
+            return new Vector2(best.x, -best.y);
+        }
+
+        static int DepthOf(MetaUpgradeData data)
+        {
+            int depth = 0;
+            // 서로를 앞 노드로 적는 실수를 해도 멈추지 않게 한도를 둔다
+            while (depth < 20 && data.requires.Count > 0 && data.requires[0] != null) { data = data.requires[0]; depth++; }
+            return depth;
+        }
 
         void Connect(MetaUpgradeData from, MetaUpgradeData to)
         {
-            Vector2 mid = new Vector2(320f, 180f), root = new Vector2(nodeRoot.anchoredPosition.x, -nodeRoot.anchoredPosition.y), heart = core.rectTransform.anchoredPosition;
-            _links.Add(new Link { from = from, to = to, a = (from != null ? At(from) + root : new Vector2(heart.x, -heart.y)) - mid, b = At(to) + root - mid });
+            Vector2 root = new Vector2(nodeRoot.anchoredPosition.x - 320f, -nodeRoot.anchoredPosition.y - 180f);
+            _links.Add(new Link { from = from, a = from.place + root, b = to.place + root, depth = DepthOf(to), bow = (DotCanvas.Hash(_links.Count, 5f) - 0.5f) * 14f });
         }
 
         void Refresh()
@@ -132,63 +183,101 @@ namespace CellGame
 
         // ───────────────────────── 핏줄 ─────────────────────────
 
-        bool IsOpen(Link link) => link.from == null || Flow.Save.LevelOf(link.from) > 0;
+        bool IsOpen(Link link) => Flow.Save.Has(link.from);
 
-        /// <summary>열린 핏줄은 막과 같은 보라, 막힌 핏줄은 핏기가 없다.</summary>
+        /// <summary>안쪽 마디가 자라면 그 끝에서 다음 핏줄이 갈라진다.</summary>
+        void BeginSpread()
+        {
+            _elapsed = _nextFrame = _arrival = 0f;
+            foreach (var link in _links) Grow(link, (link.depth - 1) * BranchTime, BranchTime);
+            Refresh();
+            foreach (var node in _nodes.Values) node.Pulse(0f);
+        }
+
+        void Grow(Link link, float start, float duration)
+        {
+            link.start = start;
+            link.duration = duration;
+            link.grown = 0f;
+            _growing = true;
+        }
+
+        // 여러 갈래가 동시에 자라도 화면 크기의 그림판은 한 번만 갱신한다.
+        void AdvanceVessels()
+        {
+            _growing = false;
+            foreach (var link in _links)
+            {
+                if (link.grown >= 1f) continue;
+                float t = Mathf.Clamp01((_elapsed - link.start) / link.duration);
+                link.grown = t * (2f - t);
+                if (t < 1f) _growing = true;
+            }
+            DrawVessels();
+            if (_arrival > 0f && _elapsed >= _arrival)
+            {
+                _arrival = 0f;
+                Feel.Instance.Ui(FeelEvent.UiHover, 1.3f);
+            }
+        }
+
+        /// <summary>열린 핏줄은 막과 같은 크림색, 막힌 핏줄은 핏기가 없다.</summary>
         void DrawVessels()
         {
             var c = vessels.Begin();
             for (int pass = 0; pass < 6; pass++)
                 foreach (var link in _links)
                 {
+                    if (link.grown <= 0f) continue;
                     bool open = IsOpen(link);
                     if (open != pass >= 3) continue;
                     int layer = pass % 3;
-                    int color = layer == 0 ? 0 : layer == 1 ? (open ? 36 : 2) : open ? 38 : 3;
-                    float width = layer == 0 ? 7f : layer == 1 ? 5f : 1.4f;
-                    const int steps = 22;
+                    int color = layer == 0 ? 0 : layer == 1 ? (open ? 4 : 2) : open ? 6 : 3;
+                    float thick = Mathf.Max(3f, 6.5f - link.depth), width = layer == 0 ? thick + 2f : layer == 1 ? thick : 1.2f;
+                    const int steps = 12;
                     Vector2 last = Curve(link, 0f);
-                    for (int i = 1; i <= Mathf.RoundToInt(steps * link.grown); i++)
+                    for (int i = 1; i <= Mathf.CeilToInt(steps * link.grown); i++)
                     {
-                        Vector2 p = Curve(link, i / (float)steps);
+                        Vector2 p = Curve(link, Mathf.Min(link.grown, i / (float)steps));
                         c.Line(last.x, last.y - (layer == 2 ? 1f : 0f), p.x, p.y - (layer == 2 ? 1f : 0f), color, width);
                         last = p;
+                    }
+                    if (layer == 2 && link.grown < 1f)
+                    {
+                        c.Disc(last.x, last.y, thick * 0.55f, open ? 5 : 3);
+                        c.Disc(last.x, last.y - 0.5f, 1.2f, open ? 7 : 5);
                     }
                 }
             vessels.End();
         }
 
-        /// <summary>양 끝에서 옆으로 나와 부드럽게 이어지고, 가운데가 살짝 출렁인다.</summary>
+        /// <summary>가운데가 옆으로 살짝 휜다.</summary>
         static Vector2 Curve(Link link, float k)
         {
-            float bow = Mathf.Sin(k * Mathf.PI) * ((link.a.y + link.b.y) % 7f - 3f);
-            return new Vector2(Mathf.Lerp(link.a.x, link.b.x, k), Mathf.Lerp(link.a.y, link.b.y, DotCanvas.Smooth(k)) + bow);
+            Vector2 d = (link.b - link.a).normalized;
+            return Vector2.Lerp(link.a, link.b, k) + new Vector2(-d.y, d.x) * (Mathf.Sin(k * Mathf.PI) * link.bow);
         }
 
         // ───────────────────────── 사기 ─────────────────────────
 
         void Buy(ResearchNode node)
         {
-            bool first = Flow.Save.LevelOf(node.Data) == 0;
             if (!Flow.Save.TryBuy(node.Data))
             {
                 Feel.Instance.Ui(FeelEvent.Denied);
                 node.Refuse();
-                if (Flow.Save.IsOpen(node.Data)) currencyText.Refuse();
+                if (Flow.Save.IsOpen(node.Data) && !Flow.Save.Has(node.Data)) currencyText.Refuse();
                 return;
             }
-            Feel.Instance.Ui(FeelEvent.NodeBuy, 1f + Flow.Save.LevelOf(node.Data) * 0.06f);
-            if (first) foreach (var link in _links) if (link.from == node.Data) Grow(link);
+            Feel.Instance.Ui(FeelEvent.NodeBuy, 1f + DepthOf(node.Data) * 0.06f);
+            foreach (var link in _links)
+            {
+                if (link.from != node.Data) continue;
+                Grow(link, _elapsed, 0.36f);
+                _arrival = link.start + link.duration;
+            }
             Refresh();
             node.Pop();
-        }
-
-        /// <summary>처음 연구한 노드에서 다음 노드로 핏줄이 뻗어 나간다.</summary>
-        void Grow(Link link)
-        {
-            link.grown = 0f;
-            DOTween.To(() => link.grown, v => { link.grown = v; DrawVessels(); }, 1f, 0.36f).SetEase(Ease.OutQuad).SetUpdate(true).SetLink(gameObject)
-                .OnComplete(() => Feel.Instance.Ui(FeelEvent.UiHover, 1.3f)).OnKill(() => link.grown = 1f);
         }
 
         void BuyTicket()

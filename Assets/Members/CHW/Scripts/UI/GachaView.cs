@@ -30,8 +30,8 @@ namespace CellGame
         [Header("버튼")]
         [SerializeField] FleshButton pullButton;
         [SerializeField] FleshButton allButton;
+        [Tooltip("전부 뽑기 버튼 안에 적히는 남은 뽑기권 수")] [SerializeField] Text allCount;
         [SerializeField] FleshButton closeButton;
-        [Tooltip("스페이스로 뽑을 수 있을 때 뽑기 버튼 옆에 보이는 키")] [SerializeField] GameObject spaceKey;
 
         [Header("전부 뽑기")]
         [SerializeField] ScrollRect grid;
@@ -121,15 +121,15 @@ namespace CellGame
         void RefreshButtons()
         {
             bool more = Run.tickets > 0;
-            pullButton.Dead = allButton.Dead = _rolling;
+            pullButton.Dead = allButton.Dead = closeButton.Dead = _rolling;
             pullButton.Mark = more ? FleshButton.Sign.Ticket : FleshButton.Sign.None;
             pullButton.Label.text = more ? "뽑기" : "확인";
             pullButton.Label.rectTransform.anchoredPosition = new Vector2(more ? 15f : 0f, pullButton.Label.rectTransform.anchoredPosition.y);
-            pullButton.GetComponent<Button>().interactable = allButton.GetComponent<Button>().interactable = !_rolling;
-            spaceKey.SetActive(more && !_rolling);
+            foreach (var b in new[] { pullButton, allButton, closeButton }) b.GetComponent<Button>().interactable = !_rolling;
             allButton.gameObject.SetActive(Run.tickets > 1);
-            allButton.Label.text = "전부 <color=#" + ColorUtility.ToHtmlStringRGB(Palette.Figure) + ">" + Run.tickets + "</color>";
-            closeButton.gameObject.SetActive(more && !_rolling);
+            allCount.text = Run.tickets.ToString();
+            allCount.color = Palette.Dots[_rolling ? 3 : 0];
+            closeButton.gameObject.SetActive(more);
         }
 
         // ───────────────────────── 뽑기 ─────────────────────────
@@ -247,7 +247,7 @@ namespace CellGame
             vessel.Speed = 13f + 5f * power;
             vessel.Shake = power * 0.8f;
             Feel.Instance.Ui(FeelEvent.GachaUp, 0.9f + 0.2f * power);
-            droplets.Burst(Vessel.anchoredPosition, 10 * (int)power, 260f, 38, 37, 36);
+            droplets.Burst(Vessel.anchoredPosition, 10 * (int)power, 260f, 7, 6, 5);
         }
 
         /// <summary>S급 직전. 막에서 핏기가 빠지고 DNA가 거의 멈춘다. 소리는 터지는 순간까지 차오른다.</summary>
@@ -272,9 +272,9 @@ namespace CellGame
         {
             bool high = dna.grade >= Grade.A, top = dna.grade == Grade.S;
             Cheer(dna.grade);
-            if (high) Feel.Instance.Flash(Palette.Dots[38], top ? 0.8f : 0.3f);
+            if (high) Feel.Instance.Flash(Palette.Dots[7], top ? 0.8f : 0.3f);
             Present(dna);
-            droplets.Burst(Vessel.anchoredPosition, top ? 90 : high ? 40 : 16, top ? 560f : 360f, 38, 37, 36, 18);
+            droplets.Burst(Vessel.anchoredPosition, top ? 90 : high ? 40 : 16, top ? 560f : 360f, 7, 6, 5, 18);
 
             _results.Add(dna);
             RefreshSlots();
@@ -296,8 +296,8 @@ namespace CellGame
         void LayOut(List<DnaData> got)
         {
             bool high = got[0].grade >= Grade.A;
-            if (high) Feel.Instance.Flash(Palette.Dots[38], got[0].grade == Grade.S ? 0.5f : 0.2f);
-            droplets.Burst(Vessel.anchoredPosition, 70, 520f, 38, 37, 36, 18);
+            if (high) Feel.Instance.Flash(Palette.Dots[7], got[0].grade == Grade.S ? 0.5f : 0.2f);
+            droplets.Burst(Vessel.anchoredPosition, 70, 520f, 7, 6, 5, 18);
             vessel.gameObject.SetActive(false);
             slotRoot.gameObject.SetActive(false);
             tissue.Shade = 0.76f;
@@ -323,7 +323,7 @@ namespace CellGame
             Cheer(dna.grade);
             if (dna.grade < Grade.A) return;
             Vector2 at = ((RectTransform)transform).InverseTransformPoint(_grid[index].Picture.transform.position);
-            droplets.Burst(at, dna.grade == Grade.S ? 40 : 16, 300f, 38, 37, 18);
+            droplets.Burst(at, dna.grade == Grade.S ? 40 : 16, 300f, 7, 6, 18);
         }
 
         // ───────────────────────── 뽑은 목록 ─────────────────────────

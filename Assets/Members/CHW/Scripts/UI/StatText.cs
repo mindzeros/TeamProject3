@@ -54,21 +54,6 @@ namespace CellGame
             return Mark(sb.ToString(), figure);
         }
 
-        /// <summary>여러 번 살 수 있는 강화의 설명. 지금까지 쌓인 값과 하나 더 샀을 때의 값을 함께 적는다.</summary>
-        public static string DescribeLevel(IReadOnlyList<StatModifier> stats, int level, int maxLevel, Color? figure = null)
-        {
-            var sb = new StringBuilder();
-            foreach (var m in stats)
-            {
-                if (sb.Length > 0) sb.Append('\n');
-                sb.Append(NameOf(m.stat)).Append(' ');
-                if (level > 0) sb.Append(Signed(m, level));
-                if (level > 0 && level < maxLevel) sb.Append(" → ");
-                if (level < maxLevel) sb.Append(Signed(m, level + 1));
-            }
-            return Mark(sb.ToString(), figure);
-        }
-
         static string Signed(StatModifier m, int times)
         {
             float value = m.value * times;
@@ -91,9 +76,9 @@ namespace CellGame
 
         public static string Number(float value) => value.ToString("0.##");
 
-        public static bool IsSwitch(StatType s) => s == StatType.PelletBlock || s == StatType.ThrowReturn || s == StatType.ThrowGiant;
+        public static bool IsSwitch(StatType s) => s == StatType.PelletBlock || s == StatType.ThrowReturn || s == StatType.ThrowGiant || s == StatType.TendrilPull || s == StatType.FuryGnaw;
         /// <summary>더하기로 적어도 단위가 %인 능력치.</summary>
         static bool IsPercent(StatType s) => s == StatType.DamageResist || s == StatType.BulletResist || s == StatType.SoloSize || s == StatType.Recover || s == StatType.ThrowSizeLimit || s == StatType.ThrowCharge || s == StatType.InfectPower || s == StatType.IdleDrain
-            || s == StatType.Venom || s == StatType.FuryPower || s == StatType.CritChance || s == StatType.Dodge || s == StatType.KillHeal || s == StatType.Rot || s == StatType.LastBurst;
+            || s == StatType.Venom || s == StatType.FuryPower || s == StatType.CritChance || s == StatType.Dodge || s == StatType.KillHeal || s == StatType.Rot || s == StatType.LastBurst || s == StatType.TendrilSlow;
     }
 }

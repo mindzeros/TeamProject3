@@ -3,7 +3,7 @@ using UnityEngine;
 namespace CellGame
 {
     /// <summary>
-    /// UI의 재료. 종이나 상자 대신 전부 막으로 된 살점이다. 보라 막은 누를 수 있는 것에만 쓴다.
+    /// UI의 재료. 종이나 상자 대신 전부 막으로 된 살점이다. 밝은 크림색 막은 누를 수 있는 것, 어두운 뼈 색 막은 보기만 하는 것이다.
     /// 등급은 막에서 돋은 것의 모양과 색으로 나뉜다: C 매끈한 막, B 하늘색 섬모, A 분홍 혹, S 금빛 뿔.
     /// </summary>
     [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
@@ -22,7 +22,7 @@ namespace CellGame
         static readonly float[] Radius = { 25f, 36f, 50f, 70f };
         static readonly float[] Thick = { 2f, 3f, 4f, 5f };
 
-        static readonly int[] TipLight = { 6, 33, 43, 18 }, TipMiddle = { 5, 32, 42, 17 }, TipDark = { 4, 31, 41, 16 };
+        static readonly int[] TipLight = { 6, 33, 43, 18 }, TipMiddle = { 5, 32, 42, 17 }, TipDark = { 4, 31, 41, 16 }, StillFill = { 0, 29, 39, 13 };
 
         /// <summary>등급 글자의 색. 돋은 것과 같은 색이다.</summary>
         public static Color ColorOf(Grade grade) => Palette.Dots[TipMiddle[(int)grade]];
@@ -32,17 +32,27 @@ namespace CellGame
         /// <summary>돌기까지 넣은 반지름.</summary>
         public static float ReachOf(Grade grade, float radius) => radius + (grade == Grade.S ? radius * 0.42f + 4f : grade == Grade.A ? radius * 0.33f + 2f : grade == Grade.B ? radius * 0.17f + 2f : 3f);
 
-        /// <summary>먹이. 누를 수 있는 것은 모두 이 보라 막이다.</summary>
-        public static Skin Prey(float thick, float depth, bool lit = false) => new Skin { light = lit ? 7 : 38, middle = 37, dark = 36, fill = 34, shade = 0, line = 0, thick = thick, depth = depth };
+        /// <summary>먹이. 누를 수 있는 것은 모두 이 크림색 막이다. 마우스를 올리면 더 밝아진다.</summary>
+        public static Skin Prey(float thick, float depth, bool lit = false) => new Skin { light = lit ? 7 : 6, middle = lit ? 7 : 5, dark = lit ? 5 : 4, fill = 1, shade = 0, line = 0, thick = thick, depth = depth };
         /// <summary>내 몸.</summary>
         public static Skin Mine(float thick, float depth = 0f) => new Skin { light = 23, middle = 22, dark = 21, fill = 19, shade = -1, line = 0, thick = thick, depth = depth };
         /// <summary>아직 먹을 수 없는 것.</summary>
         public static Skin Dead(float thick, float depth) => new Skin { light = 4, middle = 3, dark = 2, fill = 1, shade = 0, line = 0, thick = thick, depth = depth };
 
-        /// <summary>누를 수 없고 보기만 하는 것. 뼈 색이다.</summary>
-        public static Skin Still(float thick, float depth) => new Skin { light = 5, middle = 4, dark = 3, fill = 0, shade = -1, line = 0, thick = thick, depth = depth };
-        /// <summary>누를 수 있지만 지금은 뒤로 물러나 있는 것.</summary>
-        public static Skin Quiet(float thick, float depth) => new Skin { light = 36, middle = 35, dark = 35, fill = 34, shade = 0, line = 0, thick = thick, depth = depth };
+        /// <summary>누를 수 없고 보기만 하는 것. 어두운 뼈 색이다.</summary>
+        public static Skin Still(float thick, float depth) => new Skin { light = 4, middle = 3, dark = 2, fill = 0, shade = -1, line = 0, thick = thick, depth = depth };
+        /// <summary>보기만 하는 DNA. 막까지 등급 색이라 목록에서 한눈에 갈린다.</summary>
+        public static Skin Still(float thick, float depth, Grade grade)
+        {
+            var skin = Still(thick, depth);
+            if (grade == Grade.C) return skin;
+            int i = (int)grade;
+            skin.light = TipLight[i];
+            skin.middle = TipMiddle[i];
+            skin.dark = TipDark[i];
+            skin.fill = StillFill[i];
+            return skin;
+        }
 
         /// <summary>돋은 것에 등급 색을 입힌다.</summary>
         public static Skin Grown(Skin skin, Grade grade)
@@ -92,19 +102,19 @@ namespace CellGame
                 }
         }
 
-        /// <summary>길쭉한 막. 버튼과 보스 체력처럼 옆으로 긴 살점에 쓴다.</summary>
-        public static void Pill(DotCanvas c, float x, float y, float w, float h, in Skin skin, float wobble = 0f, float phase = 0f)
+        /// <summary>한 색으로 채운 알약 판. 가장자리는 한 도트짜리 선 하나뿐이다.</summary>
+        public static void Plate(DotCanvas c, float w, float h, int fill, int line)
         {
-            float r = h * 0.5f, side = Mathf.Max(0f, w * 0.5f - r), reach = wobble + 2f;
-            for (int j = Mathf.FloorToInt(y - r - reach); j <= y + r + reach; j++)
-                for (int i = Mathf.FloorToInt(x - w * 0.5f - reach); i <= x + w * 0.5f + reach; i++)
-                {
-                    float a = i + 0.5f - x, b = j + 0.5f - y, ax = Mathf.Max(0f, Mathf.Abs(a) - side) * Mathf.Sign(a), far = Mathf.Sqrt(ax * ax + b * b), d = far - r;
-                    if (wobble > 0f) d -= wobble * (Mathf.Sin(a * 0.11f + phase) * 0.6f + Mathf.Sin(a * 0.19f - phase * 1.3f + b * 0.1f) * 0.4f);
-                    if (d > 1.2f) continue;
-                    float inv = far > 0.01f ? 1f / far : 0f;
-                    c.Px(i, j, Wall(skin, d, ax * inv, b * inv, DotCanvas.Gate(i, j)));
-                }
+            float r = h * 0.5f, side = Mathf.Max(0f, w * 0.5f - r);
+            bool In(int i, int j)
+            {
+                float a = Mathf.Max(0f, Mathf.Abs(i + 0.5f) - side), b = j + 0.5f;
+                return a * a + b * b <= r * r;
+            }
+            int x = Mathf.CeilToInt(w * 0.5f), y = Mathf.CeilToInt(r);
+            for (int j = -y; j < y; j++)
+                for (int i = -x; i < x; i++)
+                    if (In(i, j)) c.Px(i, j, In(i - 1, j) && In(i + 1, j) && In(i, j - 1) && In(i, j + 1) ? fill : line);
         }
 
         // ───────────────────────── 등급 ─────────────────────────
@@ -167,7 +177,7 @@ namespace CellGame
         {
             bool on = hot > 0.4f;
             float r = radius * (1f + hot * 0.07f), thick = Mathf.Max(1.5f, Thick[(int)grade] * Mathf.Min(1f, radius / Radius[(int)grade] + 0.15f));
-            Body(c, x, y, r, grade, Grown(still ? Still(thick, r * 0.3f) : Prey(thick, r * 0.3f, on), grade), 0.3f + (on ? time * 0.25f : 0f), (int)grade * 2 + (on ? time * 2f : 0f));
+            Body(c, x, y, r, grade, Grown(still ? Still(thick, r * 0.3f, grade) : Prey(thick, r * 0.3f, on), grade), 0.3f + (on ? time * 0.25f : 0f), (int)grade * 2 + (on ? time * 2f : 0f));
             return r - thick - 1f;
         }
 
@@ -213,16 +223,16 @@ namespace CellGame
                     }
                     float glow = 0f;
                     if (jelly) { float p = (s + a * 0.45f) / (a * 1.1f), q = (t + b * 0.62f) / (b * 0.62f); glow = p * p + q * q; }
-                    c.Px(px, j, jelly && glow < 1f && (1f - Mathf.Sqrt(glow)) * 0.8f > DotCanvas.Gate(px, j) ? 35 : skin.fill);
+                    c.Px(px, j, jelly && glow < 1f && (1f - Mathf.Sqrt(glow)) * 0.8f > DotCanvas.Gate(px, j) ? 2 : skin.fill);
                 }
             }
             if (!jelly) return;
             float m = small / 93f;
-            c.Disc(x - a * 0.7f, y - b * 0.62f, 5f * m, 38);
-            c.Disc(x - a * 0.58f, y - b * 0.76f, 2.4f * m, 38);
-            c.Disc(x + a * 0.74f, y - b * 0.3f, 4f * m, 35);
-            c.Disc(x + a * 0.66f, y - b * 0.5f, 2.5f * m, 35);
-            c.Disc(x - a * 0.78f, y + b * 0.18f, 3f * m, 35);
+            c.Disc(x - a * 0.7f, y - b * 0.62f, 5f * m, 6);
+            c.Disc(x - a * 0.58f, y - b * 0.76f, 2.4f * m, 6);
+            c.Disc(x + a * 0.74f, y - b * 0.3f, 4f * m, 2);
+            c.Disc(x + a * 0.66f, y - b * 0.5f, 2.5f * m, 2);
+            c.Disc(x - a * 0.78f, y + b * 0.18f, 3f * m, 2);
         }
 
         /// <summary>막 안쪽인지. 1보다 작으면 안이다.</summary>
