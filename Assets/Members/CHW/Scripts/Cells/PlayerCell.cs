@@ -1,0 +1,221 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace CellGame
+{
+    /// <summary>내 세포 하나. DNA는 세포마다 따로 가진다.</summary>
+    public class PlayerCell : Cell
+    {
+        class SpeedBuff { public object key; public float percent, timer; }
+
+        public readonly List<DnaData> Dna = new List<DnaData>();
+        public float MergeTimer { get; set; }
+        public float SplitTimer { get; set; }
+        /// <summary>지금 대쉬로 날아가는 중인지. 큰 적을 들이받으면 이 세포만 멈춘다.</summary>
+        public bool Dashing { get; set; }
+        /// <summary>나뉘거나 되살아난 뒤로 가장 컸던 크기.</summary>
+        public float PeakSize { get; private set; }
+        /// <summary>혼자일 때 크기 보너스. 지금 크기에 이미 곱해져 있는 배수.</summary>
+        public float Solo { get; private set; } = 1f;
+
+        public static readonly Color Rim = Palette.Paper.WithAlpha(0.9f);
+
+        readonly List<CellAbility> _abilities = new List<CellAbility>();
+        readonly Dictionary<CellAbility, float> _timers = new Dictionary<CellAbility, float>();
+        readonly Dictionary<CellAbility, float> _ready = new Dictionary<CellAbility, float>();
+        readonly List<SpeedBuff> _buffs = new List<SpeedBuff>();
+        PlayerController _owner;
+        float _lost;
+
+        /// <summary>기본은 2칸. 합체로 더 많이 가지게 되면 그만큼 칸도 늘어난 채로 유지된다.</summary>
+        public int DnaCapacity => Mathf.Max(Config.dnaSlots, Dna.Count);
+        public bool CanMerge => Stats.Has(StatType.CanMerge);
+        public bool CanSplit => SplitTimer <= 0f && Size >= Stats.Get(StatType.SplitSize, Config.splitMinSize);
+        /// <summary>서큐버스는 바닥 먹이를 못 먹고, 부딪혀서만 회복한다.</summary>
+        public bool CanEatPellets => !Stats.Has(StatType.PelletBlock);
+
+        /// <summary>능력치와 특수 능력을 전부 더한 이동 속도.</summary>
+        public float MoveSpeed
+        {
+            get
+            {
+                float extra = 0f;
+                for (int i = 0; i < _buffs.Count; i++) extra += _buffs[i].percent;
+                for (int i = 0; i < _abilities.Count; i++) if (Usable(_abilities[i])) extra += _abilities[i].SpeedPercent(this);
+                return Config.SpeedOf(Size, Stats.Multiplier(StatType.SizeSlow)) * (Stats.Multiplier(StatType.MoveSpeed) + extra / 100f);
+            }
+        }
+
+        public void Spawn(PlayerController owner, Vector2 position, float size)
+        {
+            _owner = owner;
+            Team = Team.Player;
+            Dna.Clear();
+            _timers.Clear();
+            _ready.Clear();
+            _buffs.Clear();
+            _lost = 0f;
+            Solo = 1f;
+            MergeTimer = SplitTimer = 0f;
+            Dashing = false;
+            visual.Setup(owner.Look, 1f, owner.CellColor, 500);
+            Init(position, size);
+            PeakSize = size;
+            visual.SetRim(Rim);
+            Rebuild();
+        }
+
+        /// <summary>공유 능력치와 내 DNA를 다시 합친다. 노드를 찍거나 DNA를 바꾸면 부른다.</summary>
+        public void Rebuild()
+        {
+            Stats.Clear();
+            Stats.Add(_owner.SharedStats);
+            _abilities.Clear();
+            _abilities.AddRange(_owner.SharedAbilities);
+            foreach (var dna in Dna)
+            {
+                Stats.Add(dna.stats);
+                _abilities.AddRange(dna.abilities);
+            }
+            visual.SetLook(_owner.Look, _owner.CellColor);
+        }
+
+        public override void Tick(float dt)
+        {
+            MergeTimer -= dt;
+            SplitTimer -= dt;
+            RefreshSolo(_owner.Cells.Count == 1);
+
+            float regen = Stats.Get(StatType.SizeRegen) * dt;
+            float recover = Mathf.Min(_lost, PeakSize * Stats.Get(StatType.Recover) / 100f * dt);
+            _lost -= recover;
+            if (regen + recover > 0f) SetSize(Size + Mathf.Min(regen + recover, _owner.RoomToGrow));
+            PeakSize = Mathf.Max(PeakSize, Size);
+
+            for (int i = _buffs.Count - 1; i >= 0; i--)
+                if ((_buffs[i].timer -= dt) <= 0f) _buffs.RemoveAt(i);
+
+            for (int i = 0; i < _abilities.Count && Alive; i++)
+            {
+                var ability = _abilities[i];
+                if (!Usable(ability)) continue;
+                ability.Tick(this, dt);
+                if (ability.interval <= 0f) continue;
+                _timers.TryGetValue(ability, out float t);
+                t += dt;
+                if (t >= ability.interval)
+                {
+                    t = 0f;
+                    ability.On(new AbilityEvent { trigger = AbilityTrigger.Interval, cell = this, at = Position });
+                }
+                _timers[ability] = t;
+            }
+
+            base.Tick(dt);
+        }
+
+        /// <summary>세포가 하나뿐일 때만 커지는 능력. 나뉘기 직전에 false로 부르면 원래 크기로 돌아간다.</summary>
+        public void RefreshSolo(bool alone)
+        {
+            float want = alone ? 1f + Mathf.Max(0f, Stats.Get(StatType.SoloSize)) / 100f : 1f;
+            if (Mathf.Approximately(want, Solo)) return;
+            SetSize(Size * want / Solo);
+            PeakSize *= want / Solo;
+            if (want > Solo) visual.Punch(0.4f);
+            Solo = want;
+        }
+
+        /// <summary>나뉘거나 합쳐진 뒤에 지금 크기를 새 기준으로 삼는다.</summary>
+        public void ResetPeak()
+        {
+            PeakSize = Size;
+            _lost = 0f;
+        }
+
+        bool Usable(CellAbility ability) => ability != null && (!ability.onlyBiggest || _owner.Biggest == null || _owner.Biggest == this);
+
+        /// <summary>무슨 일이 일어났는지 내 특수 능력들에게 알린다.</summary>
+        public void Raise(AbilityTrigger trigger, Cell other, Vector2 at, float amount)
+        {
+            var e = new AbilityEvent { trigger = trigger, cell = this, other = other, at = at, amount = amount };
+            for (int i = 0; i < _abilities.Count; i++) if (Usable(_abilities[i])) _abilities[i].On(e);
+        }
+
+        /// <summary>쉬는 시간이 끝났으면 true를 돌려주고 다시 쉬기 시작한다.</summary>
+        public bool TryUse(CellAbility ability, float cooldown)
+        {
+            float now = CellWorld.Instance.Clock;
+            if (_ready.TryGetValue(ability, out float at) && now < at) return false;
+            _ready[ability] = now + cooldown;
+            return true;
+        }
+
+        /// <summary>잠깐 빨라진다. 같은 능력은 겹치지 않고 시간만 다시 찬다.</summary>
+        public void Boost(object key, float percent, float seconds)
+        {
+            foreach (var b in _buffs) if (b.key == key) { b.percent = percent; b.timer = seconds; return; }
+            _buffs.Add(new SpeedBuff { key = key, percent = percent, timer = seconds });
+        }
+
+        /// <summary>이 상대에게 주는 피해 배율. 조건부 능력과 보스 피해 능력치를 합친다.</summary>
+        public float PowerAgainst(EnemyCell victim)
+        {
+            float extra = 0f;
+            for (int i = 0; i < _abilities.Count; i++) if (Usable(_abilities[i])) extra += _abilities[i].PowerPercent(this, victim);
+            return Mathf.Max(0.1f, 1f + extra / 100f) * (victim is BossCell || victim.Giant ? Stats.Multiplier(StatType.BossPower) : 1f);
+        }
+
+        /// <summary>부딪힌 빠르기에 따른 피해 배율.</summary>
+        public float ImpactAt(float speed)
+        {
+            float m = 1f;
+            for (int i = 0; i < _abilities.Count; i++) if (Usable(_abilities[i])) m *= _abilities[i].ImpactMultiplier(speed);
+            return m;
+        }
+
+        /// <summary>보통은 클수록 덜 커진다. 잘게 나눠서 먹고 다시 합치는 꼼수를 막으려고 전체 크기로 잰다. 최대 크기가 정해진 서큐버스는 잃은 만큼만 되찾는다.</summary>
+        protected override float GainFrom(float amount)
+        {
+            amount *= CellWorld.Instance.Level.growth / 100f;
+            return _owner.SizeLimit > 0f
+                ? Mathf.Min(amount * Config.drainHealPercent / 100f * Stats.Multiplier(StatType.DrainHeal), _owner.RoomToGrow)
+                : amount * Config.GrowthAt(_owner.TotalSize);
+        }
+
+        /// <summary>맵을 깰수록 무엇에 맞든 더 아프다. 다만 난이도 때문에 한 방에 죽지는 않는다.</summary>
+        protected override float Harden(float amount) => Mathf.Max(amount, Mathf.Min(amount * (1f + CellWorld.Instance.Level.damage / 100f), Size * Config.hardHitMaxPercent / 100f));
+
+        /// <summary>굶어서 줄어든다. 맞은 게 아니므로 피해 감소도, 맞았을 때 터지는 능력도 통하지 않는다.</summary>
+        public void Starve(float amount)
+        {
+            if (!Alive || Shielded || amount <= 0f) return;
+            amount = Mathf.Min(amount, Size);
+            SetSize(Size - amount);
+            Feel.Instance.ZoneTick(this, amount, _owner.CellColor);
+            if (Size < Config.deathSize && !Survive()) Die(null);
+        }
+
+        protected override void OnLostSize(float amount, Cell from)
+        {
+            _lost = Mathf.Min(PeakSize, _lost + amount);
+            Raise(AbilityTrigger.Damaged, from, Position, amount);
+        }
+
+        protected override bool Survive()
+        {
+            for (int i = 0; i < _abilities.Count; i++)
+                if (Usable(_abilities[i]) && _abilities[i].PreventDeath(this)) return true;
+            return false;
+        }
+
+        protected override void Die(Cell killer)
+        {
+            Alive = false;
+            Raise(AbilityTrigger.Death, killer, Position, PeakSize);
+            _owner.OnCellDied(this, killer);
+        }
+
+        /// <summary>합쳐질 때 부르는 제거. 죽음 효과는 없다.</summary>
+        public void RemoveQuietly() => Alive = false;
+    }
+}

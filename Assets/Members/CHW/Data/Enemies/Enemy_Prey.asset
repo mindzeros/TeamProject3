@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c14690bc5200a6d48a51100c7626d55d, type: 3}
+  m_Name: Enemy_Prey
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.EnemyData
+  isPlaceholder: 1
+  displayName: "\uC794\uCC59\uC774"
+  look: {fileID: 11400000, guid: 5ed566ca8694a6345a4b05f8cabbe150, type: 2}
+  visualScale: 1.2
+  glow: {r: 1, g: 0.5411765, b: 0.16862746, a: 1}
+  sizeRange: {x: 12, y: 22}
+  followPlayerSize: 0.6
+  playerSizeRatio: {x: 0.14, y: 0.3}
+  giant: 0
+  ramPercent: 8
+  speed: 0.42
+  ignoreSizeSlow: 0
+  sight: 4.2
+  flee: 1
+  chase: 1
+  keepDistance: 0
+  drift: 0
+  traits: []
+  xp: 5
+  pelletDrop: 3
+  ticketChance: 0.6
+  stats: []

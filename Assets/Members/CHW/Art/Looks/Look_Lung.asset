@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f23e90040f61064f81a0f6c34a85416, type: 3}
+  m_Name: Look_Lung
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.CellLook
+  core: {fileID: 2800000, guid: 197249439ac22a04d84169e7a585b63c, type: 3}
+  inner: {r: 0.0038748288, g: 0.8196079, b: 0.60094136, a: 1}
+  outer: {r: 0.1746512, g: 1, b: 0.95097816, a: 1}
+  spike: {r: 0.36078432, g: 0.76862746, b: 0.74509805, a: 1}
+  spikeCount: 16
+  spikeLength: 0.26
+  spikeWidth: 0.12
+  spikeTip: 1.4

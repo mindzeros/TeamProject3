@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a58162101e502fd4090b62158d106597, type: 3}
+  m_Name: DNA_A_Regen
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.DnaData
+  isPlaceholder: 1
+  displayName: "\uC7AC\uC0DD \uC778\uC790"
+  grade: 2
+  description: "\uB9E4\uCD08 \uC783\uC740 \uD06C\uAE30\uB97C {s0}% \uB418\uCC3E\uB294\uB2E4"
+  icon: {fileID: 21300000, guid: d8551eb2275c54743a4521bac8561d2d, type: 3}
+  recommended: 0
+  inGacha: 1
+  weight: 1
+  stats:
+  - stat: 82
+    mode: 0
+    value: 6
+  abilities: []

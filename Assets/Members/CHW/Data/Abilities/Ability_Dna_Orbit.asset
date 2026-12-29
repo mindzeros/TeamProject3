@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a37a9ec25fff9a54d81de800cc4c0dab, type: 3}
+  m_Name: Ability_Dna_Orbit
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.OrbitAbility
+  isPlaceholder: 0
+  interval: 0
+  onlyBiggest: 0
+  count: 6
+  distance: 1.7
+  ballRadius: 0.5
+  spin: 190
+  hitInterval: 0.35
+  damage: 4
+  ownPercent: 13
+  push: 7
+  look: {fileID: 11400000, guid: ee1c8ead595f57741bfd40d6eca7f25a, type: 2}

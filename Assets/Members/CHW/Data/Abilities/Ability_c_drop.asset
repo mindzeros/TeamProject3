@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 672e4d1a75eddff44ba5d0cb374ba196, type: 3}
+  m_Name: Ability_c_drop
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.MeteorAbility
+  isPlaceholder: 0
+  interval: 3.5
+  onlyBiggest: 1
+  trigger: 0
+  chance: 100
+  cooldown: 0
+  atTarget: 0
+  count: 2
+  radius: 2.2
+  delay: 0.7
+  damage: 6
+  ownPercent: 15
+  leaveDebris: 0
+  look: {fileID: 11400000, guid: 6f0bde5aceb3e3c47995bfd52e912dda, type: 2}
+  color: {r: 1, g: 0.55, b: 0.2, a: 1}

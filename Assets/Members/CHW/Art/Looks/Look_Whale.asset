@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f23e90040f61064f81a0f6c34a85416, type: 3}
+  m_Name: Look_Whale
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.CellLook
+  core: {fileID: 2800000, guid: f03ad4480fefbfb4e985367487574eef, type: 3}
+  inner: {r: 0.42745098, g: 0.48235294, b: 0.8156863, a: 1}
+  outer: {r: 0.16470589, g: 0.18039216, b: 0.43137255, a: 1}
+  spike: {r: 0.56078434, g: 0.60784316, b: 0.9098039, a: 1}
+  spikeCount: 40
+  spikeLength: 0.1
+  spikeWidth: 0.06
+  spikeTip: 1.2

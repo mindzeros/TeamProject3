@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a58162101e502fd4090b62158d106597, type: 3}
+  m_Name: DNA_C_React
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.DnaData
+  isPlaceholder: 0
+  displayName: "\uBC18\uC751 DNA"
+  grade: 0
+  description: "\uC8FC\uBCC0 \uC801\uC774 {a0.slowPercent}% \uB290\uB824\uC9C4\uB2E4"
+  icon: {fileID: 21300000, guid: 5fc8cd605d459d54f9ba14ca588ea6a6, type: 3}
+  recommended: 4
+  inGacha: 1
+  weight: 1
+  stats: []
+  abilities:
+  - {fileID: 11400000, guid: 22d8ca49254d9394184961eb4c710d28, type: 2}

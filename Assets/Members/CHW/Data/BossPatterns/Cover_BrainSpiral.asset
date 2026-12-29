@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 003f2e956cda0f740bc9506bf6bbf0e5, type: 3}
+  m_Name: Cover_BrainSpiral
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.BulletSpiralPattern
+  isPlaceholder: 1
+  allBodies: 0
+  arms: 3
+  duration: 5
+  fireInterval: 0.2
+  spin: 55
+  reverseHalfway: 1
+  speed: 3.8
+  bulletRadius: 0.22
+  damage: 7
+  life: 6

@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80c532ad6ebb52c49aa42ba9837a2f31, type: 3}
+  m_Name: Boss_07_Lung
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.BossData
+  isPlaceholder: 1
+  displayName: "\uD3D0 \uC548\uAC1C"
+  look: {fileID: 11400000, guid: 091007eddbc26544ca2cf5bd68660922, type: 2}
+  visualScale: 1.12
+  glow: {r: 0.23921569, g: 0.9411765, b: 1, a: 1}
+  bulletColor: {r: 0.49019608, g: 0.9607843, b: 1, a: 1}
+  size: 300
+  playerSizeRatio: 1.8
+  bodyCount: 1
+  sizeCostPerBullet: 0.08
+  minPercentFromBullets: 35
+  phases:
+  - startsAtPercent: 100
+    patterns:
+    - {fileID: 11400000, guid: 2faf4c5e5a8c295448be3d447b92bcc5, type: 2}
+    - {fileID: 11400000, guid: dcd982f0578a6ec43bd37b7d4c708a1f, type: 2}
+    restTime: 1
+    speed: 0.34
+  - startsAtPercent: 55
+    patterns:
+    - {fileID: 11400000, guid: 694ea50cdd7cf2f40ade8212753121d6, type: 2}
+    - {fileID: 11400000, guid: 04059c3fb03823e429e0e64c6d05a7c7, type: 2}
+    - {fileID: 11400000, guid: 296c51a8b12a87b45a634444ccca600e, type: 2}
+    restTime: 0.8
+    speed: 0.42
+  xp: 80
+  pelletDrop: 40
+  stats: []

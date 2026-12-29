@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f23e90040f61064f81a0f6c34a85416, type: 3}
+  m_Name: Look_Debris46
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.CellLook
+  core: {fileID: 2800000, guid: 18f0e1df2bd036a4198c2f26daf5c559, type: 3}
+  inner: {r: 0.6627451, g: 0.5411765, b: 0.4, a: 1}
+  outer: {r: 0.47843137, g: 0.3529412, b: 0.29803923, a: 1}
+  spike: {r: 0.47843137, g: 0.3529412, b: 0.29803923, a: 1}
+  spikeCount: 10
+  spikeLength: 0.12
+  spikeWidth: 0.24
+  spikeTip: 1

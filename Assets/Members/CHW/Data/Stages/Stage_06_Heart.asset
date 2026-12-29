@@ -1,0 +1,98 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ddded0c8b1f4494997bb079c4f518d7, type: 3}
+  m_Name: Stage_06_Heart
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.StageData
+  isPlaceholder: 1
+  displayName: "\uC2EC\uC7A5"
+  mapPosition: {x: 0.58125, y: 0.7192308}
+  isFinal: 0
+  trait: {fileID: 11400000, guid: 0c8fb2d8109f7524fb4ef3e3921e4971, type: 2}
+  rounds:
+  - duration: 40
+    spawns:
+    - enemy: {fileID: 11400000, guid: fea1932f02747264cb3c42c68f05a5ca, type: 2}
+      from: 0
+      until: 0
+      interval: 1.5
+      count: 2
+      maxAlive: 7
+    - enemy: {fileID: 11400000, guid: bac44114714a92d408ec76f2f16f4a43, type: 2}
+      from: 3
+      until: 0
+      interval: 3.2
+      count: 1
+      maxAlive: 4
+    - enemy: {fileID: 11400000, guid: 78d965829a0e6834eb2733cbbf5d78ea, type: 2}
+      from: 9
+      until: 0
+      interval: 14
+      count: 1
+      maxAlive: 1
+    - enemy: {fileID: 11400000, guid: 56b461616bc8da946bd050d3b86eb795, type: 2}
+      from: 13
+      until: 0
+      interval: 60
+      count: 1
+      maxAlive: 1
+  - duration: 45
+    spawns:
+    - enemy: {fileID: 11400000, guid: fea1932f02747264cb3c42c68f05a5ca, type: 2}
+      from: 0
+      until: 0
+      interval: 1.6
+      count: 2
+      maxAlive: 6
+    - enemy: {fileID: 11400000, guid: bac44114714a92d408ec76f2f16f4a43, type: 2}
+      from: 0
+      until: 0
+      interval: 3
+      count: 1
+      maxAlive: 4
+    - enemy: {fileID: 11400000, guid: d2bd4030517db404cb32c3fecb43081d, type: 2}
+      from: 4
+      until: 0
+      interval: 4
+      count: 1
+      maxAlive: 3
+    - enemy: {fileID: 11400000, guid: 78d965829a0e6834eb2733cbbf5d78ea, type: 2}
+      from: 7
+      until: 0
+      interval: 13
+      count: 1
+      maxAlive: 2
+    - enemy: {fileID: 11400000, guid: 56b461616bc8da946bd050d3b86eb795, type: 2}
+      from: 10
+      until: 0
+      interval: 22
+      count: 1
+      maxAlive: 1
+  boss: {fileID: 11400000, guid: 4cdc2386a5dcb3344bc6685d11d05422, type: 2}
+  bossSpawns:
+  - enemy: {fileID: 11400000, guid: fea1932f02747264cb3c42c68f05a5ca, type: 2}
+    from: 0
+    until: 0
+    interval: 2.2
+    count: 1
+    maxAlive: 6
+  arenaRadius: 0
+  pelletCount: 320
+  debrisCount: 14
+  ticketsOnMap: 1
+  clearTickets: 2
+  tissueDark: {r: 0.11764706, g: 0.011764706, b: 0.023529412, a: 1}
+  tissueMid: {r: 0.47843137, g: 0.05882353, b: 0.09411765, a: 1}
+  tissueLine: {r: 0.8784314, g: 0.2509804, b: 0.22745098, a: 1}
+  pelletColor: {r: 1, g: 0.8235294, b: 0.47843137, a: 1}
+  tissueScale: 1.1
+  tissueStretch: {x: 0.4, y: 1.3}
+  tissueLineWidth: 1.5
