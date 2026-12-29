@@ -1,6 +1,9 @@
-using UnityEngine;
+﻿using UnityEngine;
 
-public class Test : MonoBehaviour
+namespace Members.JJB.Script
 {
-    
+    public class Test : MonoBehaviour
+    {
+        
+    }
 }
