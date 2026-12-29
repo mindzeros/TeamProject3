@@ -1,0 +1,675 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ac78a3efcaf4184187d4f42e31721fb, type: 3}
+  m_Name: FeelSettings
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.FeelSettings
+  isPlaceholder: 1
+  shakeScale: 1
+  shakeMaxDots: 9
+  hitStopScale: 1
+  particleScale: 1
+  comboPitchStep: 0.06
+  comboWindow: 1.1
+  menuMusic: {fileID: 8300000, guid: 5d235ea56a2e3ea4ebb4c341c8590e19, type: 3}
+  battleMusic: {fileID: 8300000, guid: 36e1f1566dd36fe4ababc7e0d3c15cf0, type: 3}
+  bossMusic: {fileID: 8300000, guid: bcd5fe4bcb69f9d47bec135f0a111643, type: 3}
+  entries:
+  - when: 0
+    clip: {fileID: 8300000, guid: 852ca11e8cd8f314c91c8469586d19d4, type: 3}
+    volume: 0.22
+    pitch: 1
+    pitchRandom: 0.05
+    shake: 0
+    hitStop: 0
+    zoom: 0
+    flash: 0
+    particles: 2
+    particleSpeed: 2.5
+    particleSize: 0.12
+    ring: 0
+  - when: 1
+    clip: {fileID: 8300000, guid: 51bd110ea123014469409a5ba892baa3, type: 3}
+    volume: 0.5
+    pitch: 1
+    pitchRandom: 0.09
+    shake: 0.1
+    hitStop: 18
+    zoom: 0
+    flash: 0
+    particles: 7
+    particleSpeed: 6
+    particleSize: 0.2
+    ring: 0
+  - when: 2
+    clip: {fileID: 8300000, guid: c86ee6e5e575f0045bcc6a37417c7ca5, type: 3}
+    volume: 0.62
+    pitch: 1
+    pitchRandom: 0.03
+    shake: 0.2
+    hitStop: 40
+    zoom: 0.01
+    flash: 0
+    particles: 12
+    particleSpeed: 8
+    particleSize: 0.24
+    ring: 1.7
+  - when: 3
+    clip: {fileID: 8300000, guid: d4bf582e7b50ab14b8a39ac545d6a44c, type: 3}
+    volume: 0.5
+    pitch: 1
+    pitchRandom: 0.08
+    shake: 0.16
+    hitStop: 26
+    zoom: 0
+    flash: 0
+    particles: 8
+    particleSpeed: 7
+    particleSize: 0.16
+    ring: 0.9
+  - when: 4
+    clip: {fileID: 8300000, guid: 57ef9bca20bb5924297d4f3afb515abc, type: 3}
+    volume: 0.62
+    pitch: 1
+    pitchRandom: 0.07
+    shake: 0.34
+    hitStop: 45
+    zoom: -0.008
+    flash: 0
+    particles: 9
+    particleSpeed: 7
+    particleSize: 0.22
+    ring: 0
+  - when: 5
+    clip: {fileID: 8300000, guid: 4b045e8e431fb5941be26ad9a3184243, type: 3}
+    volume: 0.8
+    pitch: 1
+    pitchRandom: 0.04
+    shake: 0.6
+    hitStop: 130
+    zoom: 0.05
+    flash: 0.22
+    particles: 26
+    particleSpeed: 10
+    particleSize: 0.3
+    ring: 3
+  - when: 6
+    clip: {fileID: 8300000, guid: d78072900941a1d4a9f897194efaca54, type: 3}
+    volume: 0.5
+    pitch: 1
+    pitchRandom: 0.06
+    shake: 0.12
+    hitStop: 0
+    zoom: -0.014
+    flash: 0
+    particles: 9
+    particleSpeed: 7
+    particleSize: 0.18
+    ring: 1.1
+  - when: 7
+    clip: {fileID: 8300000, guid: bd1a62780c629104bbb0f9dbfe84aa79, type: 3}
+    volume: 0.6
+    pitch: 1
+    pitchRandom: 0.05
+    shake: 0.16
+    hitStop: 25
+    zoom: 0.008
+    flash: 0
+    particles: 12
+    particleSpeed: 5
+    particleSize: 0.22
+    ring: 1.8
+  - when: 8
+    clip: {fileID: 8300000, guid: 4637a65c1034c7a4db4982f71379a05a, type: 3}
+    volume: 0.4
+    pitch: 1
+    pitchRandom: 0.08
+    shake: 0
+    hitStop: 0
+    zoom: 0
+    flash: 0
+    particles: 10
+    particleSpeed: 4
+    particleSize: 0.18
+    ring: 1
+  - when: 9
+    clip: {fileID: 8300000, guid: 6e56807cfc808f349b66c31d1d13c98a, type: 3}
+    volume: 0.5
+    pitch: 1
+    pitchRandom: 0.05
+    shake: 0
+    hitStop: 0
+    zoom: 0
+    flash: 0
+    particles: 6
+    particleSpeed: 4
+    particleSize: 0.15
+    ring: 0
+  - when: 10
+    clip: {fileID: 8300000, guid: f51c8aa01d4f86742b4f403c4dda47f0, type: 3}
+    volume: 0.55
+    pitch: 1
+    pitchRandom: 0.06
+    shake: 0.1
+    hitStop: 0
+    zoom: -0.012
+    flash: 0
+    particles: 8
+    particleSpeed: 7
+    particleSize: 0.18
+    ring: 0
+  - when: 11
+    clip: {fileID: 8300000, guid: 20a2ff51f2456fc47b4cf09f521b32a4, type: 3}
+    volume: 0.7
+    pitch: 1
+    pitchRandom: 0.07
+    shake: 0.36
+    hitStop: 70
+    zoom: 0.03
+    flash: 0
+    particles: 18
+    particleSpeed: 11
+    particleSize: 0.26
+    ring: 2.1
+  - when: 12
+    clip: {fileID: 8300000, guid: 198f3565ba678ad418f198e1785766c0, type: 3}
+    volume: 0.55
+    pitch: 1
+    pitchRandom: 0
+    shake: 0
+    hitStop: 0
+    zoom: 0.02
+    flash: 0
+    particles: 18
+    particleSpeed: 6
+    particleSize: 0.2
+    ring: 2.4
+  - when: 13
+    clip: {fileID: 8300000, guid: 10bbf015ca9fd2c488937ec510988ac1, type: 3}
+    volume: 0.6
+    pitch: 1
+    pitchRandom: 0.02
+    shake: 0
+    hitStop: 0
+    zoom: 0
+    flash: 0
+    particles: 16
+    particleSpeed: 6
+    particleSize: 0.2
+    ring: 1.6
+  - when: 14
+    clip: {fileID: 8300000, guid: d14a6f4bd46bec844a6c595044e53790, type: 3}
+    volume: 0.45
+    pitch: 1
+    pitchRandom: 0.14
+    shake: 0.06
+    hitStop: 0
+    zoom: 0
+    flash: 0
+    particles: 8
+    particleSpeed: 7
+    particleSize: 0.22
+    ring: 1.1
+  - when: 15
+    clip: {fileID: 8300000, guid: b276778f229a4c74c8847119b3069588, type: 3}
+    volume: 0.35
+    pitch: 1
+    pitchRandom: 0
+    shake: 0
+    hitStop: 0
+    zoom: 0
+    flash: 0
+    particles: 0
+    particleSpeed: 6
+    particleSize: 0.2
+    ring: 0
+  - when: 16
+    clip: {fileID: 8300000, guid: bc434c82b97572144a4975ed30c98a53, type: 3}
+    volume: 0.45
+    pitch: 1
+    pitchRandom: 0.04
+    shake: 0
+    hitStop: 0
+    zoom: 0
+    flash: 0
+    particles: 0
+    particleSpeed: 6
+    particleSize: 0.2
+    ring: 0
+  - when: 17
+    clip: {fileID: 8300000, guid: e8e45e45ab257c14d98e3bc05af2826f, type: 3}
+    volume: 0.45
+    pitch: 1
+    pitchRandom: 0
+    shake: 0
+    hitStop: 0
+    zoom: 0
+    flash: 0
+    particles: 10
+    particleSpeed: 4
+    particleSize: 0.16
+    ring: 1.6
+  - when: 18
+    clip: {fileID: 8300000, guid: b180b2be593924249adb821bcfa74520, type: 3}
+    volume: 0.62
+    pitch: 1
+    pitchRandom: 0.05
+    shake: 0.14
+    hitStop: 0
+    zoom: -0.03
+    flash: 0
+    particles: 14
+    particleSpeed: 8
+    particleSize: 0.24
+    ring: 1.6
+  - when: 19
+    clip: {fileID: 8300000, guid: dd698c474d4062f438fdf0f780498d89, type: 3}
+    volume: 0.75
+    pitch: 1
+    pitchRandom: 0.06
+    shake: 0.4
+    hitStop: 75
+    zoom: 0.035
+    flash: 0
+    particles: 20
+    particleSpeed: 12
+    particleSize: 0.28
+    ring: 2.4
+  - when: 20
+    clip: {fileID: 8300000, guid: 44ac55d4ba644d64bb0d05e01f1f0627, type: 3}
+    volume: 0.85
+    pitch: 1
+    pitchRandom: 0
+    shake: 0.75
+    hitStop: 0
+    zoom: -0.09
+    flash: 0.2
+    particles: 40
+    particleSpeed: 13
+    particleSize: 0.4
+    ring: 9
+  - when: 21
+    clip: {fileID: 8300000, guid: 3f3f131e69951224a8dfbac05b719bd7, type: 3}
+    volume: 0.34
+    pitch: 1
+    pitchRandom: 0.08
+    shake: 0.05
+    hitStop: 0
+    zoom: 0
+    flash: 0
+    particles: 0
+    particleSpeed: 6
+    particleSize: 0.2
+    ring: 1.5
+  - when: 22
+    clip: {fileID: 8300000, guid: 6e02e4dba91d3b443b25ca1021340eb7, type: 3}
+    volume: 0.7
+    pitch: 1
+    pitchRandom: 0.05
+    shake: 0.32
+    hitStop: 0
+    zoom: -0.02
+    flash: 0
+    particles: 16
+    particleSpeed: 9
+    particleSize: 0.3
+    ring: 2.6
+  - when: 23
+    clip: {fileID: 8300000, guid: 94b0c68dd6d21d547b6d833a9f75de13, type: 3}
+    volume: 0.85
+    pitch: 1
+    pitchRandom: 0
+    shake: 0.8
+    hitStop: 160
+    zoom: 0.07
+    flash: 0.35
+    particles: 46
+    particleSpeed: 14
+    particleSize: 0.4
+    ring: 10
+  - when: 24
+    clip: {fileID: 8300000, guid: 66a760ede770b4d40b2c61b1dfd79a82, type: 3}
+    volume: 0.95
+    pitch: 1
+    pitchRandom: 0
+    shake: 1
+    hitStop: 260
+    zoom: 0.12
+    flash: 0.7
+    particles: 90
+    particleSpeed: 18
+    particleSize: 0.45
+    ring: 12
+  - when: 25
+    clip: {fileID: 8300000, guid: c9d1ca52720d4ae459d1f05b9c91954f, type: 3}
+    volume: 0.55
+    pitch: 1
+    pitchRandom: 0.05
+    shake: 0
+    hitStop: 0
+    zoom: 0
+    flash: 0
+    particles: 18
+    particleSpeed: 5
+    particleSize: 0.24
+    ring: 2
+  - when: 26
+    clip: {fileID: 8300000, guid: d6bdafd233412d244b36703f850c55de, type: 3}
+    volume: 0.65
+    pitch: 1
+    pitchRandom: 0.05
+    shake: 0.32
+    hitStop: 40
+    zoom: 0.02
+    flash: 0
+    particles: 22
+    particleSpeed: 10
+    particleSize: 0.28
+    ring: 3.4
+  - when: 30
+    clip: {fileID: 8300000, guid: 6300885af41b28541aa42086b04b3319, type: 3}
+    volume: 0.6
+    pitch: 1
+    pitchRandom: 0
+    shake: 0.2
+    hitStop: 0
+    zoom: 0
+    flash: 0.16
+    particles: 0
+    particleSpeed: 6
+    particleSize: 0.2
+    ring: 14
+  - when: 31
+    clip: {fileID: 8300000, guid: 6e2d7b0fa2ab0f948935758733a948db, type: 3}
+    volume: 0.75
+    pitch: 1
+    pitchRandom: 0
+    shake: 0
+    hitStop: 0
+    zoom: 0
+    flash: 0.22
+    particles: 40
+    particleSpeed: 12
+    particleSize: 0.3
+    ring: 10
+  - when: 32
+    clip: {fileID: 8300000, guid: 6c87bfc9c06f0f541b86da45a0cfbbf1, type: 3}
+    volume: 0.8
+    pitch: 1
+    pitchRandom: 0
+    shake: 0.7
+    hitStop: 0
+    zoom: 0
+    flash: 0.3
+    particles: 0
+    particleSpeed: 6
+    particleSize: 0.2
+    ring: 0
+  - when: 40
+    clip: {fileID: 8300000, guid: 5534fe5aacb561840bbbb260a4b17bb2, type: 3}
+    volume: 0.2
+    pitch: 1
+    pitchRandom: 0.1
+    shake: 0
+    hitStop: 0
+    zoom: 0
+    flash: 0
+    particles: 0
+    particleSpeed: 6
+    particleSize: 0.2
+    ring: 0
+  - when: 41
+    clip: {fileID: 8300000, guid: 2b5beac955d280e4a8305549be3e22dd, type: 3}
+    volume: 0.5
+    pitch: 1
+    pitchRandom: 0.05
+    shake: 0
+    hitStop: 0
+    zoom: 0
+    flash: 0
+    particles: 0
+    particleSpeed: 6
+    particleSize: 0.2
+    ring: 0
+  - when: 42
+    clip: {fileID: 8300000, guid: fe3fbbebbe93c254485e8563357968dc, type: 3}
+    volume: 0.6
+    pitch: 1
+    pitchRandom: 0
+    shake: 0
+    hitStop: 0
+    zoom: 0
+    flash: 0
+    particles: 0
+    particleSpeed: 6
+    particleSize: 0.2
+    ring: 0
+  - when: 43
+    clip: {fileID: 8300000, guid: 222b37916ea54434f9c56bfbaebd88e4, type: 3}
+    volume: 0.7
+    pitch: 1
+    pitchRandom: 0.03
+    shake: 0
+    hitStop: 0
+    zoom: 0
+    flash: 0
+    particles: 0
+    particleSpeed: 6
+    particleSize: 0.2
+    ring: 0
+  - when: 44
+    clip: {fileID: 8300000, guid: d72fe46f2b27178489ff1cfcd6c9d694, type: 3}
+    volume: 0.5
+    pitch: 1
+    pitchRandom: 0.02
+    shake: 0
+    hitStop: 0
+    zoom: 0
+    flash: 0
+    particles: 0
+    particleSpeed: 6
+    particleSize: 0.2
+    ring: 0
+  - when: 45
+    clip: {fileID: 8300000, guid: 6bfd9345a82666b42bd115a742a98ec9, type: 3}
+    volume: 0.6
+    pitch: 1
+    pitchRandom: 0
+    shake: 0
+    hitStop: 0
+    zoom: 0
+    flash: 0
+    particles: 0
+    particleSpeed: 6
+    particleSize: 0.2
+    ring: 0
+  - when: 46
+    clip: {fileID: 8300000, guid: 5b7948e277741bf4fa9361468cef0bdb, type: 3}
+    volume: 0.75
+    pitch: 1
+    pitchRandom: 0
+    shake: 0
+    hitStop: 0
+    zoom: 0
+    flash: 0
+    particles: 0
+    particleSpeed: 6
+    particleSize: 0.2
+    ring: 0
+  - when: 47
+    clip: {fileID: 8300000, guid: c092ca5b6cd7f9d4f9f7e417550f62c9, type: 3}
+    volume: 0.7
+    pitch: 1
+    pitchRandom: 0.05
+    shake: 0.12
+    hitStop: 0
+    zoom: 0
+    flash: 0
+    particles: 0
+    particleSpeed: 6
+    particleSize: 0.2
+    ring: 0
+  - when: 48
+    clip: {fileID: 8300000, guid: 5d8824a4454f6284f83a77c9c6f39f46, type: 3}
+    volume: 1
+    pitch: 1
+    pitchRandom: 0
+    shake: 0.1
+    hitStop: 0
+    zoom: 0
+    flash: 0
+    particles: 0
+    particleSpeed: 6
+    particleSize: 0.2
+    ring: 0
+  - when: 49
+    clip: {fileID: 8300000, guid: ec79cec592e32c14a99e4bb596c48669, type: 3}
+    volume: 1
+    pitch: 1
+    pitchRandom: 0
+    shake: 0.35
+    hitStop: 0
+    zoom: 0
+    flash: 0
+    particles: 0
+    particleSpeed: 6
+    particleSize: 0.2
+    ring: 0
+  - when: 50
+    clip: {fileID: 8300000, guid: 5cccccb66bfc330439815449bc47194e, type: 3}
+    volume: 0.6
+    pitch: 1
+    pitchRandom: 0.1
+    shake: 0.28
+    hitStop: 25
+    zoom: 0.01
+    flash: 0
+    particles: 14
+    particleSpeed: 10
+    particleSize: 0.26
+    ring: 0
+  - when: 51
+    clip: {fileID: 8300000, guid: 528cca19abf188044b8ae181b909a4c7, type: 3}
+    volume: 0.22
+    pitch: 1
+    pitchRandom: 0.12
+    shake: 0
+    hitStop: 0
+    zoom: 0
+    flash: 0
+    particles: 0
+    particleSpeed: 6
+    particleSize: 0.2
+    ring: 0
+  - when: 52
+    clip: {fileID: 8300000, guid: 3dafcb85e6a6b0e49b4cd404ee4014a6, type: 3}
+    volume: 0.4
+    pitch: 1
+    pitchRandom: 0.14
+    shake: 0.06
+    hitStop: 0
+    zoom: 0
+    flash: 0
+    particles: 6
+    particleSpeed: 8
+    particleSize: 0.14
+    ring: 0
+  - when: 53
+    clip: {fileID: 8300000, guid: b1223a748a913054ea0d0a3f47994cc4, type: 3}
+    volume: 0.95
+    pitch: 1
+    pitchRandom: 0.05
+    shake: 0.7
+    hitStop: 40
+    zoom: 0.03
+    flash: 0
+    particles: 26
+    particleSpeed: 12
+    particleSize: 0.3
+    ring: 0
+  - when: 54
+    clip: {fileID: 8300000, guid: 387cf6441507d23438b6d82e504e5c36, type: 3}
+    volume: 0.5
+    pitch: 1
+    pitchRandom: 0
+    shake: 0.08
+    hitStop: 0
+    zoom: 0.012
+    flash: 0
+    particles: 0
+    particleSpeed: 6
+    particleSize: 0.2
+    ring: 0
+  - when: 55
+    clip: {fileID: 8300000, guid: cfdb8b78e86ef9641bd1f81579b1463a, type: 3}
+    volume: 0.35
+    pitch: 1
+    pitchRandom: 0
+    shake: 0
+    hitStop: 0
+    zoom: 0
+    flash: 0
+    particles: 0
+    particleSpeed: 6
+    particleSize: 0.2
+    ring: 0
+  - when: 56
+    clip: {fileID: 8300000, guid: 125aad8105c0a9e4491f4c51c2e7d4fc, type: 3}
+    volume: 0.95
+    pitch: 1
+    pitchRandom: 0
+    shake: 0.3
+    hitStop: 0
+    zoom: -0.05
+    flash: 0
+    particles: 20
+    particleSpeed: 8
+    particleSize: 0.34
+    ring: 7
+  - when: 57
+    clip: {fileID: 8300000, guid: c104fe1e982d5a94c8d00efc3c381999, type: 3}
+    volume: 0.95
+    pitch: 1
+    pitchRandom: 0
+    shake: 0.85
+    hitStop: 170
+    zoom: 0.07
+    flash: 0.35
+    particles: 60
+    particleSpeed: 15
+    particleSize: 0.4
+    ring: 9
+  - when: 58
+    clip: {fileID: 8300000, guid: f619604cb0b33ac40ae4af3dc24d638c, type: 3}
+    volume: 0.8
+    pitch: 1
+    pitchRandom: 0
+    shake: 0.3
+    hitStop: 90
+    zoom: 0.05
+    flash: 0.4
+    particles: 34
+    particleSpeed: 10
+    particleSize: 0.28
+    ring: 5
+  - when: 59
+    clip: {fileID: 8300000, guid: 3c84db128d9bc8d4babefdbe9d939a3c, type: 3}
+    volume: 0.5
+    pitch: 1
+    pitchRandom: 0.08
+    shake: 0.06
+    hitStop: 0
+    zoom: 0
+    flash: 0
+    particles: 6
+    particleSpeed: 6
+    particleSize: 0.2
+    ring: 1.4

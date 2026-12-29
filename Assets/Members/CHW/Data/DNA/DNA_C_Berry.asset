@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a58162101e502fd4090b62158d106597, type: 3}
+  m_Name: DNA_C_Berry
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.DnaData
+  isPlaceholder: 0
+  displayName: "\uBE44\uC7A5\uBBF8\uC5F4\uB9E4 DNA"
+  grade: 0
+  description: "\uB2E4\uB978 \uC138\uD3EC \uACC1\uC5D0\uC11C \uC774\uB3D9 \uC18D\uB3C4 +{a0.anyPercent}%"
+  icon: {fileID: 21300000, guid: ff5d0144807638c499d073021f118e77, type: 3}
+  recommended: 4
+  inGacha: 1
+  weight: 1
+  stats: []
+  abilities:
+  - {fileID: 11400000, guid: b78e175e602796946b89a8064afadfbd, type: 2}

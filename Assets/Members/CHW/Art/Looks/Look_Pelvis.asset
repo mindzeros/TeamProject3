@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f23e90040f61064f81a0f6c34a85416, type: 3}
+  m_Name: Look_Pelvis
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.CellLook
+  core: {fileID: 2800000, guid: 8b8b2d73636f6c34fac08ee98457b0f2, type: 3}
+  inner: {r: 0, g: 0.07762507, b: 0.52123994, a: 1}
+  outer: {r: 0, g: 0.28108925, b: 0.8614702, a: 1}
+  spike: {r: 0.47058824, g: 0.6509804, b: 0.9411765, a: 1}
+  spikeCount: 16
+  spikeLength: 0.34
+  spikeWidth: 0.06
+  spikeTip: 0.5

@@ -1,0 +1,249 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98fc4b413ff188a4799702daa895bcc0, type: 3}
+  m_Name: GameConfig
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.GameConfig
+  isPlaceholder: 1
+  startSize: 60
+  deathSize: 8
+  radiusScale: 0.1
+  baseMoveSpeed: 6.2
+  moveReferenceSize: 60
+  sizeSlowdown: 0.17
+  moveResponse: 7
+  growthSoftSize: 120
+  growthFalloff: 0.95
+  hatchGrowth: 3
+  biteInterval: 0.24
+  biteFlat: 4
+  biteVictimPercent: 12
+  biteAttackerPercent: 3
+  biteMaxPercent: 30
+  swallowRatio: 4.5
+  evenRatio: 1.04
+  absorbEfficiency: 0.55
+  infectBossMultiplier: 0.35
+  bumpVictim: 3.4
+  biteStagger: 0.35
+  bumpAttacker: 1.2
+  giantBitePercent: 18
+  bossBitePercent: 9
+  giantGrowth: 0.3
+  giantMaxScreen: 0.7
+  biteBossMaxPercent: 0.9
+  bossTirePercent: 3
+  bossTireFloor: 12
+  bossMinionLimit: 14
+  bulletMaxPercent: 13
+  bulletGrowth: 0.8
+  maxDamageResist: 85
+  drainHealPercent: 70
+  sizeLimitPerStage: 15
+  drainFlat: 9
+  drainOwnPercent: 10
+  drainMaxRatio: 2.6
+  drainBossMultiplier: 0.28
+  drainBossCounter: 0
+  idleGrace: 1
+  idleSpeed: 25
+  idleWorst: 2.5
+  idleWorstAfter: 4
+  splitMinSize: 32
+  splitCooldown: 0.35
+  splitForce: 17
+  baseMaxCells: 0
+  hardCellLimit: 160
+  dashMinHold: 0.1
+  dashChargeTime: 0.8
+  dashChargeSlow: 0.55
+  dashCooldown: 1.2
+  dashDistanceMin: 2.5
+  dashDistanceMax: 6.5
+  dashDistancePerRadius: 1
+  dashDuration: 0.26
+  dashAttackMin: 1.5
+  dashAttackMax: 3
+  dashJudgeBonus: 25
+  dashRamPercent: 5
+  dashBossMaxPercent: 3
+  dashBossMinPercent: 1.6
+  dashRebound: 13
+  dashKnock: 5
+  abilityBossMultiplier: 0.6
+  abilityBossMaxPercent: 0.6
+  gatherTime: 2.5
+  gatherSpeed: 13
+  gatherBeat: 0.06
+  mergeCooldown: 6
+  fieldRadius: 26
+  leaveMargin: 9
+  bossCatchUp: 0.8
+  dnaSlots: 2
+  weightC: 38
+  weightB: 36
+  weightA: 20
+  weightS: 6
+  startPulls: 5
+  startGuaranteedA: 1
+  stagesPerRun: 5
+  stageChoices: 3
+  levels:
+  - enemySize: 0
+    enemySpeed: 0
+    enemyAttack: 0
+    giants: 1
+    extra: []
+    damage: 0
+    growth: 100
+    bulletSpeed: 0
+    bossBullets: 0
+    bossSize: 0
+    bossEase: 1.5
+    bossTempo: 0
+    bossShotCost: 1
+    bossTireAfter: 40
+  - enemySize: 10
+    enemySpeed: 8
+    enemyAttack: 30
+    giants: 1
+    extra:
+    - enemy: {fileID: 11400000, guid: d2bd4030517db404cb32c3fecb43081d, type: 2}
+      from: 5
+      until: 0
+      interval: 8
+      count: 1
+      maxAlive: 2
+    damage: 65
+    growth: 88
+    bulletSpeed: 10
+    bossBullets: 10
+    bossSize: 10
+    bossEase: 0.85
+    bossTempo: 15
+    bossShotCost: 0.7
+    bossTireAfter: 50
+  - enemySize: 20
+    enemySpeed: 15
+    enemyAttack: 85
+    giants: 1
+    extra:
+    - enemy: {fileID: 11400000, guid: d2bd4030517db404cb32c3fecb43081d, type: 2}
+      from: 4
+      until: 0
+      interval: 8
+      count: 1
+      maxAlive: 2
+    - enemy: {fileID: 11400000, guid: 580534ad2ffb61d4ea7ea752334ca9dc, type: 2}
+      from: 10
+      until: 0
+      interval: 9
+      count: 1
+      maxAlive: 1
+    damage: 180
+    growth: 68
+    bulletSpeed: 18
+    bossBullets: 22
+    bossSize: 20
+    bossEase: 0.5
+    bossTempo: 34
+    bossShotCost: 0.4
+    bossTireAfter: 60
+  - enemySize: 30
+    enemySpeed: 21
+    enemyAttack: 140
+    giants: 2
+    extra:
+    - enemy: {fileID: 11400000, guid: d2bd4030517db404cb32c3fecb43081d, type: 2}
+      from: 3
+      until: 0
+      interval: 7
+      count: 1
+      maxAlive: 2
+    - enemy: {fileID: 11400000, guid: 580534ad2ffb61d4ea7ea752334ca9dc, type: 2}
+      from: 8
+      until: 0
+      interval: 8
+      count: 1
+      maxAlive: 2
+    - enemy: {fileID: 11400000, guid: 56b461616bc8da946bd050d3b86eb795, type: 2}
+      from: 22
+      until: 0
+      interval: 60
+      count: 1
+      maxAlive: 1
+    damage: 290
+    growth: 50
+    bulletSpeed: 26
+    bossBullets: 38
+    bossSize: 32
+    bossEase: 0.27
+    bossTempo: 54
+    bossShotCost: 0.2
+    bossTireAfter: 75
+  - enemySize: 42
+    enemySpeed: 28
+    enemyAttack: 200
+    giants: 2
+    extra:
+    - enemy: {fileID: 11400000, guid: d2bd4030517db404cb32c3fecb43081d, type: 2}
+      from: 2
+      until: 0
+      interval: 6
+      count: 1
+      maxAlive: 3
+    - enemy: {fileID: 11400000, guid: 580534ad2ffb61d4ea7ea752334ca9dc, type: 2}
+      from: 6
+      until: 0
+      interval: 8
+      count: 1
+      maxAlive: 2
+    - enemy: {fileID: 11400000, guid: 56b461616bc8da946bd050d3b86eb795, type: 2}
+      from: 16
+      until: 0
+      interval: 60
+      count: 1
+      maxAlive: 1
+    damage: 370
+    growth: 37
+    bulletSpeed: 34
+    bossBullets: 50
+    bossSize: 45
+    bossEase: 0.13
+    bossTempo: 80
+    bossShotCost: 0.1
+    bossTireAfter: 90
+  hardHitMaxPercent: 50
+  startNodePoints: 2
+  pointsPerStage: 1
+  firstPointXp: 75
+  xpIncreasePerPoint: 65
+  pelletSize: 1.6
+  pelletXp: 0.3
+  pickupRange: 0.7
+  spawnMargin: 2.5
+  maxEnemies: 26
+  debrisThrowSpeed: 26
+  debrisSizeDamage: 0.25
+  throwOwnPercent: 14
+  throwBossMaxPercent: 2.4
+  thrownEnemySelfDamage: 0.6
+  cameraBaseSize: 6.4
+  cameraPerRadius: 1.55
+  cameraMaxSize: 24
+  rewardPerStage: 30
+  rewardPerBoss: 20
+  rewardPerGiant: 12
+  rewardPerKill: 0.5
+  rewardForClear: 150
+  ticketCost: 40
+  ticketCostIncrease: 20
+  ticketStock: 5

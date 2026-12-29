@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c14690bc5200a6d48a51100c7626d55d, type: 3}
+  m_Name: Enemy_Giant_Mother
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.EnemyData
+  isPlaceholder: 0
+  displayName: "\uB300\uC655 \uD3EC\uC790"
+  look: {fileID: 11400000, guid: 4aba52023cf7d884f89d298e436ac147, type: 2}
+  visualScale: 1.12
+  glow: {r: 0.78431374, g: 0.9411765, b: 0.3529412, a: 1}
+  sizeRange: {x: 520, y: 680}
+  followPlayerSize: 0.95
+  playerSizeRatio: {x: 7, y: 9}
+  giant: 1
+  ramPercent: 10
+  speed: 0.2
+  ignoreSizeSlow: 1
+  sight: 30
+  flee: 0
+  chase: 1
+  keepDistance: 0
+  drift: 0
+  traits:
+  - {fileID: 11400000, guid: c8398890468ffd74abc4bb6bbc8cf9c0, type: 2}
+  xp: 90
+  pelletDrop: 46
+  ticketChance: 100
+  stats: []

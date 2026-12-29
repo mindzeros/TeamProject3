@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f23e90040f61064f81a0f6c34a85416, type: 3}
+  m_Name: Look_Prey
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.CellLook
+  core: {fileID: 2800000, guid: aed521a9ace54424c8d30958a5d05537, type: 3}
+  inner: {r: 1, g: 0.41040972, b: 0.025374353, a: 1}
+  outer: {r: 0.90661883, g: 0.444566, b: 0, a: 1}
+  spike: {r: 0.87086505, g: 0.40735886, b: 0.049135216, a: 1}
+  spikeCount: 23
+  spikeLength: 0.41340783
+  spikeWidth: 0.085
+  spikeTip: 1.2

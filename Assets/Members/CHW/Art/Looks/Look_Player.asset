@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f23e90040f61064f81a0f6c34a85416, type: 3}
+  m_Name: Look_Player
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.CellLook
+  core: {fileID: 2800000, guid: e3976f3d245941743af90d8445d72008, type: 3}
+  inner: {r: 0.42647007, g: 0.90441847, b: 0.92017615, a: 1}
+  outer: {r: 0.86365396, g: 0.45862028, b: 0.47373638, a: 1}
+  spike: {r: 0.625, g: 0.625, b: 0.625, a: 1}
+  spikeCount: 0
+  spikeLength: 0
+  spikeWidth: 0.05
+  spikeTip: 1.2

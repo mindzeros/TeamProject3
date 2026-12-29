@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c14690bc5200a6d48a51100c7626d55d, type: 3}
+  m_Name: Enemy_Spore
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.EnemyData
+  isPlaceholder: 1
+  displayName: "\uD3EC\uC790"
+  look: {fileID: 11400000, guid: 96b8fbf13d2f1ee45a73e70f3dfa41a3, type: 2}
+  visualScale: 1.2
+  glow: {r: 0.41960785, g: 0.8784314, b: 0.2901961, a: 1}
+  sizeRange: {x: 16, y: 30}
+  followPlayerSize: 0.65
+  playerSizeRatio: {x: 0.25, y: 0.6}
+  giant: 0
+  ramPercent: 8
+  speed: 0.36
+  ignoreSizeSlow: 0
+  sight: 6
+  flee: 1
+  chase: 1
+  keepDistance: 0
+  drift: 0
+  traits:
+  - {fileID: 11400000, guid: d1b014170a78a6143b4179ae25f7e0e0, type: 2}
+  xp: 11
+  pelletDrop: 4
+  ticketChance: 2
+  stats: []
