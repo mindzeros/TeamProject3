@@ -1,0 +1,241 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2af466727314204fa592266caee3a78, type: 3}
+  m_Name: Tech_Common
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.TechTreeData
+  isPlaceholder: 0
+  type: 0
+  displayName: "\uACF5\uC6A9 \uBCC0\uC774"
+  description: 
+  look: {fileID: 0}
+  color: {r: 1, g: 1, b: 1, a: 1}
+  baseStats: []
+  baseAbilities: []
+  first: []
+  nodes:
+  - id: c_judge
+    displayName: "\uC6B0\uB78C\uD55C \uBAB8"
+    description: 
+    icon: {fileID: 21300000, guid: 8d2c0a29db5d1da40a3a60dc94f637b1, type: 3}
+    only: 0
+    next: []
+    stats:
+    - stat: 4
+      mode: 1
+      value: 12
+    abilities: []
+  - id: c_bite
+    displayName: "\uAC15\uD55C \uD6A8\uC18C"
+    description: 
+    icon: {fileID: 21300000, guid: d23c485705f052345b078b26c4733cca, type: 3}
+    only: 0
+    next: []
+    stats:
+    - stat: 2
+      mode: 1
+      value: 22
+    abilities: []
+  - id: c_speed
+    displayName: "\uAE34 \uC12C\uBAA8"
+    description: 
+    icon: {fileID: 21300000, guid: dcb4eb960845e6b4f8e5d0c924f3cf1c, type: 3}
+    only: 0
+    next: []
+    stats:
+    - stat: 0
+      mode: 1
+      value: 10
+    abilities: []
+  - id: c_shell
+    displayName: "\uB450\uAEBC\uC6B4 \uAECD\uC9C8"
+    description: 
+    icon: {fileID: 21300000, guid: f0d8a58800fe7be438fdd611e2754707, type: 3}
+    only: 0
+    next: []
+    stats:
+    - stat: 3
+      mode: 0
+      value: 8
+    abilities: []
+  - id: c_heal
+    displayName: "\uBE60\uB978 \uD68C\uBCF5"
+    description: 
+    icon: {fileID: 21300000, guid: d8551eb2275c54743a4521bac8561d2d, type: 3}
+    only: 0
+    next: []
+    stats:
+    - stat: 82
+      mode: 0
+      value: 2
+    abilities: []
+  - id: c_dash
+    displayName: "\uBB35\uC9C1\uD55C \uB300\uC26C"
+    description: 
+    icon: {fileID: 21300000, guid: 4884f60efab6a5b43889ce87abffa985, type: 3}
+    only: 1
+    next: []
+    stats:
+    - stat: 70
+      mode: 1
+      value: 40
+    abilities: []
+  - id: c_cool
+    displayName: "\uAC00\uBCBC\uC6B4 \uC228"
+    description: 
+    icon: {fileID: 21300000, guid: abba684beb49ea3478bb801d8beeead4, type: 3}
+    only: 1
+    next: []
+    stats:
+    - stat: 72
+      mode: 1
+      value: -25
+    abilities: []
+  - id: c_far
+    displayName: "\uAE34 \uB3C4\uC57D"
+    description: 
+    icon: {fileID: 21300000, guid: c51a3a75ea59fd34b95e41ef8edcdf67, type: 3}
+    only: 1
+    next: []
+    stats:
+    - stat: 71
+      mode: 1
+      value: 25
+    - stat: 73
+      mode: 1
+      value: 30
+    abilities: []
+  - id: c_arm
+    displayName: "\uAD75\uC740 \uD314"
+    description: 
+    icon: {fileID: 21300000, guid: e6b4013fa0fa9744fbed0f5ab938fa2b, type: 3}
+    only: 2
+    next: []
+    stats:
+    - stat: 40
+      mode: 1
+      value: 40
+    abilities: []
+  - id: c_grab
+    displayName: "\uD070 \uC190"
+    description: 
+    icon: {fileID: 21300000, guid: 768b7039e23810f4baf812330d2aa199, type: 3}
+    only: 2
+    next: []
+    stats:
+    - stat: 41
+      mode: 1
+      value: 25
+    - stat: 42
+      mode: 0
+      value: 30
+    abilities: []
+  - id: c_more
+    displayName: "\uB369\uC5B4\uB9AC \uD558\uB098 \uB354"
+    description: "\uD55C \uBC88\uC5D0 {s0}\uAC1C \uB354 \uB358\uC9C4\uB2E4"
+    icon: {fileID: 21300000, guid: 33624bd6e18e26341970d7d16f5dcc3d, type: 3}
+    only: 2
+    next: []
+    stats:
+    - stat: 43
+      mode: 0
+      value: 1
+    abilities: []
+  - id: c_wind
+    displayName: "\uD314 \uB3CC\uB9AC\uAE30"
+    description: "\uC624\uB798 \uBD99\uC7A1\uC744\uC218\uB85D \uCD5C\uB300 {s0}% \uB354 \uC138\uAC8C \uB358\uC9C4\uB2E4"
+    icon: {fileID: 21300000, guid: d9902751341b4f746aede3a2eb1e4a7e, type: 3}
+    only: 2
+    next: []
+    stats:
+    - stat: 45
+      mode: 0
+      value: 70
+    abilities: []
+  - id: c_xp
+    displayName: "\uBE60\uB978 \uD559\uC2B5"
+    description: 
+    icon: {fileID: 21300000, guid: 7b00eff064b2f2846acf4b50a867ce55, type: 3}
+    only: 0
+    next: []
+    stats:
+    - stat: 51
+      mode: 1
+      value: 15
+    - stat: 50
+      mode: 1
+      value: 40
+    abilities: []
+  - id: c_boss
+    displayName: "\uAC70\uBB3C \uC0AC\uB0E5\uAFBC"
+    description: 
+    icon: {fileID: 21300000, guid: e01c845f78f5a39459bae24e1654b760, type: 3}
+    only: 0
+    next: []
+    stats:
+    - stat: 83
+      mode: 1
+      value: 35
+    abilities: []
+  - id: c_shot
+    displayName: "\uD3EC\uC790 \uBC1C\uC0AC"
+    description: "\uAC00\uAE4C\uC6B4 \uC801\uC5D0\uAC8C \uD3EC\uC790\uB97C \uC3DC\uB2E4"
+    icon: {fileID: 21300000, guid: 6ff055553968d8f40bd8fb053622fd77, type: 3}
+    only: 0
+    next: []
+    stats: []
+    abilities:
+    - {fileID: 11400000, guid: c40452b909665cb469931c2077c02863, type: 2}
+  - id: c_pulse
+    displayName: "\uB9E5\uB3D9"
+    description: "{a0.interval}\uCD08\uB9C8\uB2E4 \uC8FC\uBCC0 \uC801\uC744 \uAE4E\uB294\uB2E4"
+    icon: {fileID: 21300000, guid: 5fc8cd605d459d54f9ba14ca588ea6a6, type: 3}
+    only: 0
+    next: []
+    stats: []
+    abilities:
+    - {fileID: 11400000, guid: 18d92f8d3fd9c834cbb42765a74e2f0b, type: 2}
+  - id: c_moon
+    displayName: "\uC791\uC740 \uC704\uC131"
+    description: "\uB369\uC5B4\uB9AC {a0.count}\uAC1C\uAC00 \uB458\uB808\uB97C \uB3C8\uB2E4"
+    icon: {fileID: 21300000, guid: 8081278ceba29dc4cb889701e4d373b4, type: 3}
+    only: 0
+    next: []
+    stats: []
+    abilities:
+    - {fileID: 11400000, guid: 8f8dd41a9fae1634e937e3a4a14e35c6, type: 2}
+  - id: c_static
+    displayName: "\uC815\uC804\uAE30"
+    description: "\uC801\uC744 \uB05D\uC7A5\uB0B4\uBA74 \uBC88\uAC1C\uAC00 {a0.jumps}\uB9C8\uB9AC\uC5D0\uAC8C \uD284\uB2E4"
+    icon: {fileID: 21300000, guid: f517aa1b928f872409cf6d1b62352ba6, type: 3}
+    only: 0
+    next: []
+    stats: []
+    abilities:
+    - {fileID: 11400000, guid: f1f6fe46c7911284ea4f6465d5d889d0, type: 2}
+  - id: c_drop
+    displayName: "\uB099\uD558"
+    description: "{a0.interval}\uCD08\uB9C8\uB2E4 \uC801\uC758 \uBA38\uB9AC \uC704\uB85C \uB369\uC5B4\uB9AC\uAC00 \uB5A8\uC5B4\uC9C4\uB2E4"
+    icon: {fileID: 21300000, guid: a30df647e9b9fbb41afbea7b25c185ae, type: 3}
+    only: 0
+    next: []
+    stats: []
+    abilities:
+    - {fileID: 11400000, guid: 183561035a92c7d42b913098d2f955d1, type: 2}
+  - id: c_shove
+    displayName: "\uBC18\uBC1C"
+    description: "\uD06C\uAE30\uB97C \uC783\uC73C\uBA74 \uC8FC\uBCC0 \uC801\uC744 \uBC00\uCCD0 \uB0B8\uB2E4"
+    icon: {fileID: 21300000, guid: e4bb070a39889c0418c690aadf5a7706, type: 3}
+    only: 0
+    next: []
+    stats: []
+    abilities:
+    - {fileID: 11400000, guid: 677fa8a2bb0aca94bba90a77d9d7a2c4, type: 2}

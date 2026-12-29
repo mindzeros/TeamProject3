@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80c532ad6ebb52c49aa42ba9837a2f31, type: 3}
+  m_Name: Boss_02_Pelvis
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.BossData
+  isPlaceholder: 1
+  displayName: "\uAD00\uC808 \uC720\uB839"
+  look: {fileID: 11400000, guid: 4efb5594eaaef0941ac36da60393c7ac, type: 2}
+  visualScale: 1.12
+  glow: {r: 0.23921569, g: 0.48235294, b: 1, a: 1}
+  bulletColor: {r: 0.3529412, g: 0.627451, b: 1, a: 1}
+  size: 300
+  playerSizeRatio: 1.7
+  bodyCount: 1
+  sizeCostPerBullet: 0.08
+  minPercentFromBullets: 35
+  phases:
+  - startsAtPercent: 100
+    patterns:
+    - {fileID: 11400000, guid: e9f5535d7b1c14447b9232fda044ba37, type: 2}
+    - {fileID: 11400000, guid: 0de45ec56a30e824592b21badcf2f7c8, type: 2}
+    restTime: 1.1
+    speed: 0.4
+  - startsAtPercent: 55
+    patterns:
+    - {fileID: 11400000, guid: 680eb9b4ce192c542b6780e1884d63c0, type: 2}
+    - {fileID: 11400000, guid: 25df30400fad2b346a59e7966099149c, type: 2}
+    restTime: 0.7
+    speed: 0.5
+  xp: 80
+  pelletDrop: 40
+  stats: []

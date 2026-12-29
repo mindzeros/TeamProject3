@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0af6b97e78b80d45a4c3a038dd62e4c, type: 3}
+  m_Name: Meta_Luck
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.MetaUpgradeData
+  isPlaceholder: 0
+  id: Luck
+  displayName: "\uC815\uBC00 \uBD84\uC11D"
+  icon: {fileID: 21300000, guid: 716b893701506314388f3643fb98cc23, type: 3}
+  place: {x: 2, y: 3}
+  requires:
+  - {fileID: 11400000, guid: e9c9432a13de84941b580a81e3238743, type: 2}
+  color: {r: 0.9490196, g: 0.654902, b: 0.105882354, a: 1}
+  maxLevel: 3
+  firstCost: 100
+  costIncrease: 70
+  stats:
+  - stat: 63
+    mode: 1
+    value: 10

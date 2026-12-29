@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a58162101e502fd4090b62158d106597, type: 3}
+  m_Name: DNA_S_Titan
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.DnaData
+  isPlaceholder: 0
+  displayName: "\uD0C0\uC774\uD0C4"
+  grade: 3
+  description: "\uD310\uC815 \uD06C\uAE30 +{s0}%, \uAC70\uBB3C \uD53C\uD574 +{s2}%, \uC0BC\uD0A4\uB294 \uCC28\uC774 -{s1}%"
+  icon: {fileID: 21300000, guid: 3a43212a82f7f684ab54ff59a2ade20e, type: 3}
+  recommended: 1
+  inGacha: 1
+  weight: 1
+  stats:
+  - stat: 4
+    mode: 1
+    value: 60
+  - stat: 85
+    mode: 1
+    value: -70
+  - stat: 83
+    mode: 1
+    value: 100
+  abilities: []

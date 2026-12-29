@@ -1,0 +1,375 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2af466727314204fa592266caee3a78, type: 3}
+  m_Name: Tech_Red
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.TechTreeData
+  isPlaceholder: 1
+  type: 2
+  displayName: "\uC801\uD608\uAD6C"
+  description: "\uB369\uC5B4\uB9AC\uC640 \uC801\uC744 \uBD99\uC7A1\uC544 \uB358\uC9C4\uB2E4"
+  look: {fileID: 11400000, guid: fef01b45f44e7e14e98bdb70f95b685b, type: 2}
+  color: {r: 1, g: 0.3529412, b: 0.27450982, a: 1}
+  baseStats:
+  - stat: 40
+    mode: 0
+    value: 18
+  baseAbilities: []
+  first:
+  - arm
+  - grip
+  nodes:
+  - id: arm
+    displayName: "\uAC15\uACAC"
+    description: 
+    icon: {fileID: 21300000, guid: 33624bd6e18e26341970d7d16f5dcc3d, type: 3}
+    only: 0
+    next:
+    - reach
+    - hands
+    - both
+    stats:
+    - stat: 40
+      mode: 1
+      value: 25
+    - stat: 41
+      mode: 1
+      value: 15
+    abilities: []
+  - id: reach
+    displayName: "\uAE34 \uD314"
+    description: 
+    icon: {fileID: 21300000, guid: c3790c8aebdab3d45b14279e989b7f43, type: 3}
+    only: 0
+    next:
+    - pierce
+    - blood
+    stats:
+    - stat: 41
+      mode: 1
+      value: 40
+    - stat: 40
+      mode: 1
+      value: 10
+    abilities: []
+  - id: hands
+    displayName: "\uBE60\uB978 \uC190"
+    description: "\uB358\uC9C0\uBA74 {a0.seconds}\uCD08\uAC04 \uC774\uB3D9 \uC18D\uB3C4 +{a0.percent}%"
+    icon: {fileID: 21300000, guid: c51a3a75ea59fd34b95e41ef8edcdf67, type: 3}
+    only: 0
+    next:
+    - blood
+    - copy
+    stats:
+    - stat: 41
+      mode: 1
+      value: 15
+    abilities:
+    - {fileID: 11400000, guid: f1addfa45a67665438eb3d66ad46a2f6, type: 2}
+  - id: both
+    displayName: "\uB450 \uC190 \uB358\uC9C0\uAE30"
+    description: "\uD55C \uBC88\uC5D0 {s0}\uAC1C \uB354 \uB358\uC9C4\uB2E4"
+    icon: {fileID: 21300000, guid: eccf2a1e55c404d43af8725b775a6f44, type: 3}
+    only: 0
+    next:
+    - pierce
+    - auto
+    stats:
+    - stat: 43
+      mode: 0
+      value: 1
+    abilities: []
+  - id: pierce
+    displayName: "\uAFF0\uB6AB\uAE30"
+    description: "\uB358\uC9C4 \uAC83\uC774 \uC801\uC744 {s0}\uB9C8\uB9AC \uB354 \uAFF0\uB6AB\uB294\uB2E4"
+    icon: {fileID: 21300000, guid: e01c845f78f5a39459bae24e1654b760, type: 3}
+    only: 0
+    next:
+    - cata
+    - fan2
+    stats:
+    - stat: 44
+      mode: 0
+      value: 2
+    abilities: []
+  - id: blood
+    displayName: "\uD130\uC9C0\uB294 \uD608\uAD6C"
+    description: "\uB358\uC9C4 \uAC83\uC774 \uB9DE\uC73C\uBA74 \uD3ED\uBC1C\uD55C\uB2E4"
+    icon: {fileID: 21300000, guid: 98602489924a94a40924bd1ce4d4d461, type: 3}
+    only: 0
+    next:
+    - cata
+    - attract
+    stats: []
+    abilities:
+    - {fileID: 11400000, guid: 741a1962778dd41468f5c970ed09d256, type: 2}
+  - id: auto
+    displayName: "\uC800\uC808\uB85C \uB358\uC9C0\uAE30"
+    description: "{a0.interval}\uCD08\uB9C8\uB2E4 \uC800\uC808\uB85C \uB369\uC5B4\uB9AC\uB97C \uB358\uC9C4\uB2E4"
+    icon: {fileID: 21300000, guid: 33624bd6e18e26341970d7d16f5dcc3d, type: 3}
+    only: 0
+    next:
+    - fan2
+    - attract
+    stats: []
+    abilities:
+    - {fileID: 11400000, guid: 71554d3921af15e43a8a840d22060579, type: 2}
+  - id: copy
+    displayName: "\uB369\uC5B4\uB9AC \uBCF5\uC0AC"
+    description: "\uBD80\uB52A\uD788\uBA74 {a0.chance}% \uD655\uB960\uB85C \uC8FD\uC740 \uC138\uD3EC\uB97C \uBCF5\uC81C\uD55C\uB2E4"
+    icon: {fileID: 21300000, guid: eccf2a1e55c404d43af8725b775a6f44, type: 3}
+    only: 0
+    next:
+    - cata
+    - attract
+    stats: []
+    abilities:
+    - {fileID: 11400000, guid: de2f1702852b70847819b1bb64202cfa, type: 2}
+  - id: cata
+    displayName: "\uD22C\uC11D\uAE30"
+    description: 
+    icon: {fileID: 21300000, guid: 33624bd6e18e26341970d7d16f5dcc3d, type: 3}
+    only: 0
+    next:
+    - meteor
+    - gatling
+    stats:
+    - stat: 40
+      mode: 1
+      value: 60
+    abilities: []
+  - id: fan2
+    displayName: "\uBD80\uCC44 \uB358\uC9C0\uAE30"
+    description: "\uD55C \uBC88\uC5D0 {s0}\uAC1C \uB354 \uB358\uC9C4\uB2E4"
+    icon: {fileID: 21300000, guid: df181989771732743b1eba29f3cfbcd2, type: 3}
+    only: 0
+    next:
+    - meteor
+    - gatling
+    stats:
+    - stat: 43
+      mode: 0
+      value: 2
+    abilities: []
+  - id: attract
+    displayName: "\uC778\uB825"
+    description: "\uB369\uC5B4\uB9AC\uC640 \uBA39\uC774\uAC00 \uB04C\uB824\uC628\uB2E4"
+    icon: {fileID: 21300000, guid: 136ac5d274a51ac44804ef27055106d6, type: 3}
+    only: 0
+    next:
+    - meteor
+    - gatling
+    stats:
+    - stat: 41
+      mode: 1
+      value: 20
+    abilities:
+    - {fileID: 11400000, guid: d7a5be01f39ae4943bd0225ec1094dbc, type: 2}
+  - id: meteor
+    displayName: "\uC6B4\uC11D \uD22C\uD558"
+    description: "{a0.interval}\uCD08\uB9C8\uB2E4 \uC801\uC758 \uBA38\uB9AC \uC704\uB85C \uB369\uC5B4\uB9AC\uAC00 \uC3DF\uC544\uC9C4\uB2E4"
+    icon: {fileID: 21300000, guid: a30df647e9b9fbb41afbea7b25c185ae, type: 3}
+    only: 0
+    next: []
+    stats: []
+    abilities:
+    - {fileID: 11400000, guid: b5173e3413ab50b458d167d6118214c5, type: 2}
+  - id: gatling
+    displayName: "\uC5F0\uBC1C \uD22C\uC11D\uAE30"
+    description: "\uB369\uC5B4\uB9AC\uB97C \uC26C\uC9C0 \uC54A\uACE0 \uB358\uC9C4\uB2E4. \uD55C \uBC88\uC5D0 {s0}\uAC1C \uB354"
+    icon: {fileID: 21300000, guid: 33624bd6e18e26341970d7d16f5dcc3d, type: 3}
+    only: 0
+    next: []
+    stats:
+    - stat: 43
+      mode: 0
+      value: 1
+    abilities:
+    - {fileID: 11400000, guid: 8d0e940ebe79e3744a5742426073a431, type: 2}
+  - id: grip
+    displayName: "\uC545\uB825"
+    description: 
+    icon: {fileID: 21300000, guid: e6b4013fa0fa9744fbed0f5ab938fa2b, type: 3}
+    only: 0
+    next:
+    - lift
+    - wind
+    - swing
+    stats:
+    - stat: 42
+      mode: 0
+      value: 30
+    - stat: 40
+      mode: 1
+      value: 15
+    abilities: []
+  - id: lift
+    displayName: "\uBC88\uCA4D \uB4E4\uAE30"
+    description: 
+    icon: {fileID: 21300000, guid: 768b7039e23810f4baf812330d2aa199, type: 3}
+    only: 0
+    next:
+    - bounce
+    - guard
+    stats:
+    - stat: 42
+      mode: 0
+      value: 50
+    - stat: 40
+      mode: 1
+      value: 15
+    abilities: []
+  - id: wind
+    displayName: "\uD798 \uBAA8\uC73C\uAE30"
+    description: "\uC624\uB798 \uBD99\uC7A1\uC744\uC218\uB85D \uCD5C\uB300 {s0}% \uB354 \uC138\uAC8C \uB358\uC9C4\uB2E4"
+    icon: {fileID: 21300000, guid: d9902751341b4f746aede3a2eb1e4a7e, type: 3}
+    only: 0
+    next:
+    - bounce
+    - back
+    stats:
+    - stat: 45
+      mode: 0
+      value: 120
+    abilities: []
+  - id: swing
+    displayName: "\uD718\uB450\uB974\uAE30"
+    description: "\uBD99\uC7A1\uC740 \uAC83\uC744 \uD718\uB458\uB7EC \uC801\uC744 \uB54C\uB9B0\uB2E4"
+    icon: {fileID: 21300000, guid: e4bb070a39889c0418c690aadf5a7706, type: 3}
+    only: 0
+    next:
+    - back
+    - guard
+    - clot
+    stats: []
+    abilities:
+    - {fileID: 11400000, guid: 5411e5c69bf810648a3792740a7c5cdb, type: 2}
+  - id: bounce
+    displayName: "\uD295\uAE30\uB294 \uB369\uC5B4\uB9AC"
+    description: "\uB358\uC9C4 \uB369\uC5B4\uB9AC\uAC00 \uB2E4\uB978 \uC801\uC5D0\uAC8C {s0}\uBC88 \uD295\uAE34\uB2E4"
+    icon: {fileID: 21300000, guid: 1deb7b1a09cbc444fb54d2894c093f61, type: 3}
+    only: 0
+    next:
+    - wreck
+    - splinter
+    stats:
+    - stat: 46
+      mode: 0
+      value: 2
+    abilities: []
+  - id: back
+    displayName: "\uBD80\uBA54\uB791"
+    description: "\uB358\uC9C4 \uB369\uC5B4\uB9AC\uAC00 \uB418\uB3CC\uC544\uC624\uBA70 \uD55C \uBC88 \uB354 \uB54C\uB9B0\uB2E4"
+    icon: {fileID: 21300000, guid: 483e4d473165aef4f8275aadfcd78139, type: 3}
+    only: 0
+    next:
+    - splinter
+    - juggle
+    stats:
+    - stat: 47
+      mode: 0
+      value: 1
+    abilities: []
+  - id: guard
+    displayName: "\uACE0\uAE30 \uBC29\uD328"
+    description: "\uBD99\uC7A1\uC740 \uAC83\uC774 \uD0C4\uC744 \uB9C9\uB294\uB2E4"
+    icon: {fileID: 21300000, guid: f0d8a58800fe7be438fdd611e2754707, type: 3}
+    only: 0
+    next:
+    - wreck
+    - juggle
+    stats:
+    - stat: 3
+      mode: 0
+      value: 12
+    abilities:
+    - {fileID: 11400000, guid: 2e723850eaf61804683c0f7bdc9560e7, type: 2}
+  - id: clot
+    displayName: "\uD608\uC804"
+    description: "\uB358\uC9C4 \uAC83\uC774 \uB9DE\uC73C\uBA74 \uC8FC\uBCC0 \uC801\uC774 {a0.slowSeconds}\uCD08\uAC04 \uB290\uB824\uC9C4\uB2E4"
+    icon: {fileID: 21300000, guid: 54b0eea66f3ba8144b322a279bdf1c2c, type: 3}
+    only: 0
+    next:
+    - wreck
+    - juggle
+    stats:
+    - stat: 40
+      mode: 1
+      value: 15
+    abilities:
+    - {fileID: 11400000, guid: ced06d5d7646e534fb4e58cce6e70fe7, type: 2}
+  - id: wreck
+    displayName: "\uCCA0\uAC70\uBC18"
+    description: 
+    icon: {fileID: 21300000, guid: 98602489924a94a40924bd1ce4d4d461, type: 3}
+    only: 0
+    next:
+    - giant
+    - storm
+    stats:
+    - stat: 40
+      mode: 1
+      value: 50
+    - stat: 42
+      mode: 0
+      value: 60
+    abilities: []
+  - id: splinter
+    displayName: "\uD30C\uD3B8"
+    description: "\uB358\uC9C4 \uAC83\uC774 \uB9DE\uC73C\uBA74 \uD30C\uD3B8 {a0.count}\uAC1C\uAC00 \uD284\uB2E4"
+    icon: {fileID: 21300000, guid: 6ff055553968d8f40bd8fb053622fd77, type: 3}
+    only: 0
+    next:
+    - giant
+    - storm
+    stats: []
+    abilities:
+    - {fileID: 11400000, guid: 2a9a60ecf5a342347946514436808eef, type: 2}
+  - id: juggle
+    displayName: "\uC800\uAE00\uB9C1"
+    description: "\uB369\uC5B4\uB9AC {a0.count}\uAC1C\uAC00 \uB458\uB808\uB97C \uB3C8\uB2E4"
+    icon: {fileID: 21300000, guid: 8081278ceba29dc4cb889701e4d373b4, type: 3}
+    only: 0
+    next:
+    - giant
+    - storm
+    stats: []
+    abilities:
+    - {fileID: 11400000, guid: 889663b4349554b4a94e7842bb711530, type: 2}
+  - id: giant
+    displayName: "\uAC70\uC778 \uBA54\uCE58\uAE30"
+    description: "\uAC70\uB300 \uC801\uB3C4 \uBD99\uC7A1\uC544 \uB0B4\uB9AC\uAF42\uB294\uB2E4"
+    icon: {fileID: 21300000, guid: 768b7039e23810f4baf812330d2aa199, type: 3}
+    only: 0
+    next: []
+    stats:
+    - stat: 48
+      mode: 0
+      value: 1
+    - stat: 40
+      mode: 1
+      value: 70
+    - stat: 41
+      mode: 1
+      value: 25
+    abilities: []
+  - id: storm
+    displayName: "\uB369\uC5B4\uB9AC \uD3ED\uD48D"
+    description: "{a0.interval}\uCD08\uB9C8\uB2E4 \uB369\uC5B4\uB9AC {a0.ring}\uAC1C\uB97C \uC0AC\uBC29\uC73C\uB85C \uB358\uC9C4\uB2E4"
+    icon: {fileID: 21300000, guid: f7a38d352ea5a3847b5eb34dd96a3254, type: 3}
+    only: 0
+    next: []
+    stats:
+    - stat: 40
+      mode: 1
+      value: 25
+    abilities:
+    - {fileID: 11400000, guid: b4d2c935be1635c43bd4fc8defcc96eb, type: 2}

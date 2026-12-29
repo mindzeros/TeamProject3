@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c14690bc5200a6d48a51100c7626d55d, type: 3}
+  m_Name: Enemy_Inhaler
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.EnemyData
+  isPlaceholder: 0
+  displayName: "\uD761\uAE30\uADE0"
+  look: {fileID: 11400000, guid: b3cbdc4135b1a74458c1bef49f21509e, type: 2}
+  visualScale: 1.2
+  glow: {r: 0.43529412, g: 0.8784314, b: 0.84705883, a: 1}
+  sizeRange: {x: 60, y: 100}
+  followPlayerSize: 0.85
+  playerSizeRatio: {x: 1.15, y: 1.6}
+  giant: 0
+  ramPercent: 8
+  speed: 0.3
+  ignoreSizeSlow: 0
+  sight: 9
+  flee: 0
+  chase: 1
+  keepDistance: 0
+  drift: 0
+  traits:
+  - {fileID: 11400000, guid: 316994be1f1ed0940801e57e37a9e61f, type: 2}
+  xp: 28
+  pelletDrop: 11
+  ticketChance: 9
+  stats: []
