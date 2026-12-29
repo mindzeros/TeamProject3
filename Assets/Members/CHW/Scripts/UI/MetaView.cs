@@ -16,7 +16,7 @@ namespace CellGame
         [SerializeField] Button closeButton;
 
         [Header("연구 노드")]
-        [Tooltip("왼쪽 위가 기준점이다")] [SerializeField] RectTransform nodeRoot;
+        [Tooltip("아래 중앙에서 위로 성장한다")] [SerializeField] RectTransform nodeRoot;
         [SerializeField] RectTransform lineRoot;
         [SerializeField] ResearchNode nodePrefab;
         [SerializeField] Image linePrefab;
@@ -31,11 +31,16 @@ namespace CellGame
         [Tooltip("사 둔 뽑기권 한 장")] [SerializeField] Image ticketPrefab;
         [SerializeField] RectTransform ticketIcon;
 
-        class Link { public MetaUpgradeData from, to; public Image[] parts; public Vector2[] points; }
+        class Link { public MetaUpgradeData from, to; public Image line; public Vector2 delta; }
 
         readonly Dictionary<MetaUpgradeData, ResearchNode> _nodes = new Dictionary<MetaUpgradeData, ResearchNode>();
         readonly List<Link> _links = new List<Link>();
         readonly List<Image> _tickets = new List<Image>();
+
+        ScrollRect _scroll;
+        float _middle;
+        float _step;
+        float RowHeight => Mathf.Max(74f, cell.y);
 
         public event Action Closed;
 
@@ -52,12 +57,15 @@ namespace CellGame
 
         protected override void OnShow()
         {
-            if (_nodes.Count == 0) Build();
+            if (_scroll == null) Build();
+            _scroll.StopMovement();
+            _scroll.content.anchoredPosition = Vector2.zero;
             Refresh();
         }
 
         void Build()
         {
+            BuildViewport();
             foreach (var data in Flow.Database.metaUpgrades)
             {
                 if (data == null) continue;
@@ -72,30 +80,65 @@ namespace CellGame
             }
         }
 
-        Vector2 At(MetaUpgradeData data) => new Vector2(Mathf.Round(data.place.x * cell.x), -Mathf.Round(data.place.y * cell.y));
+        void BuildViewport()
+        {
+            float left = 0, right = 0, depth = 0;
+            foreach (var data in Flow.Database.metaUpgrades)
+            {
+                if (data == null) continue;
+                left = Mathf.Min(left, data.place.y);
+                right = Mathf.Max(right, data.place.y);
+                depth = Mathf.Max(depth, data.place.x);
+            }
 
-        /// <summary>앞 노드에서 뒤 노드로 가로, 세로, 가로로 꺾이는 줄.</summary>
+            var view = new GameObject("연구 영역", typeof(RectTransform), typeof(Image), typeof(RectMask2D))
+                .GetComponent<RectTransform>();
+            view.SetParent(nodeRoot.parent, false);
+            view.anchorMin = Vector2.zero;
+            view.anchorMax = Vector2.one;
+            view.offsetMin = new Vector2(12, 14);
+            view.offsetMax = new Vector2(-148, -36);
+            view.GetComponent<Image>().color = Color.clear;
+
+            _middle = (left + right) * 0.5f;
+            _step = Mathf.Min(cell.x, (view.rect.width - 60f) / Mathf.Max(1, right - left));
+            var content = new GameObject("연구 계통도", typeof(RectTransform)).GetComponent<RectTransform>();
+            content.SetParent(view, false);
+            content.anchorMin = Vector2.zero;
+            content.anchorMax = Vector2.right;
+            content.pivot = new Vector2(0.5f, 0);
+            content.sizeDelta = new Vector2(0, 64 + depth * RowHeight);
+            foreach (var root in new[] { lineRoot, nodeRoot })
+            {
+                root.SetParent(content, false);
+                root.anchorMin = root.anchorMax = new Vector2(0.5f, 0);
+                root.anchoredPosition = new Vector2(0, 30);
+            }
+            core.anchoredPosition = Vector2.zero;
+            _scroll = view.gameObject.AddComponent<ScrollRect>();
+            _scroll.content = content;
+            _scroll.viewport = view;
+            _scroll.horizontal = false;
+            _scroll.movementType = ScrollRect.MovementType.Clamped;
+            _scroll.scrollSensitivity = 28;
+        }
+
+        // 데이터의 열은 연구 단계, 행은 좌우 가지로 쓴다.
+        Vector2 At(MetaUpgradeData data) => new Vector2(
+            Mathf.Round((data.place.y - _middle) * _step), Mathf.Round(data.place.x * RowHeight));
+
         void Connect(MetaUpgradeData from, MetaUpgradeData to)
         {
-            Vector2 a = from != null ? At(from) : core.anchoredPosition, b = At(to);
-            float middle = Mathf.Round(b.x - cell.x * 0.5f);
-            var link = new Link
-            {
-                from = from, to = to, parts = new Image[3],
-                points = new[] { a + new Vector2(discRadius, 0f), new Vector2(middle, a.y), new Vector2(middle, b.y), b - new Vector2(discRadius, 0f) },
-            };
-            for (int i = 0; i < 3; i++)
-            {
-                link.parts[i] = Instantiate(linePrefab, lineRoot);
-                var r = link.parts[i].rectTransform;
-                Vector2 p = link.points[i], q = link.points[i + 1], diff = q - p;
-                r.anchorMin = r.anchorMax = new Vector2(0f, 1f);
-                r.pivot = new Vector2(0f, 0.5f);
-                r.anchoredPosition = p;
-                r.sizeDelta = new Vector2(diff.magnitude + (i == 1 ? 0f : 1f), 2f);
-                r.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(diff.y, diff.x) * Mathf.Rad2Deg);
-            }
-            _links.Add(link);
+            Vector2 a = from != null ? At(from) : core.anchoredPosition;
+            Vector2 diff = At(to) - a;
+            var line = Instantiate(linePrefab, lineRoot);
+            line.raycastTarget = false;
+            var r = line.rectTransform;
+            r.anchorMin = r.anchorMax = new Vector2(0, 1);
+            r.pivot = new Vector2(0, 0.5f);
+            r.anchoredPosition = a + diff.normalized * discRadius;
+            r.localRotation = Quaternion.Euler(0, 0, Mathf.Atan2(diff.y, diff.x) * Mathf.Rad2Deg);
+            _links.Add(new Link { from = from, to = to, line = line, delta = diff });
         }
 
         void Refresh()
@@ -108,11 +151,14 @@ namespace CellGame
             foreach (var link in _links)
             {
                 bool open = IsOpen(link);
-                foreach (var part in link.parts)
-                {
-                    part.color = open ? Palette.Blood : Palette.PaperDark;
-                    if (open) part.transform.SetAsLastSibling();
-                }
+                // 가격이 없는 노드는 단계 점 바로 아래까지 선을 잇는다.
+                bool price = save.IsOpen(link.to) && save.LevelOf(link.to) < link.to.maxLevel;
+                Vector2 dir = link.delta.normalized;
+                float inset = Mathf.Min((price ? 38f : 26f) / Mathf.Max(0.01f, dir.y),
+                    18f / Mathf.Max(0.01f, Mathf.Abs(dir.x)));
+                link.line.rectTransform.sizeDelta = new Vector2(Mathf.Max(0, link.delta.magnitude - discRadius - inset), 2);
+                link.line.color = open ? UiPalette.Blood : UiPalette.PaperDark;
+                if (open) link.line.transform.SetAsLastSibling();
             }
 
             var config = Flow.Database.config;
@@ -120,12 +166,12 @@ namespace CellGame
             for (int i = 0; i < _tickets.Count; i++)
             {
                 _tickets[i].gameObject.SetActive(i < config.ticketStock || i < save.tickets);
-                _tickets[i].color = i < save.tickets ? Palette.Amber : Palette.Tissue;
+                _tickets[i].color = i < save.tickets ? UiPalette.Gold : UiPalette.Tissue;
             }
             bool full = save.tickets >= config.ticketStock, can = save.CanBuyTicket(config);
             ticketCost.text = full ? "가득" : config.TicketCostAt(save.tickets).ToString();
-            ticketCost.color = can ? Palette.Paper : Palette.PaperDark;
-            ticketButton.image.color = can ? Palette.Blood : Palette.PaperShade;
+            ticketCost.color = can ? UiPalette.Ink : UiPalette.ActionMutedText;
+            ticketButton.image.color = can ? UiPalette.ActionReady : UiPalette.PaperShade;
         }
 
         bool IsOpen(Link link) => link.from == null || Flow.Save.LevelOf(link.from) > 0;
@@ -149,13 +195,10 @@ namespace CellGame
         /// <summary>처음 연구한 노드에서 다음 노드로 줄이 뻗어 나간다.</summary>
         void Grow(Link link)
         {
-            for (int i = 0; i < link.parts.Length; i++)
-            {
-                var t = link.parts[i].rectTransform;
-                t.DOKill();
-                t.localScale = new Vector3(0f, 1f, 1f);
-                t.DOScaleX(1f, 0.12f).SetEase(Ease.Linear).SetDelay(i * 0.12f).SetUpdate(true);
-            }
+            var t = link.line.rectTransform;
+            t.DOKill();
+            t.localScale = new Vector3(0f, 1f, 1f);
+            t.DOScaleX(1f, 0.36f).SetEase(Ease.Linear).SetUpdate(true);
             DOVirtual.DelayedCall(0.36f, () => Feel.Instance.Ui(FeelEvent.UiHover, 1.3f)).SetLink(gameObject);
         }
 

@@ -26,6 +26,57 @@ namespace CellGame
             button.onClick.AddListener(() => onClick(tech));
         }
 
-        public void SetSelected(bool on) => paper.color = on ? Palette.Amber : Palette.Paper;
+        public void SetSelected(bool on)
+        {
+            paper.color = on ? UiPalette.Wine : UiPalette.Paper;
+            nameText.color = icon.color = on ? UiPalette.Paper : UiPalette.Ink;
+            if (_stripe != null) _stripe.color = on ? UiPalette.Gold : _stripeColor;
+        }
+
+        Image _stripe;
+        Color _stripeColor;
+
+        public void BindFilter(string label, CellLook look, Action select, DnaGrade? grade = null)
+        {
+            icon.gameObject.SetActive(false);
+            portrait.gameObject.SetActive(look != null);
+            if (look != null)
+            {
+                portrait.Show(look);
+                portrait.rectTransform.sizeDelta = Vector2.one * 20f;
+            }
+            nameText.text = label;
+            nameText.alignment = TextAnchor.MiddleCenter;
+            float inset = look != null ? 24f : 0f;
+            var rect = nameText.rectTransform;
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = new Vector2(inset, 1f);
+            rect.offsetMax = new Vector2(0f, 1f);
+            if (grade.HasValue)
+            {
+                var stripe = new GameObject("등급 색", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+                stripe.raycastTarget = false;
+                _stripe = stripe;
+                stripe.color = _stripeColor = UiPalette.Grade(grade.Value);
+                stripe.rectTransform.SetParent(paper.transform, false);
+                stripe.rectTransform.anchorMin = stripe.rectTransform.anchorMax = new Vector2(0f, 0.5f);
+                stripe.rectTransform.sizeDelta = new Vector2(5f, 15f);
+                stripe.rectTransform.anchoredPosition = new Vector2(8f, 1f);
+            }
+            button.onClick.RemoveAllListeners();
+            button.onClick.AddListener(() => select());
+        }
+
+        public void BindBranch(TechNode root, Action select)
+        {
+            portrait.gameObject.SetActive(false);
+            icon.gameObject.SetActive(true);
+            icon.sprite = root.icon;
+            nameText.text = root.displayName + " 트리";
+            nameText.rectTransform.sizeDelta = new Vector2(100f, 16f);
+            button.onClick.RemoveAllListeners();
+            button.onClick.AddListener(() => select());
+        }
     }
 }

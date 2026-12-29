@@ -39,12 +39,13 @@ namespace CellGame
             _calling = calling;
             if (button != null) button.interactable = onClick != null;
             filled.SetActive(data != null);
-            paper.color = selected ? Palette.Amber : data != null ? Palette.Paper : Palette.PaperShade;
+            paper.color = selected ? UiPalette.Gold : data != null ? UiPalette.Paper : UiPalette.PaperShade;
             if (data == null) return;
 
-            Color c = Palette.Grade(data.grade);
+            Color c = UiPalette.Grade(data.grade);
             gradeStrip.color = c;
             gradeText.text = data.grade.ToString();
+            gradeText.color = data.grade >= DnaGrade.A ? UiPalette.Paper : UiPalette.Ink;
             nameText.text = data.displayName;
             effectText.text = StatText.Describe(data.description, data.stats, data.abilities);
             icon.enabled = data.icon != null;
@@ -61,7 +62,7 @@ namespace CellGame
 
         void Update()
         {
-            if (_calling) paper.color = Mathf.Repeat(Time.unscaledTime * 3f, 1f) < 0.5f ? Palette.Amber : Palette.Paper;
+            if (_calling) paper.color = Mathf.Repeat(Time.unscaledTime * 3f, 1f) < 0.5f ? UiPalette.Gold : UiPalette.Paper;
         }
     }
 }

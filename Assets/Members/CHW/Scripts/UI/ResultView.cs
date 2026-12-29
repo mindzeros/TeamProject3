@@ -40,7 +40,7 @@ namespace CellGame
         protected override void OnShow()
         {
             stampText.text = _cleared ? "정복" : "사망";
-            stampText.color = stampRing.color = _cleared ? Palette.Teal : Palette.Blood;
+            stampText.color = stampRing.color = _cleared ? UiPalette.Wine : UiPalette.Blood;
 
             rewardText.text = "0";
             DOVirtual.Int(0, _reward, 0.9f, v => rewardText.text = v.ToString()).SetDelay(0.5f).SetEase(Ease.OutCubic).SetUpdate(true);

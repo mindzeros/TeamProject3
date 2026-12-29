@@ -49,9 +49,10 @@ namespace CellGame
         {
             Bind(tech, node, can, onClick);
             icon.sprite = node.icon;
-            disc.color = tech.color;
+            disc.color = can ? tech.color : UiPalette.ActionMuted;
             nameText.text = node.displayName;
-            effectText.text = StatText.Describe(node.description, node.stats, node.abilities);
+            effectText.text = StatText.Describe(node.description, node.stats, node.abilities,
+                can ? UiPalette.Blood : Color.Lerp(UiPalette.Ink, UiPalette.Tissue, 0.4f));
             ShowDna(null);
         }
 
@@ -63,7 +64,10 @@ namespace CellGame
             _onClick = onClick;
             portrait.gameObject.SetActive(node == null);
             disc.gameObject.SetActive(node != null);
-            paper.color = can ? Palette.Paper : Palette.PaperShade;
+            paper.color = can ? UiPalette.Paper : UiPalette.ActionMuted;
+            nameText.color = can ? UiPalette.Ink : UiPalette.Tissue;
+            effectText.color = can ? UiPalette.InkSoft : UiPalette.Tissue;
+            icon.color = can ? UiPalette.Ink : UiPalette.Tissue;
         }
 
         void ShowDna(List<DnaData> list)
@@ -75,7 +79,7 @@ namespace CellGame
                 _dna[i].gameObject.SetActive(i < count);
                 if (i >= count) continue;
                 _dna[i].sprite = list[i].icon;
-                _dna[i].color = Palette.Grade(list[i].grade);
+                _dna[i].color = list[i].grade == DnaGrade.C ? UiPalette.InkSoft : UiPalette.Grade(list[i].grade);
             }
         }
 
@@ -105,7 +109,7 @@ namespace CellGame
         {
             transform.DOKill();
             Group.blocksRaycasts = false;
-            paper.color = Palette.Amber;
+            paper.color = UiPalette.Gold;
             transform.DOLocalRotate(new Vector3(0f, 450f, 0f), 0.46f, RotateMode.FastBeyond360).SetEase(Ease.InCubic).SetUpdate(true);
         }
 

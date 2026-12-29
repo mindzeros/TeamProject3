@@ -96,12 +96,12 @@ namespace CellGame
 
             bool can = Run.tickets > 0;
             rollCount.text = Run.tickets.ToString();
-            rollButton.image.color = can ? Palette.Blood : Palette.PaperShade;
-            foreach (var g in rollInk) g.color = can ? Palette.Paper : Palette.PaperDark;
+            rollButton.image.color = can ? UiPalette.ActionReady : UiPalette.ActionMuted;
+            foreach (var g in rollInk) g.color = can ? UiPalette.Ink : UiPalette.ActionMutedText;
 
             bool auto = CellWorld.Instance.Player.CanAutoEquip;
-            autoButton.image.color = auto ? Palette.Amber : Palette.PaperShade;
-            autoText.color = auto ? Palette.Ink : Palette.PaperDark;
+            autoButton.image.color = auto ? UiPalette.ActionReady : UiPalette.ActionMuted;
+            autoText.color = auto ? UiPalette.Ink : UiPalette.ActionMutedText;
         }
 
         void ClickStorage(DnaCard card)

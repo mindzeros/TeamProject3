@@ -31,6 +31,35 @@ namespace CellGame
 
         public static Color WithAlpha(this Color c, float a) => new Color(c.r, c.g, c.b, a);
 
-        static Color Hex(int rgb) => new Color32((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb, 255);
+        internal static Color Hex(int rgb) => new Color32((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb, 255);
+    }
+
+    // 전투 이펙트와 분리한 실험 노트 UI 색상.
+    public static class UiPalette
+    {
+        public static readonly Color Ink = Palette.Hex(0x7C0902);
+        public static readonly Color Wine = Palette.Hex(0x9B111E);
+        public static readonly Color Blood = Palette.Hex(0xBC2A2A);
+        public static readonly Color Paper = Palette.Hex(0xFFFDD4);
+        public static readonly Color PaperShade = Palette.Hex(0xFFF5BD);
+        public static readonly Color Gold = Palette.Hex(0xFFE9A0);
+        public static readonly Color ActionReady = Palette.Hex(0xFFDA55);
+        public static readonly Color ActionMuted = Palette.Hex(0xBFA990);
+        public static readonly Color ActionMutedText = Palette.Hex(0x634D44);
+        public static readonly Color InkSoft = Color.Lerp(Ink, Paper, 0.22f);
+        public static readonly Color PaperDark = Color.Lerp(Ink, Gold, 0.48f);
+        public static readonly Color Tissue = Color.Lerp(Ink, Color.black, 0.69f);
+        public static readonly Color Ochre = Color.Lerp(Blood, Gold, 0.46f);
+
+        public static Color Grade(DnaGrade grade)
+        {
+            switch (grade)
+            {
+                case DnaGrade.S: return Ink;
+                case DnaGrade.A: return Blood;
+                case DnaGrade.B: return Ochre;
+                default: return Gold;
+            }
+        }
     }
 }

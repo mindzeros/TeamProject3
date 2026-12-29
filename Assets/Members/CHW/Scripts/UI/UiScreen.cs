@@ -35,7 +35,11 @@ namespace CellGame
             {
                 sheets[i].DOKill();
                 sheets[i].anchoredPosition = _home[i] + slideFrom;
-                sheets[i].DOAnchorPos(_home[i], 0.36f).SetEase(Ease.OutBack, 1.2f).SetDelay(i * 0.06f).SetUpdate(true);
+                // 세로 등장 중에도 탭이 가로 위치를 바꿀 수 있다.
+                var slide = slideFrom.x == 0f
+                    ? sheets[i].DOAnchorPosY(_home[i].y, 0.36f)
+                    : sheets[i].DOAnchorPos(_home[i], 0.36f);
+                slide.SetEase(Ease.OutBack, 1.2f).SetDelay(i * 0.06f).SetUpdate(true);
             }
             OnShow();
         }

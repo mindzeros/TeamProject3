@@ -32,7 +32,7 @@ namespace CellGame
         /// <summary>글 속의 수치만 다른 색으로 칠한다. 글자 칸에 Rich Text가 켜져 있어야 한다.</summary>
         public static string Mark(string text, Color? color = null)
         {
-            string hex = ColorUtility.ToHtmlStringRGB(color ?? Palette.Blood);
+            string hex = ColorUtility.ToHtmlStringRGB(color ?? UiPalette.Blood);
             return Figure.Replace(text, m => $"<color=#{hex}>{m.Value}</color>");
         }
 

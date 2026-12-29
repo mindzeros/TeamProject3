@@ -167,13 +167,13 @@ namespace CellGame
         {
             bool full = dash.Charging && dash.Charge >= 1f;
             dashFill.fillAmount = dash.Charging ? dash.Charge : dash.Ready;
-            dashFill.color = full && Mathf.Repeat(Time.unscaledTime * 8f, 1f) < 0.5f ? Palette.Paper : dash.Charging ? Palette.Amber : Palette.Teal;
+            dashFill.color = full && Mathf.Repeat(Time.unscaledTime * 8f, 1f) < 0.5f ? UiPalette.Paper : dash.Charging ? UiPalette.Gold : UiPalette.Wine;
             int max = dash.MaxStock > 1 ? dash.MaxStock : 0;
             while (_dashPips.Count < max) _dashPips.Add(Instantiate(roundPrefab, dashPipRoot));
             for (int i = 0; i < _dashPips.Count; i++)
             {
                 _dashPips[i].gameObject.SetActive(i < max);
-                _dashPips[i].color = i < dash.Stock ? Palette.Amber : Palette.InkSoft;
+                _dashPips[i].color = i < dash.Stock ? UiPalette.Gold : UiPalette.InkSoft;
             }
         }
 
@@ -188,7 +188,7 @@ namespace CellGame
             for (int i = 0; i < _rounds.Count; i++)
             {
                 _rounds[i].gameObject.SetActive(i < count);
-                _rounds[i].color = i < flow.RoundIndex ? Palette.Ink : i == flow.RoundIndex ? Palette.Blood : Palette.PaperShade;
+                _rounds[i].color = i < flow.RoundIndex ? UiPalette.Ink : i == flow.RoundIndex ? UiPalette.Blood : UiPalette.PaperShade;
             }
 
             int left = Mathf.CeilToInt(flow.RoundTimeLeft);
@@ -197,7 +197,7 @@ namespace CellGame
             _lastSecond = left;
             timerText.text = left.ToString();
             bool hurry = left <= 5;
-            timerText.color = hurry ? Palette.Blood : Palette.Ink;
+            timerText.color = hurry ? UiPalette.Blood : UiPalette.Ink;
             if (hurry && left > 0) timerText.Hop();
         }
 
@@ -221,7 +221,7 @@ namespace CellGame
             float mine = player.Biggest != null ? player.Biggest.JudgeSize : 0f;
             bool edible = !swarm && leader != null && mine > leader.JudgeSize * world.Config.evenRatio;
             // 먹을 수 있게 되면 체력 줄이 노랗게 깜빡인다
-            bossFill.color = edible && Mathf.Repeat(Time.unscaledTime * 4f, 1f) < 0.6f ? Palette.Amber : Palette.Blood;
+            bossFill.color = edible && Mathf.Repeat(Time.unscaledTime * 4f, 1f) < 0.6f ? UiPalette.Gold : UiPalette.Blood;
             float x = Mathf.Clamp01(mine / Mathf.Max(1f, boss.StartSize));
             mySizeMarker.anchorMin = new Vector2(x, 0f);
             mySizeMarker.anchorMax = new Vector2(x, 1f);

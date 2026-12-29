@@ -31,13 +31,22 @@ namespace CellGame
             // 세포 그림은 화면 도트에 맞춰 새로 그려지므로 크기를 바꿔도 도트가 깨지지 않는다
             portrait.rectTransform.localScale = Vector3.one * Mathf.Lerp(0.45f, 1f, Mathf.Sqrt(cell.Size / Mathf.Max(1f, biggest)));
             sizeText.text = Mathf.RoundToInt(cell.Size).ToString();
-            paper.color = selected ? Palette.Amber : Palette.Paper;
+            paper.color = selected ? UiPalette.Wine : UiPalette.Paper;
+            sizeText.color = selected ? UiPalette.Paper : UiPalette.Ink;
 
             while (_pips.Count < cell.DnaCapacity) _pips.Add(Instantiate(pipPrefab, pipRoot));
             for (int i = 0; i < _pips.Count; i++)
             {
                 _pips[i].gameObject.SetActive(i < cell.DnaCapacity);
-                _pips[i].color = i < cell.Dna.Count ? Palette.Grade(cell.Dna[i].grade) : Palette.PaperShade;
+                var color = UiPalette.PaperDark;
+                if (i < cell.Dna.Count)
+                {
+                    var grade = cell.Dna[i].grade;
+                    color = UiPalette.Grade(grade);
+                    if (selected && grade >= DnaGrade.A) color = UiPalette.Paper;
+                    if (!selected && grade == DnaGrade.C) color = UiPalette.InkSoft;
+                }
+                _pips[i].color = color;
             }
         }
 

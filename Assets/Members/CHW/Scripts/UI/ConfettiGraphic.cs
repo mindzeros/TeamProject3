@@ -25,7 +25,7 @@ namespace CellGame
                     velocity = dir * (force * Random.Range(0.35f, 1f)),
                     spin = Random.Range(6f, 16f), phase = Random.value * 6f,
                     size = Random.Range(1.5f, 3.6f), life = Random.Range(0.8f, 1.9f),
-                    color = Random.value < 0.55f ? main : Color.Lerp(main, Palette.Paper, Random.Range(0.4f, 1f)),
+                    color = Random.value < 0.55f ? main : Color.Lerp(main, UiPalette.Paper, Random.Range(0.4f, 1f)),
                 });
             }
         }

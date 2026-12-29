@@ -16,7 +16,7 @@ namespace CellGame
         [SerializeField] Vector2 padding = new Vector2(9f, 6f);
 
         /// <summary>검은 쪽지 위에서 수치에 쓰는 색.</summary>
-        public static Color Figure => Palette.Amber;
+        public static Color Figure => UiPalette.Gold;
 
         RectTransform _target;
 

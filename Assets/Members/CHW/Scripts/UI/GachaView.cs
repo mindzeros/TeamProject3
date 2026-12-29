@@ -48,8 +48,9 @@ namespace CellGame
         Sequence _sequence;
         bool _rolling;
         float _raySpeed;
+        RectTransform[] _actions;
 
-        static readonly Color Idle = Palette.PaperDark;
+        static readonly Color Idle = UiPalette.PaperDark;
         RunState Run => GameFlow.Instance.Run;
 
         protected override void Awake()
@@ -59,6 +60,36 @@ namespace CellGame
             allButton.onClick.AddListener(PullAll);
             closeButton.onClick.AddListener(Close);
             skipArea.onClick.AddListener(Hurry);
+            // 버튼 자체는 누름/호버 애니메이션이 움직이므로 바깥 칸만 정렬한다.
+            _actions = new[] { ActionSlot(spaceKey.transform), ActionSlot(pullButton.transform),
+                ActionSlot(allButton.transform), ActionSlot(closeButton.transform) };
+        }
+
+        static RectTransform ActionSlot(Transform action)
+        {
+            var rect = (RectTransform)action;
+            var slot = new GameObject(action.name + " 칸", typeof(RectTransform)).GetComponent<RectTransform>();
+            slot.SetParent(rect.parent, false);
+            slot.sizeDelta = rect.sizeDelta;
+            rect.SetParent(slot, false);
+            rect.anchoredPosition = Vector2.zero;
+            return slot;
+        }
+
+        void CenterActions()
+        {
+            const float gap = 10f;
+            float width = -gap;
+            foreach (var slot in _actions)
+                if (slot.GetChild(0).gameObject.activeSelf) width += slot.rect.width + gap;
+
+            float x = -width * 0.5f;
+            foreach (var slot in _actions)
+            {
+                if (!slot.GetChild(0).gameObject.activeSelf) continue;
+                slot.anchoredPosition = new Vector2(x + slot.rect.width * 0.5f, -146f);
+                x += slot.rect.width + gap;
+            }
         }
 
         void Hurry() { if (_rolling) _sequence.timeScale = 5f; }
@@ -103,7 +134,7 @@ namespace CellGame
             helix.Split = helix.Jitter = 0f;
             rays.color = Color.clear;
             ring.color = Color.clear;
-            dim.color = Palette.Tissue;
+            dim.color = UiPalette.Tissue;
         }
 
         void Update()
@@ -123,7 +154,8 @@ namespace CellGame
         {
             bool more = Run.tickets > 0;
             pullButton.interactable = !_rolling;
-            pullButton.image.color = _rolling ? Palette.InkSoft : more ? Palette.Blood : Palette.Teal;
+            pullButton.image.color = _rolling ? UiPalette.InkSoft : more ? UiPalette.Blood : UiPalette.Paper;
+            pullText.color = more || _rolling ? UiPalette.Paper : UiPalette.Ink;
             pullText.text = more ? "뽑기" : "확인";
             // 버튼마다 그 버튼이 쓰는 장수를 적는다
             ticketGroup.SetActive(more);
@@ -131,9 +163,10 @@ namespace CellGame
             spaceKey.SetActive(more);
             allButton.gameObject.SetActive(Run.tickets > 1);
             allButton.interactable = !_rolling;
-            allButton.image.color = _rolling ? Palette.InkSoft : Palette.Amber;
+            allButton.image.color = _rolling ? UiPalette.InkSoft : UiPalette.Gold;
             allTicketText.text = Run.tickets.ToString();
             closeButton.gameObject.SetActive(more && !_rolling);
+            CenterActions();
         }
 
         // ───────────────────────── 뽑기 ─────────────────────────
@@ -203,7 +236,7 @@ namespace CellGame
             // 감아 올리기
             float wind = 0.7f;
             s.Insert(t, DOTween.To(() => helix.Speed, v => helix.Speed = v, 13f, wind).SetEase(Ease.InQuad));
-            s.InsertCallback(t, () => { helix.color = Palette.Grade(DnaGrade.C); Feel.Instance.Ui(FeelEvent.DashCharge, 0.8f); });
+            s.InsertCallback(t, () => { helix.color = UiPalette.Grade(DnaGrade.C); Feel.Instance.Ui(FeelEvent.DashCharge, 0.8f); });
             for (int i = 0; i < 7; i++)
             {
                 float pitch = 0.75f + i * 0.09f;
@@ -230,7 +263,7 @@ namespace CellGame
             }
 
             // 두 가닥이 갈라지며 카드가 나온다
-            s.InsertCallback(t, () => { helix.color = Palette.Grade(grade); Feel.Instance.Ui(FeelEvent.Split, 1.2f); });
+            s.InsertCallback(t, () => { helix.color = UiPalette.Grade(grade); Feel.Instance.Ui(FeelEvent.Split, 1.2f); });
             s.Insert(t, DOTween.To(() => helix.Split, v => helix.Split = v, 1f, 0.16f).SetEase(Ease.InCubic));
             s.OnComplete(() => { _rolling = false; grid.blocksRaycasts = true; RefreshButtons(); });
             return t + 0.16f;
@@ -240,7 +273,7 @@ namespace CellGame
         void LayOut(List<DnaData> got)
         {
             helix.gameObject.SetActive(false);
-            dim.color = Color.Lerp(Palette.Tissue, Palette.Grade(got[0].grade), got[0].grade == DnaGrade.S ? 0.2f : got[0].grade == DnaGrade.A ? 0.1f : 0f);
+            dim.color = Color.Lerp(UiPalette.Tissue, UiPalette.Grade(got[0].grade), got[0].grade == DnaGrade.S ? 0.2f : got[0].grade == DnaGrade.A ? 0.1f : 0f);
             slotRoot.gameObject.SetActive(false);
             grid.gameObject.SetActive(true);
             // 뒤집히는 동안에는 카드 위를 눌러도 빨리 감기가 되게 한다
@@ -266,7 +299,7 @@ namespace CellGame
 
         void Flip(int index, DnaData dna)
         {
-            Color c = Palette.Grade(dna.grade);
+            Color c = UiPalette.Grade(dna.grade);
             bool high = dna.grade >= DnaGrade.A, top = dna.grade == DnaGrade.S;
             var t = (RectTransform)_grid[index].transform;
             t.DOLocalRotate(Vector3.zero, top ? 0.5f : 0.3f).SetEase(Ease.OutBack, 1.4f).SetUpdate(true);
@@ -279,7 +312,7 @@ namespace CellGame
 
         void StepUp(DnaGrade grade, float power)
         {
-            Color c = Palette.Grade(grade);
+            Color c = UiPalette.Grade(grade);
             helix.color = c;
             helix.Speed = 13f + 5f * power;
             helix.Jitter = power * 1.2f;
@@ -304,18 +337,18 @@ namespace CellGame
             Feel.Instance.Ui(FeelEvent.GachaHush, pitch);
             helix.rectTransform.DOKill(true);
             helix.rectTransform.DOPunchScale(new Vector3(0.7f, 0.1f, 0f), 0.35f, 4).SetUpdate(true);
-            helix.color = Color.Lerp(helix.color, Palette.Grade(DnaGrade.S), 0.3f);
+            helix.color = Color.Lerp(helix.color, UiPalette.Grade(DnaGrade.S), 0.3f);
             helix.Speed += 1.5f;
         }
 
         void Reveal(DnaData dna)
         {
-            Color c = Palette.Grade(dna.grade);
+            Color c = UiPalette.Grade(dna.grade);
             bool high = dna.grade >= DnaGrade.A, top = dna.grade == DnaGrade.S;
             Feel.Instance.Ui(top ? FeelEvent.GachaS : high ? FeelEvent.GachaJackpot : FeelEvent.GachaReveal, dna.grade == DnaGrade.B ? 1.12f : 1f);
-            Feel.Instance.Flash(top ? Palette.Paper : c, top ? 1f : high ? 0.5f : 0.15f);
+            Feel.Instance.Flash(top ? UiPalette.Paper : c, top ? 1f : high ? 0.5f : 0.15f);
             helix.gameObject.SetActive(false);
-            dim.color = Color.Lerp(Palette.Tissue, c, top ? 0.2f : high ? 0.1f : 0f);
+            dim.color = Color.Lerp(UiPalette.Tissue, c, top ? 0.2f : high ? 0.1f : 0f);
 
             Present(dna, high ? (top ? 1080f : 720f) : 270f, high ? 0.85f : 0.45f);
             RingOut(c, top ? 3.2f : high ? 2.4f : 1.4f, 0.6f);
@@ -325,7 +358,7 @@ namespace CellGame
             rays.transform.localScale = Vector3.one * 0.2f;
             rays.transform.DOKill();
             rays.transform.DOScale(1f, 0.5f).SetEase(Ease.OutBack).SetUpdate(true);
-            if (top) DOVirtual.DelayedCall(0.45f, () => confetti.Burst(new Vector2(0f, 40f), Palette.Amber, 90, 520f)).SetLink(gameObject);
+            if (top) DOVirtual.DelayedCall(0.45f, () => confetti.Burst(new Vector2(0f, 40f), UiPalette.Gold, 90, 520f)).SetLink(gameObject);
 
             _results.Add(dna);
             RefreshSlots();
@@ -374,7 +407,7 @@ namespace CellGame
                 // 아직 안 뽑은 칸은 눌러도 볼 것이 없으므로 반응하지 않게 한다
                 _slots[i].interactable = dna != null;
                 var disc = _slots[i].transform.GetChild(0);
-                disc.GetComponent<Image>().color = dna != null ? Palette.Grade(dna.grade) : Palette.Ink;
+                disc.GetComponent<Image>().color = dna != null ? UiPalette.Grade(dna.grade) : UiPalette.Ink;
                 var icon = disc.GetChild(0).GetComponent<Image>();
                 icon.enabled = dna != null;
                 if (dna != null) icon.sprite = dna.icon;
@@ -389,7 +422,7 @@ namespace CellGame
             helix.gameObject.SetActive(false);
             Present(_results[at], 180f, 0.3f);
             bool high = _results[at].grade >= DnaGrade.A;
-            rays.color = high ? Palette.Grade(_results[at].grade).WithAlpha(0.3f) : Color.clear;
+            rays.color = high ? UiPalette.Grade(_results[at].grade).WithAlpha(0.3f) : Color.clear;
         }
     }
 }

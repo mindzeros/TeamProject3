@@ -41,8 +41,8 @@ namespace CellGame
         public void Show(string title, float seconds, bool danger = false, string small = "")
         {
             titleText.text = title;
-            stripImage.color = danger ? Palette.Blood : Palette.Paper;
-            titleText.color = danger ? Palette.Paper : Palette.Ink;
+            stripImage.color = danger ? UiPalette.Blood : UiPalette.Paper;
+            titleText.color = danger ? UiPalette.Paper : UiPalette.Ink;
             noteText.text = small;
             note.gameObject.SetActive(!string.IsNullOrEmpty(small));
 

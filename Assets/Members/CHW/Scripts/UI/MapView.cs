@@ -60,7 +60,7 @@ namespace CellGame
             for (int i = 0; i < _steps.Count; i++)
             {
                 _steps[i].gameObject.SetActive(i < total);
-                _steps[i].color = i < run.cleared.Count ? Palette.Ink : i == run.cleared.Count ? Palette.Blood : Palette.PaperShade;
+                _steps[i].color = i < run.cleared.Count ? UiPalette.Ink : i == run.cleared.Count ? UiPalette.Blood : UiPalette.PaperShade;
             }
         }
 

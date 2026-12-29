@@ -154,7 +154,7 @@ namespace CellGame
                 var at = _path[i].rectTransform;
                 hover.Entered = () => Explain(at, node.displayName, node.description, node.stats, node.abilities);
                 hover.Left = () => InfoTip.Instance.Hide(at);
-                Stretch(_pathLines[i], new Vector2(PathX(i) + 13f, 0f), new Vector2(PathX(i + 1) - 13f, 0f), Palette.Blood);
+                Stretch(_pathLines[i], new Vector2(PathX(i) + 13f, 0f), new Vector2(PathX(i + 1) - 13f, 0f), UiPalette.Blood);
             }
             if (!popLast) return;
             var last = count > 0 ? _path[count - 1].transform : startPortrait.transform.parent;
@@ -178,7 +178,7 @@ namespace CellGame
                 var card = _cards[i].Rect;
                 Vector2 to = branchRoot.InverseTransformPoint(cardRoot.TransformPoint(card.anchoredPosition + new Vector2(0f, card.sizeDelta.y * 0.5f)));
                 float middle = Mathf.Round((from.y + to.y) * 0.5f);
-                Color color = Run.nodePoints > 0 ? Palette.Blood : Palette.PaperDark;
+                Color color = Run.nodePoints > 0 ? UiPalette.Blood : UiPalette.PaperDark;
                 Grow(_branches[i * 3], from, new Vector2(from.x, middle), color, 0f);
                 Grow(_branches[i * 3 + 1], new Vector2(from.x, middle), new Vector2(to.x, middle), color, 0.08f);
                 Grow(_branches[i * 3 + 2], new Vector2(to.x, middle + 1f), to, color, 0.2f);

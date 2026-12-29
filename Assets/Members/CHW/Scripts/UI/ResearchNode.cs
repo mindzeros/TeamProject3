@@ -43,18 +43,18 @@ namespace CellGame
             int cost = data.CostAt(_level);
 
             icon.sprite = data.icon;
-            disc.color = _level > 0 ? data.color : open ? Palette.Paper : Palette.PaperShade;
-            icon.color = open ? Palette.Ink : Palette.PaperDark;
-            ring.color = max ? Palette.Amber : open ? Palette.Ink : Palette.PaperDark;
+            disc.color = _level > 0 ? data.color : open ? UiPalette.Paper : UiPalette.ActionMutedText;
+            icon.color = open ? UiPalette.Ink : UiPalette.PaperShade;
+            ring.color = max ? UiPalette.Gold : open ? UiPalette.Ink : UiPalette.Tissue;
 
             while (_pips.Count < data.maxLevel) _pips.Add(Instantiate(pipPrefab, pipRoot));
             for (int i = 0; i < _pips.Count; i++)
             {
                 _pips[i].gameObject.SetActive(i < data.maxLevel);
-                _pips[i].color = i < _level ? Palette.Ink : Palette.PaperDark;
+                _pips[i].color = i < _level ? UiPalette.Ink : UiPalette.PaperDark;
             }
             costText.text = max || !open ? "" : cost.ToString();
-            costText.color = save.currency >= cost ? Palette.Blood : Palette.PaperDark;
+            costText.color = save.currency >= cost ? UiPalette.Blood : UiPalette.PaperDark;
         }
 
         /// <summary>방금 연구한 노드. 쪽지의 값도 새로 적는다.</summary>

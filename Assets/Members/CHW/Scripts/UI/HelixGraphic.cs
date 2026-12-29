@@ -47,7 +47,7 @@ namespace CellGame
                     }
                     bool front = pass == 2;
                     if (z > 0f == front) Dot(vh, right, z, color);
-                    if (-z > 0f == front) Dot(vh, left, -z, Color.Lerp(color, Palette.Paper, 0.55f));
+                    if (-z > 0f == front) Dot(vh, left, -z, Color.Lerp(color, UiPalette.Paper, 0.55f));
                 }
         }
 
