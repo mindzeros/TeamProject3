@@ -30,13 +30,18 @@ namespace CellGame
         public bool Temporary { get; private set; }
         public readonly HashSet<int> Hit = new HashSet<int>();
 
-        float _flyTime;
+        float _flyTime, _full;
+        int _returns;
+        /// <summary>너무 닳아서 멈추는 순간 부서진다.</summary>
+        public bool Worn { get; private set; }
 
         public void Spawn(Vector2 position, float size, float radius, CellLook look)
         {
             Position = position;
-            Size = size;
+            Size = _full = size;
             Radius = radius;
+            Worn = false;
+            _returns = 0;
             Held = Temporary = Returning = CanReturn = false;
             Owner = null;
             _flyTime = 0f;
@@ -66,6 +71,16 @@ namespace CellGame
             trail.emitting = true;
         }
 
+        /// <summary>닳아서 작아진다. 처음의 3분의 1보다 작아지면 true.</summary>
+        public bool Wear(float amount)
+        {
+            Size = Mathf.Max(1f, Size - amount);
+            Radius = CellWorld.Instance.Config.RadiusOf(Size);
+            visual.SetRadius(Radius);
+            visual.Punch(-0.25f);
+            return Size < _full * 0.34f;
+        }
+
         /// <summary>다른 쪽으로 튕긴다.</summary>
         public void Redirect(Vector2 dir)
         {
@@ -79,6 +94,10 @@ namespace CellGame
         {
             Returning = true;
             CanReturn = false;
+            // 되돌아올 때마다 닳는다. 정해진 횟수를 넘기면 손에 돌아온 순간 부서진다
+            var config = CellWorld.Instance.Config;
+            Wear(_full * config.returnWear / 100f);
+            if (++_returns >= config.returnTimes) Worn = true;
             _flyTime = 1.6f;
             Hit.Clear();
             Hit.Add(just);

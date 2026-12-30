@@ -15,6 +15,7 @@ namespace CellGame
 
         [Header("나타날 때 터지는 탄막 (0이면 없음)")]
         public int burstCount = 14;
+        [Tooltip("나타난 뒤 터질 때까지")] public float burstDelay = 0.4f;
         public float burstSpeed = 6f;
         public float bulletRadius = 0.24f;
         [Tooltip("맞으면 줄어드는 크기")] public float damage = 9f;
@@ -43,27 +44,31 @@ namespace CellGame
                 foreach (var body in users)
                 {
                     body.Visual.SetAlpha(0f);
-                    Vector2 offset = Random.insideUnitCircle.normalized * (distance + body.Radius);
+                    Vector2 offset = Random.insideUnitCircle.normalized * (distance * CellWorld.Instance.ViewScale + body.Radius);
                     body.Position = CellWorld.Instance.ClampToArena(boss.PlayerPosition + offset, body.Radius);
                     boss.ShowCircle(body.Position, body.Radius);
                 }
-                yield return new WaitForSeconds(boss.Warn(warnTime));
+                yield return new Pause(boss.Warn(warnTime));
                 boss.HideTelegraphs();
 
                 foreach (var body in users)
                 {
                     if (!body.Alive) continue;
                     body.Ghost = false;
-                    body.Strike(0.5f);
                     body.Visual.SetAlpha(1f);
                     body.Visual.SnapRadius(body.Radius * 0.3f);
                     body.Visual.SetRadius(body.Radius);
                     Feel.Instance.Play(FeelEvent.TeleportIn, body.Position, 1f, boss.Data.glow);
+                }
+                if (burstCount > 0) yield return boss.Charge(users, burstDelay);
+                foreach (var body in users)
+                {
+                    if (!body.Alive) continue;
                     float offset = Random.value * 360f;
                     int count = boss.More(burstCount);
                     for (int i = 0; i < count; i++) boss.Fire(body, offset + 360f * i / count, burstSpeed, bulletRadius, damage, life);
                 }
-                yield return new WaitForSeconds(boss.Quick(restBetween));
+                yield return new Pause(boss.Quick(restBetween));
             }
         }
     }

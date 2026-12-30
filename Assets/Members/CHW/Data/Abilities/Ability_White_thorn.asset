@@ -19,5 +19,5 @@ MonoBehaviour:
   chance: 100
   cooldown: 0
   atTarget: 0
-  returnPercent: 90
-  ownPercent: 5
+  returnPercent: 200
+  ownPercent: 8

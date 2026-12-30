@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0af6b97e78b80d45a4c3a038dd62e4c, type: 3}
+  m_Name: Meta_4_StartSize
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.MetaUpgradeData
+  isPlaceholder: 0
+  id: StartSize4
+  displayName: "\uAC70\uB300 \uC138\uD3EC"
+  scene: Meta.StartSize
+  icon: {fileID: 21300000, guid: 8d2c0a29db5d1da40a3a60dc94f637b1, type: 3}
+  place: {x: -191, y: 64}
+  requires:
+  - {fileID: 11400000, guid: 978c76592d2913f03311ac75e06ce117, type: 2}
+  cost: 270
+  stats:
+  - stat: 60
+    mode: 0
+    value: 14

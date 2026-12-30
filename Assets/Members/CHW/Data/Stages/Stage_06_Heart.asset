@@ -17,6 +17,7 @@ MonoBehaviour:
   mapPosition: {x: 0.58125, y: 0.7192308}
   isFinal: 0
   trait: {fileID: 11400000, guid: 0c8fb2d8109f7524fb4ef3e3921e4971, type: 2}
+  danger: 3
   rounds:
   - duration: 40
     spawns:
@@ -87,7 +88,7 @@ MonoBehaviour:
   arenaRadius: 0
   pelletCount: 320
   debrisCount: 14
-  ticketsOnMap: 1
+  ticketsOnMap: 0
   clearTickets: 2
   tissueDark: {r: 0.11764706, g: 0.011764706, b: 0.023529412, a: 1}
   tissueMid: {r: 0.47843137, g: 0.05882353, b: 0.09411765, a: 1}

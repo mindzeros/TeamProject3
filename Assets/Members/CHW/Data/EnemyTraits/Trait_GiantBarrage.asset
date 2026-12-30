@@ -15,9 +15,9 @@ MonoBehaviour:
   isPlaceholder: 0
   pattern: 1
   interval: 4.2
-  volleys: 3
+  volleys: 2
   volleyGap: 0.45
-  count: 16
+  count: 12
   spread: 30
   spin: 11
   range: 18

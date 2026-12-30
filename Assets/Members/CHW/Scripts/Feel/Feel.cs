@@ -46,7 +46,12 @@ namespace CellGame
         readonly Stack<Ring> _ringPool = new Stack<Ring>();
 
         FeelSettings _settings;
-        float _stopUntil, _lastStop, _slowUntil, _slowScale = 1f;
+        VfxPlayer _vfx;
+        /// <summary>보스 처치처럼 드문 순간의 멈춤. 이보다 길게 적힌 것은 언제나 멈춘다.</summary>
+        const float BigStop = 100f;
+
+        readonly Dictionary<FeelEvent, float> _lastPlayed = new Dictionary<FeelEvent, float>();
+        float _stopUntil, _slowUntil, _slowScale = 1f;
         float _hurt, _flash;
         int _combo;
         float _comboTimer, _numberTimer;
@@ -59,6 +64,7 @@ namespace CellGame
         {
             Instance = this;
             _settings = GameFlow.LoadDatabase().feel;
+            _vfx = new VfxPlayer(ringPrefab, transform);
         }
 
         void OnDestroy()
@@ -70,37 +76,57 @@ namespace CellGame
         // ───────────────────────── 공통 ─────────────────────────
 
         /// <summary>설정 파일에 적힌 대로 반응한다. power는 그 순간의 세기.</summary>
-        public void Play(FeelEvent e, Vector2 position, float power, Color color, float pitchScale = 1f)
+        /// <param name="atLeast">이펙트가 적어도 이 반지름은 덮는다. 터지는 몸이 클 때 쓴다</param>
+        public void Play(FeelEvent e, Vector2 position, float power, Color color, float pitchScale = 1f, float atLeast = 0f)
         {
             var s = _settings.Find(e);
             if (s == null) return;
 
-            sfx.Play(s.clip, s.volume * Mathf.Clamp(power, 0.4f, 1.3f), s.pitch * pitchScale * (1f + Random.Range(-s.pitchRandom, s.pitchRandom)));
+            sfx.Play(s.clip, s.volume * Mathf.Clamp(power, 0.4f, 1.3f), s.pitch * pitchScale * (1f + Random.Range(-s.pitchRandom, s.pitchRandom)), s.skip, s.length);
             var cam = CameraRig.Instance;
             if (s.shake > 0f) cam.Shake(s.shake * power * _settings.shakeScale);
-            if (s.zoom != 0f) cam.Punch(s.zoom * Mathf.Min(1.5f, power));
-            if (s.hitStop > 0f) HitStop(s.hitStop * Mathf.Min(1.6f, power) / 1000f);
+            if (s.hitStop >= BigStop || !Repeating(e))
+            {
+                if (s.zoom != 0f) cam.Punch(s.zoom * Mathf.Min(1.5f, power));
+                if (s.hitStop > 0f) HitStop(s.hitStop, power);
+            }
             if (s.flash > 0f) Flash(color, s.flash);
             if (s.particles > 0) Splash(position, color, Mathf.RoundToInt(s.particles * power), s.particleSpeed, s.particleSize);
-            if (s.ring > 0f) Shockwave(position, s.ring * power, color, 0.32f);
+            if (s.ring <= 0f) return;
+            float radius = Mathf.Max(atLeast, s.ring * power * CameraRig.Instance.HalfHeight / 7f);
+            if (s.effect != null) _vfx.Burst(s.effect, position, radius, color);
+            else Shockwave(position, radius, color, 0.5f);
         }
 
         /// <summary>메뉴 소리. 흔들림이나 입자는 없다.</summary>
         public void Ui(FeelEvent e, float pitchScale = 1f)
         {
             var s = _settings.Find(e);
-            if (s != null) sfx.Play(s.clip, s.volume, s.pitch * pitchScale * (1f + Random.Range(-s.pitchRandom, s.pitchRandom)));
+            if (s != null) sfx.Play(s.clip, s.volume, s.pitch * pitchScale * (1f + Random.Range(-s.pitchRandom, s.pitchRandom)), s.skip, s.length);
         }
 
-        /// <summary>아주 짧게 멈춰서 맞는 순간을 강조한다.</summary>
-        public void HitStop(float seconds)
+        /// <summary>나고 있는 소리를 거둔다. 빨리 감기로 연출이 먼저 끝났을 때 쓴다.</summary>
+        public void StopSound(FeelEvent e)
         {
-            seconds *= _settings.hitStopScale;
+            var s = _settings.Find(e);
+            if (s != null) sfx.Stop(s.clip);
+        }
+
+        /// <summary>같은 일이 쉴 새 없이 이어지는 중인지. 쏟아지는 타격마다 멈추고 당기면 화면이 끊겨 보이므로 첫 번째만 강조한다.</summary>
+        bool Repeating(FeelEvent e)
+        {
             float now = Time.unscaledTime;
-            // 여러 마리를 한꺼번에 먹을 때 계속 끊기지 않도록, 짧은 멈춤은 간격을 둔다
-            if (seconds < 0.09f && now - _lastStop < 0.3f) return;
-            _lastStop = now;
-            _stopUntil = Mathf.Max(_stopUntil, now + seconds);
+            bool again = _lastPlayed.TryGetValue(e, out float last) && now - last < _settings.hitStopRest;
+            _lastPlayed[e] = now;
+            return again;
+        }
+
+        /// <summary>아주 짧게 멈춰서 맞는 순간을 강조한다. 서로 다른 일이 겹쳐도 멈춤 사이에는 간격을 둔다.</summary>
+        void HitStop(float milliseconds, float power)
+        {
+            float now = Time.unscaledTime;
+            if (milliseconds < BigStop && now - _stopUntil < _settings.hitStopRest) return;
+            _stopUntil = Mathf.Max(_stopUntil, now + milliseconds * Mathf.Min(1.6f, power) * _settings.hitStopScale / 1000f);
         }
 
         public void SlowMotion(float scale, float seconds)
@@ -111,7 +137,7 @@ namespace CellGame
 
         public void Flash(Color color, float alpha)
         {
-            if (alpha < _flash) return;
+            if (alpha < _flash || !GameFlow.Instance.Save.flash) return;
             _flash = alpha;
             flashImage.color = color.WithAlpha(alpha);
         }
@@ -128,6 +154,7 @@ namespace CellGame
                 p.velocity = dir * (Random.Range(0.25f, 1f) * speed * zoom);
                 p.startSize = size * Random.Range(0.5f, 1.4f) * zoom;
                 p.startLifetime = Random.Range(0.25f, 0.6f);
+                p.rotation = Random.value * 360f;
                 p.startColor = Color.Lerp(color, Color.white, Random.value * 0.35f);
                 splash.Emit(p, 1);
             }
@@ -150,7 +177,7 @@ namespace CellGame
         }
 
         /// <summary>세포 조각. 완전히 먹거나 죽을 때 큰 덩어리가 튄다.</summary>
-        void Chunks(Vector2 position, Color color, int count, float radius)
+        public void Chunks(Vector2 position, Color color, int count, float radius)
         {
             var p = new ParticleSystem.EmitParams();
             for (int i = 0; i < count; i++)
@@ -166,8 +193,22 @@ namespace CellGame
             }
         }
 
-        public void Shockwave(Vector2 position, float radius, Color color, float life) => AddRing(position, radius * 0.15f, radius, color, life);
-        public void ShockwaveInward(Vector2 position, float radius, Color color, float life) => AddRing(position, radius, radius * 0.1f, color, life);
+        public void Shockwave(Vector2 position, float radius, Color color, float life)
+        {
+            if (_settings.wave == null) AddRing(position, radius * 0.15f, radius, color, life);
+            else if (Small(radius) && _settings.waveSmall != null) _vfx.Burst(_settings.waveSmall, position, radius, color);
+            else _vfx.Wave(_settings.wave, position, radius * 0.15f, radius, color, life);
+        }
+
+        public void ShockwaveInward(Vector2 position, float radius, Color color, float life)
+        {
+            if (_settings.wave == null) AddRing(position, radius, radius * 0.1f, color, life);
+            else if (Small(radius) && _settings.pullSmall != null) _vfx.Burst(_settings.pullSmall, position, radius, color);
+            else _vfx.Wave(_settings.wave, position, radius, radius * 0.1f, color, life);
+        }
+
+        /// <summary>둘레를 여러 그림으로 채우기에는 좁은지.</summary>
+        static bool Small(float radius) => radius < CameraRig.Instance.DotSize * 46f;
 
         void AddRing(Vector2 position, float from, float to, Color color, float life)
         {
@@ -202,7 +243,8 @@ namespace CellGame
         static float Share(float amount) => Mathf.Clamp01(amount / Mathf.Max(1f, CellWorld.Instance.Player.TotalSize));
 
         /// <summary>한 번 뜯을 때. 작은 쪽은 큰 쪽으로 쭉 늘어나고, 뜯긴 살점이 빨려 들어간다.</summary>
-        public void Bite(Cell attacker, Cell victim, Vector2 point, Vector2 dirToVictim, float amount, bool playerAttacks)
+        /// <param name="gained">내가 뜯었을 때 실제로 커진 크기. 이 값이 숫자로 뜬다</param>
+        public void Bite(Cell attacker, Cell victim, Vector2 point, Vector2 dirToVictim, float amount, bool playerAttacks, float gained = 0f)
         {
             float power = Mathf.Clamp(0.55f + Share(amount) * 1.6f, 0.55f, 1.5f);
             Color color = victim.Team == Team.Player ? CellWorld.Instance.Player.CellColor : GlowOf(victim);
@@ -216,7 +258,13 @@ namespace CellGame
             if (playerAttacks)
             {
                 Play(FeelEvent.Bite, point, power, color, 1f + _combo * _settings.comboPitchStep * 0.5f);
-                if (_numberTimer <= 0f) { Number(victim.Position, "+" + Mathf.CeilToInt(amount), Palette.Paper, 0.6f + power * 0.3f); _numberTimer = 0.07f; }
+                if (_numberTimer <= 0f)
+                {
+                    // 커졌으면 실제로 커진 만큼을, 커지지 못했으면 깎은 만큼을 보여 준다
+                    bool grew = gained >= 0.5f;
+                    Number(victim.Position, (grew ? "+" + Mathf.RoundToInt(gained) : "-" + Mathf.CeilToInt(amount)), grew ? Palette.Paper : Palette.PaperShade, 0.6f + power * 0.3f);
+                    _numberTimer = 0.07f;
+                }
             }
             else
             {
@@ -225,6 +273,9 @@ namespace CellGame
                 Hurt(0.45f + power * 0.25f);
             }
         }
+
+        /// <summary>던진 것이 맞았을 때.</summary>
+        public void ThrowHit(Vector2 point, float lost) => Play(FeelEvent.ThrowHit, point, Mathf.Clamp(0.6f + Share(lost) * 1.6f, 0.6f, 1.6f), Palette.Amber);
 
         /// <summary>끝까지 먹었을 때. 여기서 가장 크게 반응한다.</summary>
         public void Devour(EnemyCell victim, Cell killer)
@@ -238,12 +289,12 @@ namespace CellGame
             {
                 _combo = _comboTimer > 0f ? Mathf.Min(_combo + 1, 14) : 0;
                 _comboTimer = _settings.comboWindow;
-                Play(FeelEvent.Devour, victim.Position, power, color, 1f + _combo * _settings.comboPitchStep);
+                Play(FeelEvent.Devour, victim.Position, power, color, 1f + _combo * _settings.comboPitchStep, victim.Radius * 1.3f);
                 killer.Visual.Punch(0.32f + power * 0.18f);
                 Drops(victim.Position, Vector2.zero, killer, color, 8, 0.32f);
                 if (_combo >= 4) Number(killer.Position + Vector2.up * killer.Radius, "x" + (_combo + 1), Palette.Amber, 0.9f + _combo * 0.05f);
             }
-            else Play(FeelEvent.Pop, victim.Position, power, color);
+            else Play(FeelEvent.Pop, victim.Position, power, color, 1f, victim.Radius * 1.3f);
         }
 
         public void PlayerHit(PlayerCell cell, Vector2 point, Vector2 dir, float lost)
@@ -264,17 +315,35 @@ namespace CellGame
         public void PlayerCellDied(PlayerCell cell, Cell killer)
         {
             Color color = CellWorld.Instance.Player.CellColor;
-            Play(FeelEvent.PlayerCellDied, cell.Position, 1f, color);
+            if (cell.Stats.Has(StatType.LastBurst) && CellWorld.Instance.Player.Cells.Count > 1) { SplitCellDied(cell, killer, color); return; }
+            Play(FeelEvent.PlayerCellDied, cell.Position, 1f, color, 1f, cell.Radius * 1.3f);
             Chunks(cell.Position, color, 22, cell.Radius + 0.4f);
             if (killer != null) Drops(cell.Position, Vector2.zero, killer, color, 9, 0.3f);
             Hurt(1f);
+        }
+
+        /// <summary>나뉘어 있는 더 좀비의 세포 하나가 죽었다. 수십 개가 잇따라 죽으므로 화면은 건드리지 않고 그 자리에서만 작게 터진다.</summary>
+        void SplitCellDied(PlayerCell cell, Cell killer, Color color)
+        {
+            float k = _settings.splitDeath;
+            var s = _settings.Find(FeelEvent.PlayerCellDied);
+            if (s != null)
+            {
+                sfx.Play(s.clip, s.volume * Mathf.Lerp(0.3f, 1f, k), s.pitch * Random.Range(1.15f, 1.35f), s.skip, s.length);
+                if (s.effect != null) _vfx.Burst(s.effect, cell.Position, cell.Radius, color, false);
+            }
+            Chunks(cell.Position, color, Mathf.RoundToInt(22f * k), cell.Radius);
+            if (killer != null) Drops(cell.Position, Vector2.zero, killer, color, Mathf.RoundToInt(9f * k), 0.2f);
+            Hurt(k);
         }
 
         public void InfectTick(Cell cell, float lost)
         {
             Color green = new Color(0.6f, 1f, 0.25f);
             cell.Visual.Punch(-0.16f);
-            Splash(cell.Position + Random.insideUnitCircle * cell.Radius * 0.7f, green, 3, 2.5f, 0.2f);
+            Vector2 at = cell.Position + Random.insideUnitCircle * cell.Radius * 0.7f;
+            Splash(at, green, 3, 2.5f, 0.2f);
+            if (_settings.infectBubble != null) _vfx.Burst(_settings.infectBubble, at, 0f, green);
             Number(cell.Position, "-" + Mathf.CeilToInt(lost), green, 0.65f);
         }
 
@@ -327,6 +396,18 @@ namespace CellGame
             sfx.Duck(0f);
         }
 
+        /// <summary>죽은 줄 알았던 보스가 다시 일어나는 순간. 게임에서 가장 큰 연출이다.</summary>
+        public void BossRisen(Vector2 position, Color color, float radius)
+        {
+            Play(FeelEvent.BossAppear, position, 1.3f, color, 0.8f);
+            Play(FeelEvent.BossDie, position, 0.8f, color, 0.7f);
+            Flash(color, 0.55f);
+            for (int i = 0; i < 4; i++) Shockwave(position, (8f + i * 7f) * CellWorld.Instance.ViewScale, i % 2 == 0 ? color : Palette.Paper, 0.45f + i * 0.2f);
+            Chunks(position, color, 60, radius);
+            SlowMotion(0.25f, 1.6f);
+            CameraRig.Instance.Focus(() => CellWorld.Instance.Boss.Leader != null ? CellWorld.Instance.Boss.Leader.Position : position, 1.9f, 0.78f);
+        }
+
         /// <summary>큰 몸이 무너질 때 여기저기서 이어서 터진다.</summary>
         IEnumerator Aftershocks(Vector2 center, float radius, Color color, int count)
         {
@@ -336,7 +417,7 @@ namespace CellGame
                 Vector2 at = center + Random.insideUnitCircle * radius;
                 Shockwave(at, radius * Random.Range(0.35f, 0.8f), i % 2 == 0 ? color : Palette.Paper, 0.35f);
                 Chunks(at, color, 6, radius * 0.4f);
-                Play(FeelEvent.Explode, at, 0.55f, color, 1f + i * 0.05f);
+                Play(FeelEvent.Explode, at, 0.55f, color, 1f + i * 0.05f, radius * 0.4f);
             }
         }
 
@@ -357,6 +438,14 @@ namespace CellGame
             StartCoroutine(Aftershocks(giant.Position, giant.Radius + 1.5f, color, 5));
         }
 
+        /// <summary>맞을 뻔한 것을 피했다. 몸이 옆으로 휙 늘어난다.</summary>
+        public void Dodged(PlayerCell cell)
+        {
+            cell.Visual.Pull(Random.insideUnitCircle.normalized, 0.4f);
+            cell.Visual.Flash(Palette.Paper, 0.18f);
+            Shockwave(cell.Position, cell.Radius * 1.4f, Palette.Paper.WithAlpha(0.5f), 0.2f);
+        }
+
         public void Revived(PlayerCell cell, float radius)
         {
             Play(FeelEvent.Revive, cell.Position, 1f, Palette.Amber);
@@ -370,8 +459,7 @@ namespace CellGame
         /// <summary>보스를 잡은 뒤 남은 적이 차례로 터질 때. order는 0에서 1로 올라간다.</summary>
         public void Pop(EnemyCell enemy, float order)
         {
-            Play(FeelEvent.Pop, enemy.Position, enemy.Giant ? 1.4f : 0.6f, enemy.Data.glow, 1f + order * 0.6f);
-            Shockwave(enemy.Position, enemy.Radius * 2f + 0.6f, enemy.Data.glow, 0.3f);
+            Play(FeelEvent.Pop, enemy.Position, enemy.Giant ? 1.4f : 0.6f, enemy.Data.glow, 1f + order * 0.6f, enemy.Radius * 1.5f);
             Chunks(enemy.Position, enemy.Data.glow, 7, enemy.Radius);
         }
 
@@ -422,6 +510,7 @@ namespace CellGame
                 d.size = size * Random.Range(0.6f, 1.2f);
                 d.feeds = i % 3 == 0;
                 d.renderer.color = Color.Lerp(color, Color.white, 0.25f);
+                if (_settings.shreds != null) d.renderer.sprite = _settings.shreds.Any();
                 d.transform.gameObject.SetActive(true);
                 d.transform.position = d.position;
                 _droplets.Add(d);
@@ -435,6 +524,7 @@ namespace CellGame
             texts.Clear();
             splash.Clear();
             chunks.Clear();
+            _vfx.Clear();
             StopAllCoroutines();
             _hurt = 0f;
         }
@@ -463,6 +553,7 @@ namespace CellGame
 
             TickDroplets(dt);
             TickRings(dt);
+            _vfx.Tick(dt);
             TickDanger(dt);
         }
 

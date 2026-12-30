@@ -19,22 +19,24 @@ MonoBehaviour:
   glow: {r: 0.2784314, g: 1, b: 0.46666667, a: 1}
   bulletColor: {r: 0.49019608, g: 1, b: 0.3529412, a: 1}
   size: 300
-  playerSizeRatio: 1.9
+  bulk: 1.1
   bodyCount: 10
-  sizeCostPerBullet: 0.6
+  sizeCostPerBullet: 0.3
   minPercentFromBullets: 35
   phases:
   - startsAtPercent: 100
     patterns:
     - {fileID: 11400000, guid: ec65a11cad391a843b2d53248dae3e27, type: 2}
+    - {fileID: 11400000, guid: a6c4c88ad698318785354b078a9911a4, type: 2}
     - {fileID: 11400000, guid: 49b048f5227c1f54b9e557e7182f2966, type: 2}
-    restTime: 1.6
+    restTime: 1.2
     speed: 0.62
   - startsAtPercent: 50
     patterns:
+    - {fileID: 11400000, guid: a6c4c88ad698318785354b078a9911a4, type: 2}
     - {fileID: 11400000, guid: 49b048f5227c1f54b9e557e7182f2966, type: 2}
     - {fileID: 11400000, guid: ec65a11cad391a843b2d53248dae3e27, type: 2}
-    restTime: 1.1
+    restTime: 0.8
     speed: 0.78
   xp: 80
   pelletDrop: 40

@@ -17,7 +17,7 @@ namespace CellGame
         {
             var users = boss.Users(this);
             foreach (var body in users) if (body.Size >= minSize * 2f) body.Visual.Punch(0.6f);
-            yield return new WaitForSeconds(windup);
+            yield return new Pause(windup);
 
             int done = 0;
             foreach (var body in users)
@@ -30,12 +30,11 @@ namespace CellGame
                 Vector2 dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
                 var child = boss.AddBody(body.Position + dir * body.Radius, half);
                 child.Knock = dir * launchForce;
-                child.Strike(0.5f);
                 body.Knock -= dir * (launchForce * 0.4f);
                 child.Visual.Pull(-dir, 0.4f);
                 Feel.Instance.Play(FeelEvent.Split, body.Position, 1f, boss.Data.glow);
                 done++;
-                yield return new WaitForSeconds(0.08f);
+                yield return new Pause(0.08f);
             }
         }
     }

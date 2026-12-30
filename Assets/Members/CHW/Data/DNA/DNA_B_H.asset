@@ -13,13 +13,18 @@ MonoBehaviour:
   m_Name: DNA_B_H
   m_EditorClassIdentifier: Assembly-CSharp::CellGame.DnaData
   isPlaceholder: 0
-  displayName: H DNA
+  displayName: "H DNA"
   grade: 1
-  description: "\uD569\uCCD0\uC9C0\uBA74 {a0.seconds}\uCD08\uAC04 \uC774\uB3D9 \uC18D\uB3C4 +{a0.percent}%"
+  description: 
   icon: {fileID: 21300000, guid: 6db1258bfeb57684aa4c55702cc20478, type: 3}
-  recommended: 1
+  recommended: 0
+  only: 0
+  uselessFor: 
   inGacha: 1
   weight: 1
-  stats: []
-  abilities:
-  - {fileID: 11400000, guid: 02b9f05ab19f3ec499a0497df911f1f1, type: 2}
+  scene: 
+  stats:
+  - stat: 82
+    mode: 0
+    value: 0.4
+  abilities: []

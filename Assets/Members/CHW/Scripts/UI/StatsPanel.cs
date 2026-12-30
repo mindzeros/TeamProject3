@@ -15,7 +15,9 @@ namespace CellGame
         [SerializeField] Text titleText;
         [SerializeField] Text nameColumn;
         [SerializeField] Text valueColumn;
-        [Tooltip("종이에 들어가는 최대 줄 수")] [SerializeField] int maxRows = 16;
+        [Tooltip("화면에 들어가는 최대 줄 수")] [SerializeField] int maxRows = 23;
+        [Tooltip("값의 오른쪽 끝 (도트). 이름이 길면 더 오른쪽으로 밀린다")] [SerializeField] float valueEdge = 138f;
+        [Tooltip("이름과 값 사이에 늘 비워 두는 틈")] [SerializeField] float gutter = 10f;
 
         readonly StringBuilder _names = new StringBuilder(), _values = new StringBuilder();
         StatSheet _stats;
@@ -24,7 +26,7 @@ namespace CellGame
         /// <summary>기본값이 1인 배율 능력치. 앞에 있을수록 먼저 보인다.</summary>
         static readonly StatType[] Multipliers =
         {
-            StatType.BossPower, StatType.JudgeSize, StatType.DrainHeal, StatType.DrainReach, StatType.DashDistance, StatType.DashChargeSpeed,
+            StatType.JudgeSize, StatType.DrainHeal, StatType.DashDistance, StatType.DashChargeSpeed,
             StatType.ThrowRange, StatType.XpGain, StatType.PickupRange, StatType.PelletGain, StatType.BumpForce, StatType.Swallow, StatType.SizeSlow,
         };
 
@@ -38,10 +40,27 @@ namespace CellGame
             _values.Clear();
             _rows = 0;
             portrait.Show(player.Look);
+            portrait.Rim(Palette.Dots[23]);
             titleText.text = tech != null ? tech.displayName : "세포";
             if (cell != null) Fill(player, config, cell);
             nameColumn.text = _names.ToString();
             valueColumn.text = _values.ToString();
+            Arrange();
+        }
+
+        /// <summary>가장 긴 줄도 이름과 값이 겹치지 않게 값 칸을 밀고, 줄이 몇이든 표 전체를 화면 높이의 가운데에 놓는다.</summary>
+        void Arrange()
+        {
+            var names = nameColumn.rectTransform;
+            string[] left = nameColumn.text.Split('\n'), right = valueColumn.text.Split('\n');
+            float edge = valueEdge;
+            for (int i = 0; i < left.Length && i < right.Length; i++)
+                edge = Mathf.Max(edge, names.anchoredPosition.x + Mathf.Ceil(DotText.WidthOf(nameColumn, left[i]) + DotText.WidthOf(valueColumn, right[i])) + gutter);
+            valueColumn.rectTransform.anchoredPosition = new Vector2(edge, valueColumn.rectTransform.anchoredPosition.y);
+
+            var rect = (RectTransform)transform;
+            float top = -portrait.rectTransform.anchoredPosition.y - 17f, bottom = -names.anchoredPosition.y + nameColumn.preferredHeight;
+            rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, -Mathf.Round((rect.rect.height - top - bottom) * 0.5f));
         }
 
         void Fill(PlayerController player, GameConfig config, PlayerCell cell)
@@ -71,11 +90,32 @@ namespace CellGame
                 Row(StatText.NameOf(StatType.InfectPower), "초당 " + StatText.Number(_stats.Get(StatType.InfectPower)) + "%");
                 Row(StatText.NameOf(StatType.InfectDuration), StatText.Number(_stats.Get(StatType.InfectDuration)) + "초");
             }
-            if (_stats.Has(StatType.DrainBigger)) Row(StatText.NameOf(StatType.DrainBigger), "x" + StatText.Number(_stats.Get(StatType.DrainBigger)));
+            var arms = GameFlow.Instance.Run.tech != null ? GameFlow.Instance.Run.tech.Tendrils : null;
+            if (arms != null)
+            {
+                Row("촉수 수", arms.CountFor(_stats).ToString());
+                Row("촉수 피해", "초당 " + Mathf.RoundToInt((arms.flat + cell.Size * arms.ownPercent / 100f) * _stats.Multiplier(StatType.TendrilPower) * _stats.Multiplier(StatType.AbilityPower)));
+                Row("촉수 길이", StatText.Number(Mathf.Round(arms.range * _stats.Multiplier(StatType.TendrilRange) * 10f) / 10f));
+                Extra("촉수 감속", Mathf.Min(80f, arms.slowPercent + _stats.Get(StatType.TendrilSlow)), "%");
+                Amount(StatType.TendrilFork, "마리");
+            }
+
+            // 급소, 회피, 회복처럼 싸우면서 바로 느끼는 것
+            Extra("급소 확률", _stats.Get(StatType.CritChance), "%");
+            Extra("급소 피해", config.critPower * _stats.Multiplier(StatType.CritPower) * 100f, "%", _stats.Has(StatType.CritChance));
+            Extra("회피 확률", Mathf.Min(config.maxDodge, _stats.Get(StatType.Dodge)), "%");
+            Extra("보스 피해", (_stats.Multiplier(StatType.BossPower) - 1f) * 100f, "%", null, true);
+            Extra("특수 능력", (_stats.Multiplier(StatType.AbilityPower) - 1f) * 100f, "%", null, true);
+            Extra("탄막 방어", Mathf.Min(90f, _stats.Get(StatType.BulletResist)), "%");
+            Extra("초당 회복", _stats.Get(StatType.Recover), "%");
+            Extra("끝장 회복", _stats.Get(StatType.KillHeal), "%");
+            Extra("광란 피해", _stats.Get(StatType.FuryPower), "%", null, true);
+            Extra("광란 시간", _stats.Get(StatType.FuryTime), "초");
+            Extra("상한 살", _stats.Get(StatType.Venom), "%");
+            Extra("썩는 속도", _stats.Get(StatType.Rot), "%");
+            Extra("죽음 폭발", _stats.Get(StatType.LastBurst), "%");
 
             Amount(StatType.DashCharges, "번");
-            Amount(StatType.BulletResist, "%", 90f);
-            Amount(StatType.Recover, "%");
             Amount(StatType.SizeRegen, "");
             Amount(StatType.SoloSize, "%");
             foreach (var stat in Multipliers) Percent(stat);
@@ -87,6 +127,13 @@ namespace CellGame
             if (_rows++ > 0) { _names.Append('\n'); _values.Append('\n'); }
             _names.Append(label);
             _values.Append(value);
+        }
+
+        /// <param name="show">비우면 0이 아닐 때만 적는다</param>
+        void Extra(string label, float value, string unit, bool? show = null, bool plus = false)
+        {
+            if (!(show ?? Mathf.Abs(value) > 0.001f)) return;
+            Row(label, (plus && value > 0f ? "+" : "") + StatText.Number(value) + unit);
         }
 
         /// <summary>배율 능력치를 기본보다 얼마나 달라졌는지로 적는다.</summary>

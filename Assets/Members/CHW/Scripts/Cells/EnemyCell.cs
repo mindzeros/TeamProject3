@@ -15,6 +15,11 @@ namespace CellGame
         /// <summary>이 적을 던진 내 세포.</summary>
         public PlayerCell ThrownBy { get; set; }
 
+        /// <summary>상한 살을 먹고 속이 뒤집힌 상태. 그동안은 아무것도 물지 못한다.</summary>
+        public bool Sick => _sick > 0f;
+        float _sick;
+        public void Sicken(float seconds) => _sick = Mathf.Max(_sick, seconds);
+
         /// <summary>내 세포보다 훨씬 큰 적. 던지거나 끌어당길 수 없다.</summary>
         public bool Giant => Data != null && Data.giant;
         /// <summary>감염과 맵 함정처럼 크기 비율로 깎는 피해가 통하는 정도.</summary>
@@ -58,6 +63,7 @@ namespace CellGame
         protected void ResetState()
         {
             Held = false;
+            _sick = 0f;
             ThrownTimer = 0f;
             ThrownBy = null;
             Heading = Vector2.zero;
@@ -81,7 +87,8 @@ namespace CellGame
         }
 
         /// <summary>보스와 거대 적은 절반만 느려진다.</summary>
-        public override void Slow(float percent, float seconds) => base.Slow(this is BossCell || Giant ? percent * 0.5f : percent, seconds);
+        public override void Slow(float percent, float seconds) => base.Slow(percent * SlowShare, seconds);
+        protected override float SlowShare => this is BossCell || Giant ? 0.5f : 1f;
 
         /// <summary>잠시 쪼그라들었다가 returnSeconds에 걸쳐 되돌아온다. 이미 쪼그라든 상태면 아무 일도 없다.</summary>
         public void Wither(float percent, float seconds, float returnSeconds)
@@ -104,8 +111,16 @@ namespace CellGame
             SetSize(Size + back);
         }
 
+        /// <summary>시간이 멈춘 동안. 제자리에 굳어 있고 아무것도 하지 않는다.</summary>
+        public void Hold()
+        {
+            transform.position = Position;
+            visual.SetVelocity(Vector2.zero);
+        }
+
         public override void Tick(float dt)
         {
+            _sick -= dt;
             if (Held)
             {
                 transform.position = Position;

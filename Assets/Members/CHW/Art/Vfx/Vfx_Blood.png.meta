@@ -1,0 +1,952 @@
+fileFormatVersion: 2
+guid: 1cf79fb0b1010774ba0e316ee12c3f2a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6231174859696455050
+    second: Vfx_Blood_0
+  - first:
+      213: -5852031620377838973
+    second: Vfx_Blood_1
+  - first:
+      213: 3267518298050291875
+    second: Vfx_Blood_2
+  - first:
+      213: -4067552977802352620
+    second: Vfx_Blood_3
+  - first:
+      213: 498830344161559479
+    second: Vfx_Blood_4
+  - first:
+      213: 601621624290709953
+    second: Vfx_Blood_5
+  - first:
+      213: -4479742122736335510
+    second: Vfx_Blood_6
+  - first:
+      213: -5002227807415465863
+    second: Vfx_Blood_7
+  - first:
+      213: -8070192103305379891
+    second: Vfx_Blood_8
+  - first:
+      213: 7488906805704471496
+    second: Vfx_Blood_9
+  - first:
+      213: -3499792842621290296
+    second: Vfx_Blood_10
+  - first:
+      213: 581697917723289902
+    second: Vfx_Blood_11
+  - first:
+      213: -407827870054151307
+    second: Vfx_Blood_12
+  - first:
+      213: 682256866097560301
+    second: Vfx_Blood_13
+  - first:
+      213: -4090879617196949668
+    second: Vfx_Blood_14
+  - first:
+      213: 1415084846879908151
+    second: Vfx_Blood_15
+  - first:
+      213: -8326025322005200408
+    second: Vfx_Blood_16
+  - first:
+      213: -6877191211901830369
+    second: Vfx_Blood_17
+  - first:
+      213: -4460779991295725621
+    second: Vfx_Blood_18
+  - first:
+      213: -6319182421019242121
+    second: Vfx_Blood_19
+  - first:
+      213: -3223257945680495414
+    second: Vfx_Blood_20
+  - first:
+      213: -7894789840173367654
+    second: Vfx_Blood_21
+  - first:
+      213: -4137504870986347217
+    second: Vfx_Blood_22
+  - first:
+      213: -1833753024330708162
+    second: Vfx_Blood_23
+  - first:
+      213: -6538131847509205202
+    second: Vfx_Blood_24
+  - first:
+      213: 703715150836177086
+    second: Vfx_Blood_25
+  - first:
+      213: -1074893844823131249
+    second: Vfx_Blood_26
+  - first:
+      213: -4258909991129924159
+    second: Vfx_Blood_27
+  - first:
+      213: -4049182182286640542
+    second: Vfx_Blood_28
+  - first:
+      213: 5797381028395459245
+    second: Vfx_Blood_29
+  - first:
+      213: -6234728991541886425
+    second: Vfx_Blood_30
+  - first:
+      213: -876015859191273195
+    second: Vfx_Blood_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Vfx_Blood_0
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 159
+        width: 40
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 672c272ba7b6689a0800000000000000
+      internalID: -6231174859696455050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Blood_1
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 160
+        width: 43
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38a76052f3869cea0800000000000000
+      internalID: -5852031620377838973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Blood_2
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 159
+        width: 44
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a8606c749e885d20800000000000000
+      internalID: 3267518298050291875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Blood_3
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 162
+        width: 49
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41822051e162d87c0800000000000000
+      internalID: -4067552977802352620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Blood_4
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 89
+        width: 57
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b38fea1e833ce600800000000000000
+      internalID: 498830344161559479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Blood_5
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 104
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c19a050ea3695800800000000000000
+      internalID: 601621624290709953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Blood_6
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 105
+        width: 31
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6542f82642c4d1c0800000000000000
+      internalID: -4479742122736335510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Blood_7
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 114
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9788b65ef44849ab0800000000000000
+      internalID: -5002227807415465863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Blood_8
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 94
+        width: 26
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcff15d2a0be00090800000000000000
+      internalID: -8070192103305379891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Blood_9
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 113
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c33506df01fde760800000000000000
+      internalID: 7488906805704471496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Blood_10
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 89
+        width: 41
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c87a1cc3fc3e6fc0800000000000000
+      internalID: -3499792842621290296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Blood_11
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 116
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e292b789c2b921800800000000000000
+      internalID: 581697917723289902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Blood_12
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 108
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57b0be386ba175af0800000000000000
+      internalID: -407827870054151307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Blood_13
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 116
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deaf055410dd77900800000000000000
+      internalID: 682256866097560301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Blood_14
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 110
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5ff61e99a64a37c0800000000000000
+      internalID: -4090879617196949668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Blood_15
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 100
+        width: 18
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 731a059bb2463a310800000000000000
+      internalID: 1415084846879908151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Blood_16
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 96
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e109f23514047c80800000000000000
+      internalID: -8326025322005200408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Blood_17
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 100
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1b372a970f4f80a0800000000000000
+      internalID: -6877191211901830369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Blood_18
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 106
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcfe5ad6b302812c0800000000000000
+      internalID: -4460779991295725621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Blood_19
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 90
+        width: 14
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 771514c8111cd48a0800000000000000
+      internalID: -6319182421019242121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Blood_20
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 7
+        width: 57
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acc3248d9ffa443d0800000000000000
+      internalID: -3223257945680495414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Blood_21
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 10
+        width: 132
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9e7a100872107290800000000000000
+      internalID: -7894789840173367654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Blood_22
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 87
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2d0964cd31a496c0800000000000000
+      internalID: -4137504870986347217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Blood_23
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 89
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3b48fa07533d86e0800000000000000
+      internalID: -1833753024330708162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Blood_24
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 95
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2f9b86a9b3e345a0800000000000000
+      internalID: -6538131847509205202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Blood_25
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 82
+        width: 25
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb896a4833914c900800000000000000
+      internalID: 703715150836177086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Blood_26
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 78
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8b30104eb53511f0800000000000000
+      internalID: -1074893844823131249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Blood_27
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 25
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cdb6508def45e4c0800000000000000
+      internalID: -4258909991129924159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Blood_28
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 32
+        width: 33
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26ab6f9324a6ec7c0800000000000000
+      internalID: -4049182182286640542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Blood_29
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 41
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da2a919545f647050800000000000000
+      internalID: 5797381028395459245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Blood_30
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 25
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7220154e30bc979a0800000000000000
+      internalID: -6234728991541886425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Blood_31
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 8
+        width: 38
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 519ab47a734c7d3f0800000000000000
+      internalID: -876015859191273195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Vfx_Blood_0: -6231174859696455050
+      Vfx_Blood_1: -5852031620377838973
+      Vfx_Blood_10: -3499792842621290296
+      Vfx_Blood_11: 581697917723289902
+      Vfx_Blood_12: -407827870054151307
+      Vfx_Blood_13: 682256866097560301
+      Vfx_Blood_14: -4090879617196949668
+      Vfx_Blood_15: 1415084846879908151
+      Vfx_Blood_16: -8326025322005200408
+      Vfx_Blood_17: -6877191211901830369
+      Vfx_Blood_18: -4460779991295725621
+      Vfx_Blood_19: -6319182421019242121
+      Vfx_Blood_2: 3267518298050291875
+      Vfx_Blood_20: -3223257945680495414
+      Vfx_Blood_21: -7894789840173367654
+      Vfx_Blood_22: -4137504870986347217
+      Vfx_Blood_23: -1833753024330708162
+      Vfx_Blood_24: -6538131847509205202
+      Vfx_Blood_25: 703715150836177086
+      Vfx_Blood_26: -1074893844823131249
+      Vfx_Blood_27: -4258909991129924159
+      Vfx_Blood_28: -4049182182286640542
+      Vfx_Blood_29: 5797381028395459245
+      Vfx_Blood_3: -4067552977802352620
+      Vfx_Blood_30: -6234728991541886425
+      Vfx_Blood_31: -876015859191273195
+      Vfx_Blood_4: 498830344161559479
+      Vfx_Blood_5: 601621624290709953
+      Vfx_Blood_6: -4479742122736335510
+      Vfx_Blood_7: -5002227807415465863
+      Vfx_Blood_8: -8070192103305379891
+      Vfx_Blood_9: 7488906805704471496
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

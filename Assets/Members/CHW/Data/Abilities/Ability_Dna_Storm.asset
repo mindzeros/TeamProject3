@@ -19,9 +19,9 @@ MonoBehaviour:
   chance: 100
   cooldown: 0.22
   atTarget: 0
-  jumps: 6
+  jumps: 10
   range: 7
   damage: 4
-  ownPercent: 9
-  amountPercent: 70
+  ownPercent: 14
+  amountPercent: 100
   color: {r: 0.78, g: 0.88, b: 1, a: 1}

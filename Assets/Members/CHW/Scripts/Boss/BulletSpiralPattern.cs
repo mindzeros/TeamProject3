@@ -7,6 +7,7 @@ namespace CellGame
     [CreateAssetMenu(menuName = "세포게임/보스 패턴/나선 탄막", fileName = "Pattern_Spiral")]
     public class BulletSpiralPattern : BossPattern
     {
+        [Tooltip("쏘기 전에 힘을 모으는 시간")] public float windup = 0.7f;
         [Tooltip("나선 갈래 수")] public int arms = 4;
         public float duration = 4f;
         public float fireInterval = 0.12f;
@@ -19,6 +20,7 @@ namespace CellGame
 
         public override IEnumerator Run(BossController boss)
         {
+            yield return boss.Charge(boss.Users(this), windup);
             float angle = Random.value * 360f;
             int arms = boss.More(this.arms);
             float time = 0f;
@@ -30,7 +32,7 @@ namespace CellGame
                 float dir = reverseHalfway && time > duration * 0.5f ? -1f : 1f;
                 angle += spin * fireInterval * dir;
                 time += fireInterval;
-                yield return new WaitForSeconds(fireInterval);
+                yield return new Pause(fireInterval);
             }
         }
     }

@@ -16,6 +16,8 @@ namespace CellGame
             public Vector2 position, velocity;
             public float phase, scale, age;
             public bool ticket;
+            /// <summary>보스에게서 떨어진 살점이면, 먹었을 때 되찾는 크기.</summary>
+            public float flesh;
         }
 
         [SerializeField] SpriteRenderer pelletPrefab;
@@ -63,6 +65,7 @@ namespace CellGame
             Color.RGBToHSV(_color, out float h, out float s, out float v);
             p.renderer.color = Color.HSVToRGB(Mathf.Repeat(h + Random.Range(-hueSpread, hueSpread), 1f), s * Random.Range(0.7f, 1f), v);
             p.scale = Random.Range(0.3f, 0.5f);
+            p.flesh = 0f;
             Place(p, position, velocity);
         }
 
@@ -104,6 +107,20 @@ namespace CellGame
                 AddPellet(center + Random.insideUnitCircle * 0.2f, Random.insideUnitCircle.normalized * Random.Range(force * 0.4f, force));
         }
 
+        /// <summary>보스에게서 뜯겨 나온 살점. 나를 향해 튀고, 보통 먹이보다 크고 값지다.</summary>
+        public void BurstFlesh(Vector2 from, Vector2 dir, int count, float value, Color color)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                Vector2 way = Quaternion.Euler(0f, 0f, Random.Range(-75f, 75f)) * dir;
+                AddPellet(from + Random.insideUnitCircle * 0.3f, way * (Random.Range(7f, 17f) * World.ViewScale));
+                var p = _pellets[_pellets.Count - 1];
+                p.flesh = value;
+                p.scale = Random.Range(0.62f, 0.86f) * Mathf.Sqrt(World.ViewScale);
+                p.renderer.color = Color.Lerp(color, Color.white, Random.Range(0f, 0.25f));
+            }
+        }
+
         /// <summary>center 쪽으로 먹이와 뽑기권을 끌어당긴다.</summary>
         public void Pull(Vector2 center, float range, float amount)
         {
@@ -116,6 +133,19 @@ namespace CellGame
 
         /// <summary>잠깐 동안 화면 안의 먹이가 전부 나에게 빨려 온다.</summary>
         public void Vacuum(float seconds) => _vacuum = seconds;
+
+        /// <summary>이 자리에서 떨어진 먹이가 다시 빨려 들어간다. 되살아나는 보스가 쓴다.</summary>
+        public void SuckInto(Vector2 at, float radius, float dt)
+        {
+            for (int i = _pellets.Count - 1; i >= 0; i--)
+            {
+                var p = _pellets[i];
+                Vector2 to = at - p.position;
+                if (p.ticket || to.sqrMagnitude > radius * radius) continue;
+                if (to.sqrMagnitude < 0.5f) { Return(p); _pellets.RemoveAt(i); continue; }
+                p.velocity = Vector2.Lerp(p.velocity, to.normalized * (radius * 1.1f), 1f - Mathf.Exp(-5f * dt));
+            }
+        }
 
         public void DropTicket(Vector2 position) => AddTicket(position, Random.insideUnitCircle * 3f);
 
@@ -192,12 +222,13 @@ namespace CellGame
             var config = World.Config;
             if (p.ticket)
             {
-                GameFlow.Instance.Run.tickets++;
+                GameFlow.Instance.Run.AddTickets(1);
                 Feel.Instance.TicketPicked(p.position);
             }
             else
             {
-                cell.Grow(config.pelletSize * cell.Stats.Multiplier(StatType.PelletGain));
+                if (p.flesh > 0f) cell.Feast(p.flesh * cell.Stats.Multiplier(StatType.PelletGain));
+                else cell.Grow(config.pelletSize * cell.Stats.Multiplier(StatType.PelletGain));
                 World.Player.GainXp(config.pelletXp);
                 Feel.Instance.PelletEaten(cell, p.position, p.renderer.color);
             }

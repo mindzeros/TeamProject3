@@ -38,9 +38,11 @@ namespace CellGame
                 if (e.enemy == null || _elapsed < e.from || (e.until > 0f && _elapsed > e.until)) continue;
                 _timers[i] -= dt;
                 if (_timers[i] > 0f) continue;
-                _timers[i] += Mathf.Max(0.05f, e.interval);
+                // 뒤쪽 맵일수록 위협적인 적만 더 자주, 더 많이 나온다
+                float more = IsThreat(e.enemy) && !e.enemy.giant ? 1f + World.Level.enemyCount / 100f : 1f;
+                _timers[i] += Mathf.Max(0.05f, e.interval / more);
 
-                int room = Mathf.Min(e.maxAlive - World.CountAlive(e.enemy), World.Config.maxEnemies - World.Enemies.Count);
+                int room = Mathf.Min(Mathf.RoundToInt(e.maxAlive * more) - World.CountAlive(e.enemy), World.Config.maxEnemies - World.Enemies.Count);
                 if (e.enemy.giant) room = Mathf.Min(1, World.Level.giants - World.CountGiants());
                 for (int n = 0; n < e.count && n < room; n++)
                 {
@@ -51,6 +53,8 @@ namespace CellGame
             }
         }
 
+        static bool IsThreat(EnemyData data) => data.playerSizeRatio.y >= ThreatRatio;
+
         /// <summary>정해진 크기와 "내 세포 대비 크기"를 데이터에 적힌 비율로 섞는다.</summary>
         public float RollSize(EnemyData data)
         {
@@ -60,7 +64,7 @@ namespace CellGame
             // 거대 적은 내가 잘게 나뉘어 있어도 작아지지 않는다
             float mine = data.giant ? Mathf.Max(biggest.Size, World.Player.TotalSize * 0.6f) : biggest.Size;
             float relative = mine * Random.Range(data.playerSizeRatio.x, data.playerSizeRatio.y);
-            if (data.playerSizeRatio.y >= ThreatRatio) relative *= 1f + World.Level.enemySize / 100f;
+            if (IsThreat(data)) relative *= 1f + World.Level.enemySize / 100f;
             float size = Mathf.Max(World.Config.deathSize * 1.3f, Mathf.Lerp(fixedSize, relative, data.followPlayerSize));
             return data.giant ? Mathf.Min(size, World.Config.SizeOf(CameraRig.Instance.HalfHeight * World.Config.giantMaxScreen)) : size;
         }

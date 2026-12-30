@@ -12,16 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a58162101e502fd4090b62158d106597, type: 3}
   m_Name: DNA_B_Enzyme
   m_EditorClassIdentifier: Assembly-CSharp::CellGame.DnaData
-  isPlaceholder: 1
+  isPlaceholder: 0
   displayName: "\uB0A0\uCE74\uB85C\uC6B4 \uD6A8\uC18C"
   grade: 1
   description: 
   icon: {fileID: 21300000, guid: d23c485705f052345b078b26c4733cca, type: 3}
   recommended: 0
+  only: 0
+  uselessFor: 
   inGacha: 1
   weight: 1
+  scene: 
   stats:
   - stat: 2
     mode: 1
-    value: 30
+    value: 4
   abilities: []

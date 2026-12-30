@@ -15,8 +15,8 @@ MonoBehaviour:
   isPlaceholder: 0
   interval: 0
   onlyBiggest: 0
-  perCell: 4
-  perCellMax: 70
+  perCell: 6
+  perCellMax: 120
   whenAlone: 0
   againstInfected: 0
   againstSlowed: 0

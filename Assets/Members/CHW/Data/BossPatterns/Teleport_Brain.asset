@@ -16,8 +16,8 @@ MonoBehaviour:
   allBodies: 0
   times: 3
   vanishTime: 0.28
-  warnTime: 0.65
-  distance: 3.5
+  warnTime: 0.8
+  distance: 4.5
   restBetween: 0.5
   burstCount: 14
   burstSpeed: 6

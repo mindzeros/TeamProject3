@@ -16,7 +16,7 @@ MonoBehaviour:
   interval: 0
   onlyBiggest: 0
   trigger: 1
-  chance: 35
+  chance: 50
   cooldown: 0
   atTarget: 0
-  extraPercent: 80
+  extraPercent: 100

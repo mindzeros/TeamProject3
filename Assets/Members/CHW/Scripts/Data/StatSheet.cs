@@ -26,7 +26,8 @@ namespace CellGame
     /// </summary>
     public class StatSheet
     {
-        const int Count = 100;
+        /// <summary>StatType의 가장 큰 번호보다 커야 한다.</summary>
+        const int Count = 128;
         readonly float[] _add = new float[Count];
         readonly float[] _percent = new float[Count];
 

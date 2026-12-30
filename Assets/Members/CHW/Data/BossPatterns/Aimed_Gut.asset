@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CellGame.BulletAimedPattern
   isPlaceholder: 1
   allBodies: 0
-  shots: 4
+  shots: 5
   interval: 0.32
-  perShot: 3
-  spread: 30
+  perShot: 5
+  spread: 44
   windup: 0.45
   speed: 8.5
   bulletRadius: 0.26

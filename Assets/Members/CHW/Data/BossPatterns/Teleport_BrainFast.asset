@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CellGame.TeleportPattern
   isPlaceholder: 1
   allBodies: 0
-  times: 5
+  times: 4
   vanishTime: 0.28
-  warnTime: 0.5
-  distance: 3.5
+  warnTime: 0.7
+  distance: 4.5
   restBetween: 0.5
   burstCount: 16
   burstSpeed: 6

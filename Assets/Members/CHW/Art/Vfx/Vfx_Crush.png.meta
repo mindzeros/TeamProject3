@@ -1,0 +1,1134 @@
+fileFormatVersion: 2
+guid: 497f04ec5ac81de4ba6e26066f905966
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3120733992931984232
+    second: Vfx_Crush_0
+  - first:
+      213: 7271215875087835767
+    second: Vfx_Crush_1
+  - first:
+      213: -3946450692015005177
+    second: Vfx_Crush_2
+  - first:
+      213: 3820286820910012700
+    second: Vfx_Crush_3
+  - first:
+      213: 2703879594136061590
+    second: Vfx_Crush_4
+  - first:
+      213: 88140087592540036
+    second: Vfx_Crush_5
+  - first:
+      213: 7221576309587925519
+    second: Vfx_Crush_6
+  - first:
+      213: 652283691089868097
+    second: Vfx_Crush_7
+  - first:
+      213: -4016278891791185284
+    second: Vfx_Crush_8
+  - first:
+      213: 1888600412264223938
+    second: Vfx_Crush_9
+  - first:
+      213: 3012383810855091299
+    second: Vfx_Crush_10
+  - first:
+      213: 6734968086626423051
+    second: Vfx_Crush_11
+  - first:
+      213: -3695766341979524498
+    second: Vfx_Crush_12
+  - first:
+      213: 6939673511184663359
+    second: Vfx_Crush_13
+  - first:
+      213: -9137784173711394324
+    second: Vfx_Crush_14
+  - first:
+      213: 5800809837679345269
+    second: Vfx_Crush_15
+  - first:
+      213: 524838544750342910
+    second: Vfx_Crush_16
+  - first:
+      213: 2261554970812171115
+    second: Vfx_Crush_17
+  - first:
+      213: -1068227388900580858
+    second: Vfx_Crush_18
+  - first:
+      213: -633871143089902322
+    second: Vfx_Crush_19
+  - first:
+      213: -4447283002941785244
+    second: Vfx_Crush_20
+  - first:
+      213: -8194632354160393481
+    second: Vfx_Crush_21
+  - first:
+      213: -904112930515497397
+    second: Vfx_Crush_22
+  - first:
+      213: -9017656582263619520
+    second: Vfx_Crush_23
+  - first:
+      213: 6767457854884758936
+    second: Vfx_Crush_24
+  - first:
+      213: 6442459427515665100
+    second: Vfx_Crush_25
+  - first:
+      213: -1573966239351954515
+    second: Vfx_Crush_26
+  - first:
+      213: -2150430482081110051
+    second: Vfx_Crush_27
+  - first:
+      213: 8800401039090389202
+    second: Vfx_Crush_28
+  - first:
+      213: 4753887555767357304
+    second: Vfx_Crush_29
+  - first:
+      213: -3571232655475326951
+    second: Vfx_Crush_30
+  - first:
+      213: 2831574772798166226
+    second: Vfx_Crush_31
+  - first:
+      213: 3860946694792234555
+    second: Vfx_Crush_32
+  - first:
+      213: -2598171752391685575
+    second: Vfx_Crush_33
+  - first:
+      213: -5260280454941236898
+    second: Vfx_Crush_34
+  - first:
+      213: 4660812800527473206
+    second: Vfx_Crush_35
+  - first:
+      213: -3065930423673062869
+    second: Vfx_Crush_36
+  - first:
+      213: 6174388018661987290
+    second: Vfx_Crush_37
+  - first:
+      213: 6470735584170843274
+    second: Vfx_Crush_38
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Vfx_Crush_0
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 150
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 863823f38031f4b20800000000000000
+      internalID: 3120733992931984232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_1
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 146
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 772aac7505c88e460800000000000000
+      internalID: 7271215875087835767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_2
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 140
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 702e9da31046b39c0800000000000000
+      internalID: -3946450692015005177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_3
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 67
+        width: 62
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1992747f92640530800000000000000
+      internalID: 3820286820910012700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_4
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 8
+        width: 62
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69648e34a2c168520800000000000000
+      internalID: 2703879594136061590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_5
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 18
+        width: 52
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 487dc6351f2293100800000000000000
+      internalID: 88140087592540036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_6
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 115
+        width: 22
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0a5d5b5461383460800000000000000
+      internalID: 7221576309587925519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_7
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 104
+        width: 29
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1453134af806d0900800000000000000
+      internalID: 652283691089868097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_8
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 98
+        width: 25
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7a03e780af4348c0800000000000000
+      internalID: -4016278891791185284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_9
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 119
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c45aa79118a53a10800000000000000
+      internalID: 1888600412264223938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_10
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 114
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36cb72d9d132ec920800000000000000
+      internalID: 3012383810855091299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_11
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 89
+        width: 13
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b01d5f89ac9677d50800000000000000
+      internalID: 6734968086626423051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_12
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 97
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e62377dc71006bcc0800000000000000
+      internalID: -3695766341979524498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_13
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 91
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f33895b5a4cae4060800000000000000
+      internalID: 6939673511184663359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_14
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 103
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce9feb345b1103180800000000000000
+      internalID: -9137784173711394324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_15
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 87
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57ef77830dd908050800000000000000
+      internalID: 5800809837679345269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_16
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 92
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef2f64030e9984700800000000000000
+      internalID: 524838544750342910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_17
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 104
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6347438348a26f10800000000000000
+      internalID: 2261554970812171115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_18
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 95
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 602ec3979d4ec21f0800000000000000
+      internalID: -1068227388900580858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_19
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 94
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0d61c2cd890437f0800000000000000
+      internalID: -633871143089902322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_20
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 77
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46bb50aeba31842c0800000000000000
+      internalID: -4447283002941785244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_21
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 81
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f2c8597a41d64e80800000000000000
+      internalID: -8194632354160393481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_22
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 83
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4e49c37412f373f0800000000000000
+      internalID: -904112930515497397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_23
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 82
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 040c6b3bd19dad280800000000000000
+      internalID: -9017656582263619520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_24
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 93
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89545d04017daed50800000000000000
+      internalID: 6767457854884758936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_25
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 82
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cca00f837b6386950800000000000000
+      internalID: 6442459427515665100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_26
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 73
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da328f66b06282ae0800000000000000
+      internalID: -1573966239351954515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_27
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 81
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd72269bed22822e0800000000000000
+      internalID: -2150430482081110051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_28
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 77
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d016f75e1e412a70800000000000000
+      internalID: 8800401039090389202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_29
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 81
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87fc9a77b8339f140800000000000000
+      internalID: 4753887555767357304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_30
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 81
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9104e1032de607ec0800000000000000
+      internalID: -3571232655475326951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_31
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 83
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d49797e046cb4720800000000000000
+      internalID: 2831574772798166226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_32
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 69
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b364fcf0096d49530800000000000000
+      internalID: 3860946694792234555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_33
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 63
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93a4d319e8071fbd0800000000000000
+      internalID: -2598171752391685575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_34
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 74
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e512c40ebcabff6b0800000000000000
+      internalID: -5260280454941236898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_35
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 75
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63a980c4c888ea040800000000000000
+      internalID: 4660812800527473206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_36
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 66
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2a77ee0680a375d0800000000000000
+      internalID: -3065930423673062869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_37
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 63
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad396cd8035dfa550800000000000000
+      internalID: 6174388018661987290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Crush_38
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 63
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8c9bf9fabbacc950800000000000000
+      internalID: 6470735584170843274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Vfx_Crush_0: 3120733992931984232
+      Vfx_Crush_1: 7271215875087835767
+      Vfx_Crush_10: 3012383810855091299
+      Vfx_Crush_11: 6734968086626423051
+      Vfx_Crush_12: -3695766341979524498
+      Vfx_Crush_13: 6939673511184663359
+      Vfx_Crush_14: -9137784173711394324
+      Vfx_Crush_15: 5800809837679345269
+      Vfx_Crush_16: 524838544750342910
+      Vfx_Crush_17: 2261554970812171115
+      Vfx_Crush_18: -1068227388900580858
+      Vfx_Crush_19: -633871143089902322
+      Vfx_Crush_2: -3946450692015005177
+      Vfx_Crush_20: -4447283002941785244
+      Vfx_Crush_21: -8194632354160393481
+      Vfx_Crush_22: -904112930515497397
+      Vfx_Crush_23: -9017656582263619520
+      Vfx_Crush_24: 6767457854884758936
+      Vfx_Crush_25: 6442459427515665100
+      Vfx_Crush_26: -1573966239351954515
+      Vfx_Crush_27: -2150430482081110051
+      Vfx_Crush_28: 8800401039090389202
+      Vfx_Crush_29: 4753887555767357304
+      Vfx_Crush_3: 3820286820910012700
+      Vfx_Crush_30: -3571232655475326951
+      Vfx_Crush_31: 2831574772798166226
+      Vfx_Crush_32: 3860946694792234555
+      Vfx_Crush_33: -2598171752391685575
+      Vfx_Crush_34: -5260280454941236898
+      Vfx_Crush_35: 4660812800527473206
+      Vfx_Crush_36: -3065930423673062869
+      Vfx_Crush_37: 6174388018661987290
+      Vfx_Crush_38: 6470735584170843274
+      Vfx_Crush_4: 2703879594136061590
+      Vfx_Crush_5: 88140087592540036
+      Vfx_Crush_6: 7221576309587925519
+      Vfx_Crush_7: 652283691089868097
+      Vfx_Crush_8: -4016278891791185284
+      Vfx_Crush_9: 1888600412264223938
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

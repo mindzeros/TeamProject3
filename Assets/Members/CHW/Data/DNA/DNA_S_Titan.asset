@@ -15,19 +15,19 @@ MonoBehaviour:
   isPlaceholder: 0
   displayName: "\uD0C0\uC774\uD0C4"
   grade: 3
-  description: "\uD310\uC815 \uD06C\uAE30 +{s0}%, \uAC70\uBB3C \uD53C\uD574 +{s2}%, \uC0BC\uD0A4\uB294 \uCC28\uC774 -{s1}%"
+  description: 
   icon: {fileID: 21300000, guid: 3a43212a82f7f684ab54ff59a2ade20e, type: 3}
-  recommended: 1
+  recommended: 0
+  only: 0
+  uselessFor: 
   inGacha: 1
   weight: 1
+  scene: 
   stats:
   - stat: 4
     mode: 1
-    value: 60
-  - stat: 85
-    mode: 1
-    value: -70
+    value: 100
   - stat: 83
     mode: 1
-    value: 100
+    value: 150
   abilities: []

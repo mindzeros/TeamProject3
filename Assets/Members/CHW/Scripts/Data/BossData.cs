@@ -13,6 +13,7 @@ namespace CellGame
         [Tooltip("이 단계의 이동 속도 배율")] public float speed = 0.5f;
         [Tooltip("위 패턴을 쓰는 동안 함께 쏘는 탄막. 원이나 나선 패턴만 넣는다. 비워 두면 없음")] public BossPattern cover;
         [Tooltip("함께 쏘는 탄막이 한 번 끝나고 다시 나올 때까지")] public float coverRest = 2f;
+        [Tooltip("보스를 가운데 두고 둘러싸는 전기 벽의 반지름. 화면이 멀어지면 같이 커진다. 나가면 다친다. 0이면 없음")] public float wallRadius;
     }
 
     /// <summary>
@@ -29,8 +30,11 @@ namespace CellGame
 
         [Header("크기")]
         [Tooltip("최소 크기")] public float size = 300f;
-        [Tooltip("내 크기 합계의 이 배수보다 작으면 여기까지 키운다. 0이면 끔")] public float playerSizeRatio = 1.8f;
+        [Tooltip("난이도 표의 고정 크기에 적용하는 너비 배율. 1.2면 너비가 20% 늘고 크기는 1.44배가 된다")] [Min(0.01f)] public float bulk = 1f;
         [Tooltip("몇 마리로 나뉘어 나오나. 2 이상이면 군체 보스. 전부 없애야 이긴다")] [Min(1)] public int bodyCount = 1;
+
+        /// <summary>군체는 모든 몸의 합계. 내 세포의 크기나 개수는 영향을 주지 않는다.</summary>
+        public float StartSizeAt(StageLevel level) => Mathf.Max(size, level.bossSize * bulk * bulk);
 
         [Header("공격 대가")]
         [Tooltip("탄 하나를 쏠 때마다 보스가 잃는 크기 (전체의 %). 쏠수록 작아져서 언젠가 먹을 수 있게 된다")] public float sizeCostPerBullet = 0.08f;
@@ -38,6 +42,11 @@ namespace CellGame
 
         [Header("단계")]
         public List<BossPhase> phases = new List<BossPhase>();
+
+        [Header("부활")]
+        [Tooltip("쓰러지면 이 모습으로 되살아나 다시 싸운다. 비워 두면 그대로 끝")] public BossData nextForm;
+        [Tooltip("쓰러진 뒤 다시 일어날 때까지 (초)")] public float reviveSeconds = 4.4f;
+        [Tooltip("보스가 쓰러져 있는 동안 내가 살점을 빨아먹고 되찾는 크기: 이 보스전에 들어올 때 크기의 %까지. 이미 그보다 크면 그대로")] public float recoverPercent = 45f;
 
         [Header("보상")]
         [Tooltip("통째로 다 먹었을 때 얻는 경험치. 군체 보스는 모두 합한 값")] public float xp = 80f;

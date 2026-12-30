@@ -15,7 +15,8 @@ namespace CellGame
     {
         static readonly Dictionary<StatType, string> Names = new Dictionary<StatType, string>();
         static readonly Regex Token = new Regex(@"\{(s|a)(\d)(?:\.(\w+))?\}");
-        static readonly Regex Figure = new Regex(@"[+\-]?\d+(?:\.\d+)?(?:%|초|배|개|번|발|마리)?");
+        static readonly Regex Field = new Regex(@"\{(\w+)\}");
+        static readonly Regex Figure = new Regex(@"[+\-]?\d+(?:\.\d+)?(?:~\d+)?(?:%|초|배|개|번|발|마리|줄)?");
 
         public static string NameOf(StatType stat)
         {
@@ -32,12 +33,12 @@ namespace CellGame
         /// <summary>글 속의 수치만 다른 색으로 칠한다. 글자 칸에 Rich Text가 켜져 있어야 한다.</summary>
         public static string Mark(string text, Color? color = null)
         {
-            string hex = ColorUtility.ToHtmlStringRGB(color ?? Palette.Blood);
+            string hex = ColorUtility.ToHtmlStringRGB(color ?? Palette.Figure);
             return Figure.Replace(text, m => $"<color=#{hex}>{m.Value}</color>");
         }
 
         /// <summary>특수 효과 설명과 능력치를 한 줄씩 이어 붙인다. 수치에는 색이 들어간다.</summary>
-        /// <param name="figure">수치 색. 비우면 종이 위에서 잘 보이는 빨강</param>
+        /// <param name="figure">수치 색. 비우면 늘 쓰는 밝은 호박색</param>
         public static string Describe(string special, IReadOnlyList<StatModifier> stats, IReadOnlyList<CellAbility> abilities = null, Color? figure = null)
         {
             var used = new HashSet<int>();
@@ -50,21 +51,6 @@ namespace CellGame
                 if (sb.Length > 0) sb.Append('\n');
                 sb.Append(NameOf(stats[i].stat));
                 if (!IsSwitch(stats[i].stat)) sb.Append(' ').Append(Signed(stats[i], 1));
-            }
-            return Mark(sb.ToString(), figure);
-        }
-
-        /// <summary>여러 번 살 수 있는 강화의 설명. 지금까지 쌓인 값과 하나 더 샀을 때의 값을 함께 적는다.</summary>
-        public static string DescribeLevel(IReadOnlyList<StatModifier> stats, int level, int maxLevel, Color? figure = null)
-        {
-            var sb = new StringBuilder();
-            foreach (var m in stats)
-            {
-                if (sb.Length > 0) sb.Append('\n');
-                sb.Append(NameOf(m.stat)).Append(' ');
-                if (level > 0) sb.Append(Signed(m, level));
-                if (level > 0 && level < maxLevel) sb.Append(" → ");
-                if (level < maxLevel) sb.Append(Signed(m, level + 1));
             }
             return Mark(sb.ToString(), figure);
         }
@@ -89,10 +75,20 @@ namespace CellGame
             return value is float f ? Number(f) : value != null ? value.ToString() : "?";
         }
 
+        /// <summary>글 속의 {칸 이름}을 from에 적힌 값으로 바꾼다. 두 값짜리 칸은 "2~4"가 된다.</summary>
+        /// <param name="tune">적기 전에 값을 고친다. 칸 이름과 원래 값이 들어온다</param>
+        public static string Fill(string text, object from, System.Func<string, float, float> tune) => string.IsNullOrEmpty(text) ? "" : Field.Replace(text, m =>
+        {
+            string name = m.Groups[1].Value;
+            var value = from.GetType().GetField(name)?.GetValue(from);
+            return value is float f ? Number(tune(name, f)) : value is int n ? Number(tune(name, n)) : value is Vector2Int two ? two.x + "~" + two.y : "?";
+        });
+
         public static string Number(float value) => value.ToString("0.##");
 
-        static bool IsSwitch(StatType s) => s == StatType.CanMerge || s == StatType.PelletBlock || s == StatType.ThrowReturn || s == StatType.ThrowGiant;
+        public static bool IsSwitch(StatType s) => s == StatType.PelletBlock || s == StatType.ThrowReturn || s == StatType.ThrowGiant || s == StatType.TendrilPull;
         /// <summary>더하기로 적어도 단위가 %인 능력치.</summary>
-        static bool IsPercent(StatType s) => s == StatType.DamageResist || s == StatType.BulletResist || s == StatType.SoloSize || s == StatType.Recover || s == StatType.ThrowSizeLimit || s == StatType.ThrowCharge || s == StatType.InfectPower || s == StatType.IdleDrain;
+        static bool IsPercent(StatType s) => s == StatType.DamageResist || s == StatType.BulletResist || s == StatType.SoloSize || s == StatType.Recover || s == StatType.ThrowSizeLimit || s == StatType.ThrowCharge || s == StatType.InfectPower || s == StatType.IdleDrain
+            || s == StatType.Venom || s == StatType.FuryPower || s == StatType.CritChance || s == StatType.Dodge || s == StatType.KillHeal || s == StatType.Rot || s == StatType.LastBurst || s == StatType.TendrilSlow;
     }
 }

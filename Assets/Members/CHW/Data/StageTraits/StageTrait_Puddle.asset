@@ -15,6 +15,7 @@ MonoBehaviour:
   isPlaceholder: 0
   displayName: "\uB3C5 \uC6C5\uB369\uC774"
   icon: {fileID: 21300000, guid: e8bd501013488db4588313a813d845f4, type: 3}
+  description: "\uBC1F\uACE0 \uC788\uC73C\uBA74 \uCD08\uB2F9 \uD06C\uAE30 -{hurtPercent}%\n\uC801\uC740 \uCD08\uB2F9 -{hurtEnemyPercent}%"
   interval: 1.7
   radius: {x: 1.5, y: 3.4}
   life: 10

@@ -17,6 +17,7 @@ MonoBehaviour:
   mapPosition: {x: 0.5, y: 0.92788464}
   isFinal: 1
   trait: {fileID: 11400000, guid: 70b0412bc022c1249ad9bdc61c06eb3c, type: 2}
+  danger: 5
   rounds:
   - duration: 40
     spawns:
@@ -31,7 +32,7 @@ MonoBehaviour:
       until: 0
       interval: 3.2
       count: 1
-      maxAlive: 4
+      maxAlive: 3
     - enemy: {fileID: 11400000, guid: 72268b1beb42c5847a71ed8bcf9bdf1c, type: 2}
       from: 9
       until: 0
@@ -57,7 +58,7 @@ MonoBehaviour:
       until: 0
       interval: 3
       count: 1
-      maxAlive: 4
+      maxAlive: 3
     - enemy: {fileID: 11400000, guid: bac44114714a92d408ec76f2f16f4a43, type: 2}
       from: 4
       until: 0
@@ -85,9 +86,9 @@ MonoBehaviour:
     count: 1
     maxAlive: 6
   arenaRadius: 0
-  pelletCount: 320
+  pelletCount: 130
   debrisCount: 14
-  ticketsOnMap: 1
+  ticketsOnMap: 0
   clearTickets: 2
   tissueDark: {r: 0.078431375, g: 0.015686275, b: 0.0627451, a: 1}
   tissueMid: {r: 0.3529412, g: 0.08235294, b: 0.28235295, a: 1}

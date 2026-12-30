@@ -6,7 +6,7 @@ namespace CellGame
     /// <summary>메인 화면. 연구와 도감도 여기서 연다.</summary>
     public class TitleView : UiScreen
     {
-        [SerializeField] Button startButton;
+        [SerializeField] FleshButton startButton;
         [SerializeField] Button metaButton;
         [SerializeField] Button codexButton;
         [SerializeField] Button quitButton;
@@ -16,7 +16,7 @@ namespace CellGame
         protected override void Awake()
         {
             base.Awake();
-            startButton.onClick.AddListener(() => GameFlow.Instance.StartRun());
+            startButton.GetComponent<Button>().onClick.AddListener(() => GameFlow.Instance.StartRun());
             metaButton.onClick.AddListener(() => OpenMeta(true));
             codexButton.onClick.AddListener(() => GameFlow.Instance.OpenCodex());
             quitButton.onClick.AddListener(() => GameFlow.Instance.QuitGame());

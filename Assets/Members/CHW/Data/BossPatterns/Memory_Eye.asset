@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4e967e568a7ffe8f56dca107b36cc84, type: 3}
+  m_Name: Memory_Eye
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.MemoryPattern
+  isPlaceholder: 0
+  allBodies: 0
+  memories: 2
+  attacks: 2
+  morphTime: 0.45

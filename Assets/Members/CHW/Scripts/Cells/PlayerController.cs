@@ -27,6 +27,10 @@ namespace CellGame
         public PlayerCell Biggest { get; private set; }
         public ThrowController Thrower => thrower;
         public DashController Dash => dash;
+        public bool FollowedMouse { get; private set; }
+        bool _mouseMoved;
+        Vector2? _firstPointer;
+        float _followDistance;
 
         /// <summary>자동 시연이나 테스트에서 마우스 대신 쓸 목표 지점. 비어 있으면 마우스를 따른다.</summary>
         public Vector2? AimOverride { get; set; }
@@ -73,6 +77,9 @@ namespace CellGame
         public void BeginRun()
         {
             ClearCells();
+            FollowedMouse = _mouseMoved = false;
+            _firstPointer = null;
+            _followDistance = 0f;
             RebuildStats();
             SpawnCell(Vector2.zero, SharedStats.Get(StatType.StartSize, Config.startSize));
             Refresh();
@@ -110,7 +117,7 @@ namespace CellGame
             Refresh();
         }
 
-        /// <summary>새 맵에 들어갈 때 세포들을 가운데로 모은다. 크기와 DNA는 그대로다.</summary>
+        /// <summary>새 맵에 들어갈 때 세포들을 가운데로 모은다. 크기는 그대로다.</summary>
         public void GatherAtCenter()
         {
             for (int i = 0; i < Cells.Count; i++)
@@ -172,10 +179,19 @@ namespace CellGame
                 float slow = Mathf.Clamp01(to.magnitude / Mathf.Max(0.4f, cell.Radius));
                 Vector2 want = to.sqrMagnitude > 0.0001f ? to.normalized * (speed * slow) : Vector2.zero;
                 cell.Velocity = Vector2.Lerp(cell.Velocity, want, 1f - Mathf.Exp(-Config.moveResponse * dt));
+                Vector2 before = cell.Position;
                 cell.Tick(dt);
+                // 첫 화면에서 커서가 이미 세포 밖에 있거나, 밀려나기만 한 경우는 제외한다.
+                if (!FollowedMouse && _mouseMoved && cell == Biggest && !AimOverride.HasValue)
+                {
+                    float forward = Vector2.Dot(cell.Position - before, to.normalized);
+                    _followDistance += Mathf.Clamp(forward, 0f, cell.Velocity.magnitude * dt);
+                    FollowedMouse = _followDistance >= 0.4f;
+                }
             }
 
             TickIdle(dt);
+            TickRot(dt);
             ResolveOwnCells(dt);
             thrower.Tick(dt);
             SpawnHatched();
@@ -186,16 +202,34 @@ namespace CellGame
             Refresh();
         }
 
+        /// <summary>적과 싸우는 시간인지. 라운드가 끝난 뒤나 보스가 되살아나는 동안은 아니다.</summary>
+        static bool InFight
+        {
+            get
+            {
+                var flow = GameFlow.Instance;
+                var boss = CellWorld.Instance.Boss;
+                return (flow.State == GameState.Fighting && flow.RoundTimeLeft > 0f) || (flow.State == GameState.Boss && boss.Active && !boss.Reviving);
+            }
+        }
+
+        /// <summary>나뉘어 있는 더 좀비는 계속 썩는다. 잘게 나뉠수록 빨리 썩고, 뜯어 먹는 동안은 멈춘다.</summary>
+        void TickRot(float dt)
+        {
+            if (Cells.Count < 2 || Gathering || !SharedStats.Has(StatType.Rot) || !InFight) return;
+            float worse = Mathf.Min(Config.rotWorst, 1f + (Cells.Count - 2) * Config.rotPerCell / 100f);
+            for (int i = Cells.Count - 1; i >= 0; i--)
+                if (i < Cells.Count) Cells[i].Decay(Cells[i].Stats.Get(StatType.Rot) * worse, dt);
+        }
+
         /// <summary>
         /// 가만히 있으면 굶는 세포(서큐버스)를 줄인다. 오래 서 있을수록 빨리 줄어든다.
-        /// 밀고 있는데 큰 적에게 막힌 것은 멈춘 것으로 치지 않는다. 그래야 붙어서 빨아먹을 수 있다.
+        /// 밀고 있는데 큰 적에게 막힌 것은 멈춘 것으로 치지 않는다. 굶기려는 것은 가만히 서 있을 때뿐이다.
         /// </summary>
         void TickIdle(float dt)
         {
             const float beat = 0.5f;
-            var flow = GameFlow.Instance;
-            bool fighting = (flow.State == GameState.Fighting && flow.RoundTimeLeft > 0f) || (flow.State == GameState.Boss && CellWorld.Instance.Boss.Active);
-            if (!fighting || !SharedStats.Has(StatType.IdleDrain)) { _idle = 0f; return; }
+            if (!InFight || !SharedStats.Has(StatType.IdleDrain)) { _idle = 0f; return; }
 
             // 나뉜 세포들이 마우스 둘레에 뭉쳐 서로 밀고 있는 것도 멈춘 것이므로, 속도를 전부 더해서 본다
             Vector2 move = Vector2.zero;
@@ -223,6 +257,11 @@ namespace CellGame
             var mouse = Mouse.current;
             if (mouse == null) return;
             Vector2 screen = mouse.position.ReadValue();
+            if (!_mouseMoved && Time.deltaTime > 0f)
+            {
+                _firstPointer ??= screen;
+                _mouseMoved = (screen - _firstPointer.Value).sqrMagnitude >= 4f || mouse.delta.ReadValue().sqrMagnitude > 0f;
+            }
             AimPoint = _camera.ScreenToWorldPoint(new Vector3(screen.x, screen.y, -_camera.transform.position.z));
         }
 
@@ -256,7 +295,7 @@ namespace CellGame
 
         // ───────────────────────── 분열과 합체 ─────────────────────────
 
-        /// <summary>큰 세포부터 마우스 방향으로 둘로 나뉜다. 새 세포의 DNA 칸은 비어 있다.</summary>
+        /// <summary>큰 세포부터 마우스 방향으로 둘로 나뉜다. 광란 능력치가 있으면 둘 다 날뛴다.</summary>
         public void Split()
         {
             _gather = 0f;
@@ -281,9 +320,10 @@ namespace CellGame
                 cell.Knock -= dir * (Config.splitForce * 0.18f);
                 child.Visual.Pull(-dir, 0.4f);
                 cell.Visual.Pull(dir, 0.35f);
-                child.MergeTimer = cell.MergeTimer = Config.mergeCooldown;
                 child.SplitTimer = cell.SplitTimer = Config.splitCooldown;
                 cell.ResetPeak();
+                cell.Enrage();
+                child.Enrage();
                 cell.Raise(AbilityTrigger.Split, child, child.Position, half);
                 Feel.Instance.Play(FeelEvent.Split, cell.Position + dir * cell.Radius, 1f, CellColor);
                 any = true;
@@ -303,7 +343,6 @@ namespace CellGame
             }
             _gather = Config.gatherTime;
             _mergeBeat = 0f;
-            Run.hasMerged = true;
             foreach (var cell in Cells)
                 if (cell != Biggest) cell.Visual.Pull((Biggest.Position - cell.Position).normalized, 0.4f);
         }
@@ -323,7 +362,7 @@ namespace CellGame
             foreach (var (at, size) in _hatching)
             {
                 var cell = SpawnCell(at, size);
-                cell.MergeTimer = Config.mergeCooldown;
+                cell.Enrage();
                 cell.Visual.Punch(0.8f);
                 Feel.Instance.Play(FeelEvent.Split, at, 0.9f, CellColor);
             }
@@ -359,11 +398,6 @@ namespace CellGame
                         Merge(a, b);
                         continue;
                     }
-                    if ((a.CanMerge || b.CanMerge) && a.MergeTimer <= 0f && b.MergeTimer <= 0f)
-                    {
-                        Merge(a, b);
-                        continue;
-                    }
                     float d = Mathf.Max(0.001f, diff.magnitude);
                     Vector2 dir = d > 0.002f ? diff / d : Random.insideUnitCircle.normalized;
                     CellWorld.Separate(a, b, dir, reach - d, 8f * dt);
@@ -371,87 +405,21 @@ namespace CellGame
             }
         }
 
-        /// <summary>
-        /// 둘을 하나로 합친다. 한쪽에라도 합체 DNA가 있으면 양쪽 DNA가 전부 남는다.
-        /// 없으면 칸 수만큼 등급이 높은 것만 남고, 나머지는 보관함으로 돌아간다.
-        /// </summary>
+        /// <summary>둘을 하나로 합친다. 큰 쪽이 남는다.</summary>
         void Merge(PlayerCell a, PlayerCell b)
         {
             var keep = a.Size >= b.Size ? a : b;
             var gone = keep == a ? b : a;
             Vector2 dir = (gone.Position - keep.Position).normalized;
             keep.SetSize(keep.Size + gone.Size);
-            bool keepAll = a.CanMerge || b.CanMerge;
-            int slots = keep.DnaCapacity;
-            keep.Dna.AddRange(gone.Dna);
-            while (!keepAll && keep.Dna.Count > slots)
-            {
-                int weakest = keep.Dna.Count - 1;
-                for (int i = weakest - 1; i >= 0; i--) if (keep.Dna[i].grade < keep.Dna[weakest].grade) weakest = i;
-                Run.storage.Add(keep.Dna[weakest]);
-                keep.Dna.RemoveAt(weakest);
-            }
-            keep.Rebuild();
             keep.ResetPeak();
             Cells.Remove(gone);
             Recycle(gone);
+            Run.hasMerged = true;
             keep.Raise(AbilityTrigger.Merge, null, keep.Position, keep.Size);
             keep.Visual.Pull(dir, 0.35f);
             keep.Visual.Punch(0.5f);
             Feel.Instance.Play(FeelEvent.Merge, keep.Position, 1f, CellColor);
-        }
-
-        // ───────────────────────── DNA 자동 장착 ─────────────────────────
-
-        /// <summary>자동 장착으로 달라질 것이 있는지. 빈칸을 채울 수 있거나, 붙어 있는 것보다 등급이 높은 DNA가 보관함에 있을 때다.</summary>
-        public bool CanAutoEquip
-        {
-            get
-            {
-                if (Run.storage.Count == 0) return false;
-                foreach (var cell in Cells)
-                {
-                    if (cell.Dna.Count < cell.DnaCapacity) return true;
-                    foreach (var mine in cell.Dna)
-                        if (Run.storage.Exists(d => d.grade > mine.grade && !cell.Dna.Contains(d))) return true;
-                }
-                return false;
-            }
-        }
-
-        /// <summary>
-        /// 보관함의 DNA를 모든 세포에 나눠 붙인다. 큰 세포부터 좋은 것을 한 개씩 돌아가며 받고,
-        /// 빈칸이 없으면 붙어 있는 것 중 등급이 더 낮은 것과 바꾼다. 한 세포에 같은 DNA는 되도록 겹치지 않는다.
-        /// </summary>
-        public void AutoEquip()
-        {
-            var storage = Run.storage;
-            var tech = Run.tech != null ? Run.tech.type : TechType.None;
-            bool Suits(DnaData d) => tech != TechType.None && d.recommended == tech;
-            int Better(DnaData a, DnaData b) => a.grade != b.grade ? b.grade.CompareTo(a.grade)
-                : Suits(a) != Suits(b) ? Suits(b).CompareTo(Suits(a)) : string.CompareOrdinal(a.name, b.name);
-            var order = new List<PlayerCell>(Cells);
-            order.Sort((a, b) => b.Size.CompareTo(a.Size));
-
-            storage.Sort(Better);
-            for (int slot = 0; slot < Config.dnaSlots; slot++)
-                foreach (var cell in order)
-                {
-                    if (storage.Count == 0 || cell.Dna.Count > slot) continue;
-                    int pick = Mathf.Max(0, storage.FindIndex(d => !cell.Dna.Contains(d)));
-                    cell.Dna.Add(storage[pick]);
-                    storage.RemoveAt(pick);
-                }
-
-            foreach (var cell in order)
-                for (int slot = 0; slot < cell.Dna.Count; slot++)
-                {
-                    int pick = storage.FindIndex(d => d.grade > cell.Dna[slot].grade && !cell.Dna.Contains(d));
-                    if (pick < 0) continue;
-                    (cell.Dna[slot], storage[pick]) = (storage[pick], cell.Dna[slot]);
-                    storage.Sort(Better);
-                }
-            foreach (var cell in Cells) cell.Rebuild();
         }
 
         // ───────────────────────── 성장과 죽음 ─────────────────────────
@@ -473,9 +441,6 @@ namespace CellGame
 
         public void OnCellDied(PlayerCell cell, Cell killer)
         {
-            // DNA는 잃지 않고 보관함으로 돌아간다
-            Run.storage.AddRange(cell.Dna);
-            cell.Dna.Clear();
             Feel.Instance.PlayerCellDied(cell, killer);
             Cells.Remove(cell);
             Recycle(cell);

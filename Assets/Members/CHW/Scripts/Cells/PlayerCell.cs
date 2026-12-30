@@ -3,13 +3,11 @@ using UnityEngine;
 
 namespace CellGame
 {
-    /// <summary>내 세포 하나. DNA는 세포마다 따로 가진다.</summary>
+    /// <summary>내 세포 하나. 능력치와 특수 능력은 모든 세포가 똑같이 쓴다.</summary>
     public class PlayerCell : Cell
     {
         class SpeedBuff { public object key; public float percent, timer; }
 
-        public readonly List<DnaData> Dna = new List<DnaData>();
-        public float MergeTimer { get; set; }
         public float SplitTimer { get; set; }
         /// <summary>지금 대쉬로 날아가는 중인지. 큰 적을 들이받으면 이 세포만 멈춘다.</summary>
         public bool Dashing { get; set; }
@@ -19,6 +17,7 @@ namespace CellGame
         public float Solo { get; private set; } = 1f;
 
         public static readonly Color Rim = Palette.Paper.WithAlpha(0.9f);
+        static readonly Color FuryRim = new Color(1f, 0.45f, 0.1f, 1f);
 
         readonly List<CellAbility> _abilities = new List<CellAbility>();
         readonly Dictionary<CellAbility, float> _timers = new Dictionary<CellAbility, float>();
@@ -27,9 +26,10 @@ namespace CellGame
         PlayerController _owner;
         float _lost;
 
-        /// <summary>기본은 2칸. 합체로 더 많이 가지게 되면 그만큼 칸도 늘어난 채로 유지된다.</summary>
-        public int DnaCapacity => Mathf.Max(Config.dnaSlots, Dna.Count);
-        public bool CanMerge => Stats.Has(StatType.CanMerge);
+        /// <summary>광란이 끝날 때까지 남은 시간.</summary>
+        public float Fury { get; private set; }
+        /// <summary>방금 준 피해가 급소에 맞았는지.</summary>
+        public bool Crit { get; private set; }
         public bool CanSplit => SplitTimer <= 0f && Size >= Stats.Get(StatType.SplitSize, Config.splitMinSize);
         /// <summary>서큐버스는 바닥 먹이를 못 먹고, 부딪혀서만 회복한다.</summary>
         public bool CanEatPellets => !Stats.Has(StatType.PelletBlock);
@@ -39,7 +39,7 @@ namespace CellGame
         {
             get
             {
-                float extra = 0f;
+                float extra = Fury > 0f ? Config.furySpeed : 0f;
                 for (int i = 0; i < _buffs.Count; i++) extra += _buffs[i].percent;
                 for (int i = 0; i < _abilities.Count; i++) if (Usable(_abilities[i])) extra += _abilities[i].SpeedPercent(this);
                 return Config.SpeedOf(Size, Stats.Multiplier(StatType.SizeSlow)) * (Stats.Multiplier(StatType.MoveSpeed) + extra / 100f);
@@ -50,14 +50,14 @@ namespace CellGame
         {
             _owner = owner;
             Team = Team.Player;
-            Dna.Clear();
             _timers.Clear();
             _ready.Clear();
             _buffs.Clear();
             _lost = 0f;
             Solo = 1f;
-            MergeTimer = SplitTimer = 0f;
-            Dashing = false;
+            SplitTimer = Fury = 0f;
+            _fresh = _rotBeat = 0f;
+            Dashing = Crit = false;
             visual.Setup(owner.Look, 1f, owner.CellColor, 500);
             Init(position, size);
             PeakSize = size;
@@ -65,28 +65,24 @@ namespace CellGame
             Rebuild();
         }
 
-        /// <summary>공유 능력치와 내 DNA를 다시 합친다. 노드를 찍거나 DNA를 바꾸면 부른다.</summary>
+        /// <summary>공유 능력치와 특수 능력을 다시 받아 온다. 노드나 DNA를 얻으면 부른다.</summary>
         public void Rebuild()
         {
             Stats.Clear();
             Stats.Add(_owner.SharedStats);
             _abilities.Clear();
             _abilities.AddRange(_owner.SharedAbilities);
-            foreach (var dna in Dna)
-            {
-                Stats.Add(dna.stats);
-                _abilities.AddRange(dna.abilities);
-            }
             visual.SetLook(_owner.Look, _owner.CellColor);
         }
 
         public override void Tick(float dt)
         {
-            MergeTimer -= dt;
             SplitTimer -= dt;
+            if (Fury > 0f && (Fury -= dt) <= 0f) visual.SetRim(Rim);
+            _fresh -= dt;
             RefreshSolo(_owner.Cells.Count == 1);
 
-            float regen = Stats.Get(StatType.SizeRegen) * dt;
+            float regen = Stats.Get(StatType.SizeRegen) * dt / _owner.Cells.Count;
             float recover = Mathf.Min(_lost, PeakSize * Stats.Get(StatType.Recover) / 100f * dt);
             _lost -= recover;
             if (regen + recover > 0f) SetSize(Size + Mathf.Min(regen + recover, _owner.RoomToGrow));
@@ -157,12 +153,60 @@ namespace CellGame
             _buffs.Add(new SpeedBuff { key = key, percent = percent, timer = seconds });
         }
 
-        /// <summary>이 상대에게 주는 피해 배율. 조건부 능력과 보스 피해 능력치를 합친다.</summary>
+        /// <summary>갓 나뉘거나 태어난 세포가 잠깐 미쳐 날뛴다. 더 빠르고 세지고, 자기보다 큰 적도 물어뜯는다.</summary>
+        public void Enrage()
+        {
+            float seconds = Stats.Get(StatType.FuryTime);
+            if (seconds <= 0f || !Stats.Has(StatType.FuryPower)) return;
+            Fury = Mathf.Max(Fury, seconds);
+            visual.SetRim(FuryRim);
+        }
+
+        /// <summary>보스의 살점을 먹는다. 이 보스전에 들어올 때보다 정해진 만큼까지만 커진다.</summary>
+        public void Feast(float amount)
+        {
+            float growth = Stats.Multiplier(StatType.GrowthGain);
+            float room = CellWorld.Instance.Boss.EntrySize * (1f + CellWorld.Instance.Config.fleshOvergrow / 100f * growth) - _owner.TotalSize;
+            amount = Mathf.Min(amount * growth, room, _owner.RoomToGrow);
+            if (amount > 0f) SetSize(Size + amount);
+        }
+
+        float _fresh, _rotBeat;
+        static readonly Color RotColor = new Color(0.55f, 0.72f, 0.28f);
+
+        /// <summary>방금 뜯어 먹었다. 잠깐 썩지 않는다.</summary>
+        public void Freshen() => _fresh = Config.rotFresh;
+
+        /// <summary>나뉘어 있는 더 좀비의 세포가 썩어 줄어든다. 합쳐도 썩은 만큼은 돌아오지 않는다.</summary>
+        public void Decay(float percentPerSecond, float dt)
+        {
+            if (!Alive || Shielded || _fresh > 0f) return;
+            SetSize(Size - PeakSize * percentPerSecond / 100f * dt);
+            if ((_rotBeat -= dt) <= 0f)
+            {
+                _rotBeat = 0.45f;
+                Feel.Instance.Splash(Position + Random.insideUnitCircle * (Radius * 0.7f), RotColor, 2, 2.2f, 0.18f);
+            }
+            if (Size < Config.deathSize && !Survive()) Die(null);
+        }
+
+        /// <summary>적을 끝장냈을 때 잃은 크기를 되찾는다.</summary>
+        public void HealFromKill()
+        {
+            float heal = Mathf.Min(_lost, PeakSize * Stats.Get(StatType.KillHeal) / 100f, _owner.RoomToGrow);
+            if (heal <= 0f) return;
+            _lost -= heal;
+            SetSize(Size + heal);
+        }
+
+        /// <summary>이 상대에게 주는 피해 배율. 조건부 능력, 광란, 급소, 보스 피해 능력치를 합친다.</summary>
         public float PowerAgainst(EnemyCell victim)
         {
-            float extra = 0f;
+            float extra = Fury > 0f ? Stats.Get(StatType.FuryPower) : 0f;
+            float critChance = Stats.Get(StatType.CritChance);
+            Crit = critChance > 0f && Random.value * 100f < critChance;
             for (int i = 0; i < _abilities.Count; i++) if (Usable(_abilities[i])) extra += _abilities[i].PowerPercent(this, victim);
-            return Mathf.Max(0.1f, 1f + extra / 100f) * (victim is BossCell || victim.Giant ? Stats.Multiplier(StatType.BossPower) : 1f);
+            return Mathf.Max(0.1f, 1f + extra / 100f) * (Crit ? Config.critPower * Stats.Multiplier(StatType.CritPower) : 1f) * (victim is BossCell || victim.Giant ? Stats.Multiplier(StatType.BossPower) : 1f);
         }
 
         /// <summary>부딪힌 빠르기에 따른 피해 배율.</summary>
@@ -183,7 +227,8 @@ namespace CellGame
         }
 
         /// <summary>맵을 깰수록 무엇에 맞든 더 아프다. 다만 난이도 때문에 한 방에 죽지는 않는다.</summary>
-        protected override float Harden(float amount) => Mathf.Max(amount, Mathf.Min(amount * (1f + CellWorld.Instance.Level.damage / 100f), Size * Config.hardHitMaxPercent / 100f));
+        protected override float Harden(float amount) =>
+            Mathf.Max(amount, Mathf.Min(amount * (1f + (CellWorld.Instance.Boss.Active ? CellWorld.Instance.Level.bossDamage : CellWorld.Instance.Level.damage) / 100f), Size * CellWorld.Instance.Level.hitMaxPercent / 100f));
 
         /// <summary>굶어서 줄어든다. 맞은 게 아니므로 피해 감소도, 맞았을 때 터지는 능력도 통하지 않는다.</summary>
         public void Starve(float amount)
@@ -193,6 +238,14 @@ namespace CellGame
             SetSize(Size - amount);
             Feel.Instance.ZoneTick(this, amount, _owner.CellColor);
             if (Size < Config.deathSize && !Survive()) Die(null);
+        }
+
+        protected override bool Dodges()
+        {
+            float chance = Mathf.Min(Config.maxDodge, Stats.Get(StatType.Dodge));
+            if (chance <= 0f || Random.value * 100f >= chance) return false;
+            Feel.Instance.Dodged(this);
+            return true;
         }
 
         protected override void OnLostSize(float amount, Cell from)
@@ -212,6 +265,7 @@ namespace CellGame
         {
             Alive = false;
             Raise(AbilityTrigger.Death, killer, Position, PeakSize);
+            if (Stats.Has(StatType.LastBurst)) CellWorld.Instance.LastBurst(this);
             _owner.OnCellDied(this, killer);
         }
 

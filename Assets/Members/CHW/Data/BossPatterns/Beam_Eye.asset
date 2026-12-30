@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed16073427c642f0b66fc3b849903bac, type: 3}
+  m_Name: Beam_Eye
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.BeamPattern
+  isPlaceholder: 0
+  allBodies: 0
+  beams: 3
+  warnTime: 1.3
+  fireTime: 5
+  spin: 30
+  turns: 2
+  width: 0.8
+  hurtPercent: 7

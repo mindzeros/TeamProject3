@@ -1,71 +1,46 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace CellGame
 {
-    /// <summary>정비 시간. 왼쪽에 내 세포들, 오른쪽에 "성장"(노드)과 "DNA" 두 쪽이 있다.</summary>
+    /// <summary>
+    /// 라운드 사이와 맵 사이의 정비. 가운데에 삼킬 먹이(성장)나 가진 DNA가 크게 놓인다.
+    /// 왼쪽 위의 두 막으로 쪽을 넘기고, 거기서 쓸 것이 몇 개 남았는지도 막에 적혀 있다.
+    /// </summary>
     public class MaintenanceView : UiScreen
     {
-        [Header("내 세포")]
-        [SerializeField] RectTransform cellRoot;
-        [SerializeField] CellCard cellPrefab;
-        [SerializeField] Text cellCountText;
+        [SerializeField] TissueGraphic tissue;
+        [SerializeField] MyCell me;
 
-        [Header("쪽 넘기기")]
-        [SerializeField] Button growthTab;
-        [SerializeField] Button dnaTab;
+        [Header("쪽")]
         [SerializeField] TechPage techPage;
         [SerializeField] DnaPage dnaPage;
-        [Tooltip("할 일이 남은 쪽에 켜지는 점")] [SerializeField] Image growthBadge, dnaBadge;
+        [SerializeField] FleshButton growthTab;
+        [Tooltip("성장 포인트")] [SerializeField] Text pointText;
+        [SerializeField] FleshButton dnaTab;
+        [Tooltip("뽑기권")] [SerializeField] Text ticketText;
+        [SerializeField] FleshButton fightButton;
 
-        [Header("위쪽 숫자")]
-        [SerializeField] Text pointText;
-        [SerializeField] Text ticketText;
+        bool _growth = true;
 
-        [SerializeField] Button fightButton;
-        [SerializeField] Text fightText;
-
-        readonly List<CellCard> _cards = new List<CellCard>();
-
-        public PlayerCell Selected { get; private set; }
-        PlayerController Player => CellWorld.Instance.Player;
+        RunState Run => GameFlow.Instance.Run;
 
         protected override void Awake()
         {
             base.Awake();
-            growthTab.onClick.AddListener(() => OpenTab(true));
-            dnaTab.onClick.AddListener(() => OpenTab(false));
-            fightButton.onClick.AddListener(BackToFight);
+            growthTab.GetComponent<Button>().onClick.AddListener(() => { if (!_growth) OpenTab(true); });
+            dnaTab.GetComponent<Button>().onClick.AddListener(() => { if (_growth) OpenTab(false); });
+            fightButton.GetComponent<Button>().onClick.AddListener(BackToFight);
         }
 
         protected override void OnShow()
         {
-            Selected = Player.Biggest;
-            RefreshCells();
-            RefreshHeader();
+            var flow = GameFlow.Instance;
+            tissue.Show(flow.Stage != null ? flow.Stage : Run.stageChoices.Count > 0 ? Run.stageChoices[0] : flow.Database.stages[0]);
+            me.Refresh();
+            techPage.Forget();
             // 막 뽑은 DNA를 보고 시작 노드를 고르게, 할 일이 있는 쪽을 먼저 연다
-            OpenTab(GameFlow.Instance.Run.nodePoints > 0 || !HasDnaWork);
-        }
-
-        /// <summary>보관함에 DNA가 있고 붙일 빈칸도 있는지.</summary>
-        bool HasDnaWork
-        {
-            get
-            {
-                var run = GameFlow.Instance.Run;
-                if (run.tickets > 0) return true;
-                if (run.storage.Count == 0) return false;
-                foreach (var cell in Player.Cells) if (cell.Dna.Count < cell.DnaCapacity) return true;
-                return false;
-            }
-        }
-
-        void Update()
-        {
-            bool blink = Mathf.Repeat(Time.unscaledTime * 1.6f, 1f) < 0.7f;
-            growthBadge.enabled = blink && GameFlow.Instance.Run != null && GameFlow.Instance.Run.nodePoints > 0;
-            dnaBadge.enabled = blink && GameFlow.Instance.Run != null && HasDnaWork;
+            OpenTab(Run.nodePoints > 0 || Run.Tickets == 0);
         }
 
         public void RefusePoints() => pointText.Refuse();
@@ -73,83 +48,63 @@ namespace CellGame
         /// <summary>뽑기를 하고 돌아왔을 때.</summary>
         public void Reopen()
         {
-            RefreshHeader();
-            OpenTab(GameFlow.Instance.Run.tech == null || techPage.gameObject.activeSelf);
+            me.Refresh();
+            OpenTab(Run.tech == null || _growth);
         }
 
         void BackToFight()
         {
-            if (GameFlow.Instance.Run.tech != null) { GameFlow.Instance.EndMaintenance(); return; }
+            if (Run.tech != null) { GameFlow.Instance.EndMaintenance(); return; }
             // 시작 노드 없이 나갈 수는 없다
             Feel.Instance.Ui(FeelEvent.Denied);
-            OpenTab(true);
-            techPage.CallCards();
+            if (!_growth) OpenTab(true);
+            techPage.CallPreys();
         }
 
         void OpenTab(bool growth)
         {
+            _growth = growth;
+            InfoTip.Instance.Clear();
             techPage.gameObject.SetActive(growth);
             dnaPage.gameObject.SetActive(!growth);
-            growthTab.image.color = growth ? Palette.Paper : Palette.PaperDark;
-            dnaTab.image.color = growth ? Palette.PaperDark : Palette.Paper;
+            me.ShowFood = growth;
+            RefreshHeader();
             if (growth) techPage.Open(this);
             else dnaPage.Open(this);
         }
 
-        public void RefreshAll(bool popEveryCell)
+        public void RefreshAll()
         {
-            RefreshCells();
+            me.Refresh();
             RefreshHeader();
             if (techPage.gameObject.activeSelf) techPage.Refresh();
             if (dnaPage.gameObject.activeSelf) dnaPage.Refresh();
-            if (popEveryCell) foreach (var c in _cards) if (c.gameObject.activeSelf) c.Pop();
         }
 
         public void RefreshHeader()
         {
-            var run = GameFlow.Instance.Run;
-            SetNumber(pointText, run.nodePoints);
-            SetNumber(ticketText, run.tickets);
-            bool ready = run.tech != null;
-            fightText.text = GameFlow.Instance.State == GameState.Preparing ? "맵 고르기" : "전투";
-            fightText.color = ready ? Palette.Paper : Palette.PaperDark;
-            fightButton.image.color = ready ? Palette.Teal : Palette.PaperShade;
+            growthTab.Chosen = _growth;
+            growthTab.Quiet = !_growth;
+            dnaTab.Chosen = !_growth;
+            dnaTab.Quiet = _growth;
+            // DNA 쪽을 열고 나면 그 안의 뽑기 버튼이 이어서 알린다
+            dnaTab.Alert = _growth && Run.Tickets > 0;
+            Count(pointText, Run.nodePoints, _growth);
+            Count(ticketText, Run.Tickets, !_growth);
+
+            fightButton.Label.text = GameFlow.Instance.State == GameState.Preparing ? "맵 고르기" : "전투";
+            fightButton.Dead = Run.tech == null;
+            // 아직 고를 것이 남아 있으면 나가는 버튼이 먼저 눈에 띄지 않게 한다
+            fightButton.Quiet = _growth ? Run.nodePoints > 0 : Run.Tickets > 0;
         }
 
-        static void SetNumber(Text text, int value)
+        /// <param name="full">밝게 찬 버튼 위라서 글자가 어두워야 한다</param>
+        static void Count(Text text, int value, bool full)
         {
-            string s = value.ToString();
-            if (text.text == s) return;
-            text.text = s;
+            text.color = Palette.Dots[full ? value > 0 ? 0 : 4 : value > 0 ? 18 : 4];
+            if (text.text == value.ToString()) return;
+            text.text = value.ToString();
             text.Hop();
-        }
-
-        void RefreshCells()
-        {
-            var cells = new List<PlayerCell>(Player.Cells);
-            cells.Sort((a, b) => b.Size.CompareTo(a.Size));
-            float biggest = cells.Count > 0 ? cells[0].Size : 1f;
-            cellCountText.text = Player.UnlimitedCells ? "x" + cells.Count : cells.Count + "/" + Player.MaxCells;
-
-            while (_cards.Count < cells.Count) _cards.Add(Instantiate(cellPrefab, cellRoot));
-            for (int i = 0; i < _cards.Count; i++)
-            {
-                _cards[i].gameObject.SetActive(i < cells.Count);
-                if (i < cells.Count) _cards[i].Bind(cells[i], Player.Look, biggest, cells[i] == Selected, SelectCell);
-            }
-        }
-
-        /// <summary>세포를 누르면 그 세포가 골라진다. DNA 쪽에서는 그 세포의 칸이 보인다.</summary>
-        void SelectCell(PlayerCell cell)
-        {
-            Selected = cell;
-            RefreshAll(false);
-            PopSelected();
-        }
-
-        public void PopSelected()
-        {
-            foreach (var c in _cards) if (c.gameObject.activeSelf && c.Cell == Selected) c.Pop();
         }
     }
 }

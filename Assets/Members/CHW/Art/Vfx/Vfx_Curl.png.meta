@@ -1,0 +1,1446 @@
+fileFormatVersion: 2
+guid: 9ac12314b05b9c848849e33e7bd6119c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1260039999335782716
+    second: Vfx_Curl_0
+  - first:
+      213: 4491383259625243174
+    second: Vfx_Curl_1
+  - first:
+      213: 8460161283835838828
+    second: Vfx_Curl_2
+  - first:
+      213: 8209957867009762502
+    second: Vfx_Curl_3
+  - first:
+      213: -8631036715185050789
+    second: Vfx_Curl_4
+  - first:
+      213: 4150855229721605445
+    second: Vfx_Curl_5
+  - first:
+      213: 6402571469401136355
+    second: Vfx_Curl_6
+  - first:
+      213: -7139963975769607942
+    second: Vfx_Curl_7
+  - first:
+      213: -4155767193166846766
+    second: Vfx_Curl_8
+  - first:
+      213: -7546881034076264296
+    second: Vfx_Curl_9
+  - first:
+      213: 2253435079434732363
+    second: Vfx_Curl_10
+  - first:
+      213: -6750330567474995914
+    second: Vfx_Curl_11
+  - first:
+      213: 8168889278663429739
+    second: Vfx_Curl_12
+  - first:
+      213: 5483345041340453709
+    second: Vfx_Curl_13
+  - first:
+      213: 4168377323264840559
+    second: Vfx_Curl_14
+  - first:
+      213: 6380059597676072685
+    second: Vfx_Curl_15
+  - first:
+      213: -3155451690896568320
+    second: Vfx_Curl_16
+  - first:
+      213: -7268905844172981226
+    second: Vfx_Curl_17
+  - first:
+      213: 7080550085878127501
+    second: Vfx_Curl_18
+  - first:
+      213: -8429651959050824755
+    second: Vfx_Curl_19
+  - first:
+      213: 5476966160866360067
+    second: Vfx_Curl_20
+  - first:
+      213: -7248374099827017368
+    second: Vfx_Curl_21
+  - first:
+      213: -8608352030249431059
+    second: Vfx_Curl_22
+  - first:
+      213: 7814533610049586185
+    second: Vfx_Curl_23
+  - first:
+      213: -8772630023474732862
+    second: Vfx_Curl_24
+  - first:
+      213: 1313613543858440876
+    second: Vfx_Curl_25
+  - first:
+      213: -8038376437379444103
+    second: Vfx_Curl_26
+  - first:
+      213: -6488380344549683482
+    second: Vfx_Curl_27
+  - first:
+      213: 8903873013514771350
+    second: Vfx_Curl_28
+  - first:
+      213: 2949247449205355620
+    second: Vfx_Curl_29
+  - first:
+      213: 3900038094314478143
+    second: Vfx_Curl_30
+  - first:
+      213: 6631805838995938041
+    second: Vfx_Curl_31
+  - first:
+      213: 866115062399098342
+    second: Vfx_Curl_32
+  - first:
+      213: -3566774354282186185
+    second: Vfx_Curl_33
+  - first:
+      213: 4484564631836804859
+    second: Vfx_Curl_34
+  - first:
+      213: -590077685893220662
+    second: Vfx_Curl_35
+  - first:
+      213: 5047860384478892187
+    second: Vfx_Curl_36
+  - first:
+      213: 1862343541497892226
+    second: Vfx_Curl_37
+  - first:
+      213: -7586047977118169685
+    second: Vfx_Curl_38
+  - first:
+      213: -780893913885454896
+    second: Vfx_Curl_39
+  - first:
+      213: -3541367236453566557
+    second: Vfx_Curl_40
+  - first:
+      213: -1379916104093124942
+    second: Vfx_Curl_41
+  - first:
+      213: -6447570431518664865
+    second: Vfx_Curl_42
+  - first:
+      213: -6814126973388570051
+    second: Vfx_Curl_43
+  - first:
+      213: 3603973169753612052
+    second: Vfx_Curl_44
+  - first:
+      213: 5633731436784831290
+    second: Vfx_Curl_45
+  - first:
+      213: 6338787084593293273
+    second: Vfx_Curl_46
+  - first:
+      213: -449013140756297253
+    second: Vfx_Curl_47
+  - first:
+      213: 7261859215463840999
+    second: Vfx_Curl_48
+  - first:
+      213: 5281750729512734940
+    second: Vfx_Curl_49
+  - first:
+      213: -2710751783943574916
+    second: Vfx_Curl_50
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Vfx_Curl_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 170
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c6aecceb40738ee0800000000000000
+      internalID: -1260039999335782716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_1
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 178
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 622491c3749945e30800000000000000
+      internalID: 4491383259625243174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 160
+        width: 14
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c614c812dd7886570800000000000000
+      internalID: 8460161283835838828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 178
+        width: 29
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c46a0c8e21afe170800000000000000
+      internalID: 8209957867009762502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_4
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 158
+        width: 15
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5b6a0436d5683880800000000000000
+      internalID: -8631036715185050789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_5
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 179
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 545f0a9d6dcca9930800000000000000
+      internalID: 4150855229721605445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_6
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 178
+        width: 31
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ec94b244d08ad850800000000000000
+      internalID: 6402571469401136355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_7
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 153
+        width: 19
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af0ba2bd790c9ec90800000000000000
+      internalID: -7139963975769607942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_8
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 174
+        width: 36
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d4611a81cfb356c0800000000000000
+      internalID: -4155767193166846766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_9
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 131
+        width: 14
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89860c14fa7144790800000000000000
+      internalID: -7546881034076264296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_10
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 155
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b438c1af34fc54f10800000000000000
+      internalID: 2253435079434732363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_11
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 131
+        width: 15
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63d11391d120252a0800000000000000
+      internalID: -6750330567474995914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_12
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 156
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6e0b30b489bd5170800000000000000
+      internalID: 8168889278663429739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_13
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 131
+        width: 18
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d435ff95341c81c40800000000000000
+      internalID: 5483345041340453709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_14
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 128
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f639efa271d09d930800000000000000
+      internalID: 4168377323264840559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_15
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 132
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deecd4da6668a8850800000000000000
+      internalID: 6380059597676072685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_16
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 128
+        width: 29
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 000543ac7659534d0800000000000000
+      internalID: -3155451690896568320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_17
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 127
+        width: 31
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61cfe44a5a8af1b90800000000000000
+      internalID: -7268905844172981226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_18
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 129
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8b902be9ca234260800000000000000
+      internalID: 7080550085878127501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_19
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 127
+        width: 36
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc39998943cd30b80800000000000000
+      internalID: -8429651959050824755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 87
+        width: 27
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30b364184b7120c40800000000000000
+      internalID: 5476966160866360067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_21
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 99
+        width: 38
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8693ba4e82a986b90800000000000000
+      internalID: -7248374099827017368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_22
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 91
+        width: 15
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: def487fff6df88880800000000000000
+      internalID: -8608352030249431059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_23
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 101
+        width: 24
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9044b584aecc27c60800000000000000
+      internalID: 7814533610049586185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_24
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 114
+        width: 33
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c0acd8197b514680800000000000000
+      internalID: -8772630023474732862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_25
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 63
+        width: 66
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caa03ddee84ea3210800000000000000
+      internalID: 1313613543858440876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_26
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 63
+        width: 65
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 972d0272833f17090800000000000000
+      internalID: -8038376437379444103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_27
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 63
+        width: 38
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ee4d7b1474a4f5a0800000000000000
+      internalID: -6488380344549683482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_28
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 67
+        width: 22
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69b1cbfb459e09b70800000000000000
+      internalID: 8903873013514771350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_29
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 87
+        width: 25
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 464bc94ede4dde820800000000000000
+      internalID: 2949247449205355620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_30
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 66
+        width: 24
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3a1b16cbf7bf1630800000000000000
+      internalID: 3900038094314478143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_31
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 88
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fad6b41648e80c50800000000000000
+      internalID: 6631805838995938041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_32
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 81
+        width: 25
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6edd9e47f0f050c00800000000000000
+      internalID: 866115062399098342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_33
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 68
+        width: 15
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73a79035f95408ec0800000000000000
+      internalID: -3566774354282186185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_34
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 65
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf6c9ecb5cf5c3e30800000000000000
+      internalID: 4484564631836804859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_35
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 63
+        width: 33
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac63376987f9fc7f0800000000000000
+      internalID: -590077685893220662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_36
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 48
+        width: 30
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9091a4664a9d0640800000000000000
+      internalID: 5047860384478892187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_37
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 46
+        width: 24
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28d89b8759f58d910800000000000000
+      internalID: 1862343541497892226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_38
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 44
+        width: 22
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba50dc2be81f8b690800000000000000
+      internalID: -7586047977118169685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_39
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 26
+        width: 16
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ddc7976f15b925f0800000000000000
+      internalID: -780893913885454896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_40
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 11
+        width: 42
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a77afbe2498adec0800000000000000
+      internalID: -3541367236453566557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_41
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 8
+        width: 16
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b630bb4d9d89dce0800000000000000
+      internalID: -1379916104093124942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_42
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 25
+        width: 18
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f57940d6ad0a586a0800000000000000
+      internalID: -6447570431518664865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_43
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 18
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3244c8de9b5f61a0800000000000000
+      internalID: -6814126973388570051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_44
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 15
+        width: 18
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41fd333d082e30230800000000000000
+      internalID: 3603973169753612052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_45
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 24
+        width: 24
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3bc28994e80f2e40800000000000000
+      internalID: 5633731436784831290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_46
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 25
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d76404e445e7f750800000000000000
+      internalID: 6338787084593293273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_47
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 18
+        width: 24
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd90dbd6de8c4c9f0800000000000000
+      internalID: -449013140756297253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_48
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 0
+        width: 30
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ec7e924b7e47c460800000000000000
+      internalID: 7261859215463840999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_49
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 0
+        width: 24
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd054c8fd4c8c4940800000000000000
+      internalID: 5281750729512734940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Curl_50
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 0
+        width: 22
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7a69cb5d99716ad0800000000000000
+      internalID: -2710751783943574916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Vfx_Curl_0: -1260039999335782716
+      Vfx_Curl_1: 4491383259625243174
+      Vfx_Curl_10: 2253435079434732363
+      Vfx_Curl_11: -6750330567474995914
+      Vfx_Curl_12: 8168889278663429739
+      Vfx_Curl_13: 5483345041340453709
+      Vfx_Curl_14: 4168377323264840559
+      Vfx_Curl_15: 6380059597676072685
+      Vfx_Curl_16: -3155451690896568320
+      Vfx_Curl_17: -7268905844172981226
+      Vfx_Curl_18: 7080550085878127501
+      Vfx_Curl_19: -8429651959050824755
+      Vfx_Curl_2: 8460161283835838828
+      Vfx_Curl_20: 5476966160866360067
+      Vfx_Curl_21: -7248374099827017368
+      Vfx_Curl_22: -8608352030249431059
+      Vfx_Curl_23: 7814533610049586185
+      Vfx_Curl_24: -8772630023474732862
+      Vfx_Curl_25: 1313613543858440876
+      Vfx_Curl_26: -8038376437379444103
+      Vfx_Curl_27: -6488380344549683482
+      Vfx_Curl_28: 8903873013514771350
+      Vfx_Curl_29: 2949247449205355620
+      Vfx_Curl_3: 8209957867009762502
+      Vfx_Curl_30: 3900038094314478143
+      Vfx_Curl_31: 6631805838995938041
+      Vfx_Curl_32: 866115062399098342
+      Vfx_Curl_33: -3566774354282186185
+      Vfx_Curl_34: 4484564631836804859
+      Vfx_Curl_35: -590077685893220662
+      Vfx_Curl_36: 5047860384478892187
+      Vfx_Curl_37: 1862343541497892226
+      Vfx_Curl_38: -7586047977118169685
+      Vfx_Curl_39: -780893913885454896
+      Vfx_Curl_4: -8631036715185050789
+      Vfx_Curl_40: -3541367236453566557
+      Vfx_Curl_41: -1379916104093124942
+      Vfx_Curl_42: -6447570431518664865
+      Vfx_Curl_43: -6814126973388570051
+      Vfx_Curl_44: 3603973169753612052
+      Vfx_Curl_45: 5633731436784831290
+      Vfx_Curl_46: 6338787084593293273
+      Vfx_Curl_47: -449013140756297253
+      Vfx_Curl_48: 7261859215463840999
+      Vfx_Curl_49: 5281750729512734940
+      Vfx_Curl_5: 4150855229721605445
+      Vfx_Curl_50: -2710751783943574916
+      Vfx_Curl_6: 6402571469401136355
+      Vfx_Curl_7: -7139963975769607942
+      Vfx_Curl_8: -4155767193166846766
+      Vfx_Curl_9: -7546881034076264296
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

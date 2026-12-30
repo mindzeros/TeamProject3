@@ -73,7 +73,10 @@ namespace CellGame
             var config = CellWorld.Instance.Config;
             float reach = 0f;
             foreach (var cell in player.Cells) reach = Mathf.Max(reach, (cell.Position - player.Center).magnitude + cell.Radius);
-            return Mathf.Min(config.cameraMaxSize, config.cameraBaseSize + reach * config.cameraPerRadius);
+            // 큰 보스와 싸울 때는 비킬 자리가 보이게 더 물러난다
+            var boss = CellWorld.Instance.Boss.Active ? CellWorld.Instance.Boss.Leader : null;
+            float far = config.cameraBaseSize + reach * config.cameraPerRadius + (boss != null ? boss.Radius * config.cameraPerBossRadius : 0f);
+            return Mathf.Min(config.cameraMaxSize, far);
         }
 
         void LateUpdate()
@@ -105,6 +108,13 @@ namespace CellGame
             _trauma = Mathf.MoveTowards(_trauma, 0f, dt * 1.7f);
             _punch = Mathf.Lerp(_punch, 0f, 1f - Mathf.Exp(-9f * dt));
             _kick = Vector2.Lerp(_kick, Vector2.zero, 1f - Mathf.Exp(-13f * dt));
+
+            // 설정에서 흔들림을 끄면 흔들리지도, 밀리지도, 훅 다가오지도 않는다
+            if (GameFlow.Instance != null && !GameFlow.Instance.Save.shake)
+            {
+                _trauma = _punch = 0f;
+                _kick = Vector2.zero;
+            }
 
             float shake = _trauma * _trauma;
             float time = Time.unscaledTime * 27f;

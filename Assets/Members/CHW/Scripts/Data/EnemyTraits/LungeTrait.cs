@@ -26,7 +26,7 @@ namespace CellGame
                 m.step = 1;
                 m.timer = windup;
                 m.dir = (target.Position - enemy.Position).normalized;
-                enemy.Visual.Flash(color, windup);
+                enemy.Visual.Signal(color, windup);
                 return;
             }
 

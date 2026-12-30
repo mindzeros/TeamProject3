@@ -15,14 +15,14 @@ namespace CellGame
     }
 
     /// <summary>
-    /// 숫자(StatModifier)만으로 표현할 수 없는 특수 능력의 부모. DNA와 노드가 같이 쓴다.
+    /// 숫자(StatModifier)만으로 표현할 수 없는 특수 능력의 부모. A·S급 DNA가 주로 쓴다.
     /// 대부분은 Data/Abilities 폴더의 것을 복제해서 "언제"와 숫자만 바꾸면 된다.
     /// 완전히 새로운 동작이 필요할 때만 이 클래스를 상속하고, 필요한 함수만 override 한다.
     /// </summary>
     public abstract class CellAbility : GameDataAsset
     {
         [Tooltip("몇 초마다 '일정 시간마다'를 부를지. 0이면 부르지 않는다")] public float interval;
-        [Tooltip("켜면 내 세포 중 가장 큰 하나만 쓴다. 노드는 모든 세포에 적용되므로, 화면 전체에 한 번만 일어나야 하는 능력은 켠다")] public bool onlyBiggest;
+        [Tooltip("켜면 내 세포 중 가장 큰 하나만 쓴다. DNA와 노드는 모든 세포에 적용되므로, 한 번만 일어나야 하는 능력은 켠다")] public bool onlyBiggest;
 
         /// <summary>무슨 일이 일어날 때마다 불린다.</summary>
         public virtual void On(AbilityEvent e) { }

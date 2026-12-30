@@ -33,7 +33,10 @@ namespace CellGame
 
         float _infectPercent, _infectTimer, _infectTick, _slowPercent, _slowTimer, _shield;
         public bool Infected => _infectTimer > 0f;
-        public bool Slowed => _slowTimer > 0f;
+        public bool Slowed => _slowTimer > 0f || _auras.Count > 0;
+
+        struct SlowAura { public object from; public float percent, left; }
+        readonly System.Collections.Generic.List<SlowAura> _auras = new System.Collections.Generic.List<SlowAura>();
         public bool Shielded => _shield > 0f;
 
         /// <summary>누가 더 큰지 비교할 때 쓰는 크기.</summary>
@@ -47,6 +50,7 @@ namespace CellGame
             Velocity = Knock = Vector2.zero;
             Stagger = 0f;
             _infectPercent = _infectTimer = _slowPercent = _slowTimer = _shield = 0f;
+            _auras.Clear();
             transform.position = position;
             BornSize = Mathf.Max(1f, size);
             SetSize(size);
@@ -71,7 +75,7 @@ namespace CellGame
         /// <summary>크기를 잃는다. 피해 감소가 적용되고, 실제로 잃은 양을 돌려준다.</summary>
         public float TakeDamage(float amount, Cell from)
         {
-            if (!Alive || amount <= 0f || Shielded) return 0f;
+            if (!Alive || amount <= 0f || Shielded || Dodges()) return 0f;
             float resist = Mathf.Clamp(Stats.Get(StatType.DamageResist), -200f, Config.maxDamageResist);
             float lost = Mathf.Min(Size, Harden(amount) * (1f - resist / 100f));
             SetSize(Size - lost);
@@ -79,6 +83,9 @@ namespace CellGame
             if (Alive && Size < Config.deathSize && !Survive()) Die(from);
             return lost;
         }
+
+        /// <summary>이번 피해를 통째로 피했으면 true.</summary>
+        protected virtual bool Dodges() => false;
 
         /// <summary>난이도에 따라 커진 피해.</summary>
         protected virtual float Harden(float amount) => amount;
@@ -113,6 +120,18 @@ namespace CellGame
             _slowPercent = percent;
         }
 
+        /// <summary>둘레에 퍼진 기운 때문에 느려진다. 서로 다른 기운은 겹친다: 20%와 25%가 겹치면 40%.</summary>
+        public void SlowBy(object from, float percent, float seconds)
+        {
+            if (!Alive || percent <= 0f) return;
+            var aura = new SlowAura { from = from, percent = percent * SlowShare, left = seconds };
+            for (int i = 0; i < _auras.Count; i++) if (_auras[i].from == from) { _auras[i] = aura; return; }
+            _auras.Add(aura);
+        }
+
+        /// <summary>느려지는 효과가 통하는 정도.</summary>
+        protected virtual float SlowShare => 1f;
+
         /// <summary>잠깐 아무 피해도 입지 않는다.</summary>
         public void Shield(float seconds) => _shield = Mathf.Max(_shield, seconds);
 
@@ -124,7 +143,14 @@ namespace CellGame
             Stagger -= dt;
             _shield -= dt;
             _slowTimer -= dt;
-            float slow = Slowed ? 1f - Mathf.Min(95f, _slowPercent) / 100f : 1f;
+            float slow = _slowTimer > 0f ? 1f - Mathf.Min(95f, _slowPercent) / 100f : 1f;
+            for (int i = _auras.Count - 1; i >= 0; i--)
+            {
+                var aura = _auras[i];
+                slow *= 1f - Mathf.Min(95f, aura.percent) / 100f;
+                if ((aura.left -= dt) <= 0f) _auras.RemoveAt(i); else _auras[i] = aura;
+            }
+            slow = Mathf.Max(0.15f, slow);
             var world = CellWorld.Instance;
             Position += (Velocity * ((Stagger > 0f ? 0.35f : 1f) * slow) + Knock + world.Flow * FlowScale) * dt;
             Knock = Vector2.Lerp(Knock, Vector2.zero, 1f - Mathf.Exp(-5f * dt));

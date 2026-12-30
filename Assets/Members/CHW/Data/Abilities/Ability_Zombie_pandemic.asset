@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Ability_Zombie_pandemic
   m_EditorClassIdentifier: Assembly-CSharp::CellGame.InfectAbility
   isPlaceholder: 0
-  interval: 4
+  interval: 3
   onlyBiggest: 1
   trigger: 0
   chance: 100

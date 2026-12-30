@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44b286285d97af8d6aa32b8cd49ae0ea, type: 3}
+  m_Name: Gaze_EyeFan
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.GazePattern
+  isPlaceholder: 0
+  allBodies: 0
+  times: 3
+  trackTime: 0.8
+  trackSpeed: 110
+  lockTime: 0.7
+  fireTime: 0.45
+  width: 1.5
+  hurtPercent: 11
+  lines: 3
+  spread: 34
+  restBetween: 0.35

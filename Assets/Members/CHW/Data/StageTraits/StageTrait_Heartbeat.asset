@@ -15,6 +15,7 @@ MonoBehaviour:
   isPlaceholder: 0
   displayName: "\uBC15\uB3D9"
   icon: {fileID: 21300000, guid: f518f0af037fa8548b9c17ee04afa8d9, type: 3}
+  description: "{interval}\uCD08\uB9C8\uB2E4 \uBAA8\uB450 \uBC00\uB824\uB09C\uB2E4\n\uC9C1\uD6C4 \uC801 \uC18D\uB3C4 +{enemySpeed}%"
   interval: 2.6
   push: 8
   strongEvery: 4

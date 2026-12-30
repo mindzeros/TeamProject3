@@ -36,7 +36,7 @@ namespace CellGame
         public int MaxStock => 1 + Mathf.Max(0, Mathf.RoundToInt(Stats.Get(StatType.DashCharges)));
         /// <summary>대쉬는 다 같이 하므로, 가장 큰 세포의 능력치(노드와 그 세포의 DNA)를 따른다.</summary>
         StatSheet Stats => Player.Biggest != null ? Player.Biggest.Stats : Player.SharedStats;
-        /// <summary>이번 대쉬의 공격 배율. 오래 모을수록 크다. 세포마다의 대쉬 공격력 능력치는 따로 곱한다.</summary>
+        /// <summary>이번 대쉬의 공격 배율. 오래 모을수록 크다. 세포마다의 대쉬 피해 능력치는 따로 곱한다.</summary>
         public float Power { get; private set; } = 1f;
 
         public void Cancel()
@@ -131,7 +131,7 @@ namespace CellGame
         }
 
         /// <summary>대쉬 한 번이 다시 차는 데 걸리는 시간 (초).</summary>
-        public float CooldownNow => Mathf.Max(0.05f, Config.dashCooldown * Stats.Multiplier(StatType.DashCooldown));
+        public float CooldownNow => Mathf.Max(Config.dashCooldownMin, Config.dashCooldown * Stats.Multiplier(StatType.DashCooldown));
 
         void Launch(float charge)
         {

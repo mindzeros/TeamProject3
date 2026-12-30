@@ -26,7 +26,7 @@ namespace CellGame
                 body.Visual.Punch(-0.5f);
                 boss.ShowLine(body.Position, boss.AngleToPlayer(body), 14f, 0.5f);
             }
-            yield return new WaitForSeconds(boss.Warn(windup));
+            yield return new Pause(boss.Warn(windup));
             boss.HideTelegraphs();
 
             // 한 줄로 쏘는 탄은 늘려 봐야 겹치기만 하므로 그대로 둔다
@@ -43,7 +43,7 @@ namespace CellGame
                         boss.Fire(body, aim + spread * t, speed, bulletRadius, damage, life);
                     }
                 }
-                yield return new WaitForSeconds(interval);
+                yield return new Pause(interval);
             }
         }
     }

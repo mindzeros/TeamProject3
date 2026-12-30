@@ -69,7 +69,11 @@ namespace CellGame
         public readonly List<EnemyCell> Enemies = new List<EnemyCell>();
         readonly Stack<EnemyCell> _pool = new Stack<EnemyCell>();
         readonly Dictionary<long, float> _nextBite = new Dictionary<long, float>();
-        float _clock, _cleanTimer, _numberTimer;
+        float _clock, _cleanTimer, _numberTimer, _freeze;
+        /// <summary>적의 시간이 멈춰 있는지. 적의 움직임, 특기, 탄, 보스 패턴이 모두 멈춘다.</summary>
+        public bool Frozen => _freeze > 0f;
+        /// <summary>적의 시간을 멈춘다. 내 세포와 내 탄은 그대로 움직인다.</summary>
+        public void Freeze(float seconds) => _freeze = Mathf.Max(_freeze, seconds);
         IEnumerator _trait;
 
         void Awake()
@@ -103,6 +107,7 @@ namespace CellGame
             Obstacles.Clear();
             WorldDraw.Instance.Clear();
             _trait = null;
+            _freeze = 0f;
             Flow = Vector2.zero;
         }
 
@@ -113,7 +118,7 @@ namespace CellGame
             {
                 if (_trait == null) return false;
                 var flow = GameFlow.Instance;
-                return (flow.State == GameState.Fighting && flow.RoundTimeLeft > 0f) || (flow.State == GameState.Boss && boss.Active);
+                return (flow.State == GameState.Fighting && flow.RoundTimeLeft > 0f) || (flow.State == GameState.Boss && boss.Active && !boss.Reviving);
             }
         }
 
@@ -123,13 +128,21 @@ namespace CellGame
             float dt = Dt = Mathf.Min(Time.deltaTime, 0.05f);
             _clock += dt;
             _numberTimer -= dt;
-            if (TraitActive) _trait.MoveNext(); else Flow = Vector2.zero;
+            bool frozen = Frozen;
+            if (frozen) _freeze -= dt;
+            if (!TraitActive) Flow = Vector2.zero;
+            else if (!frozen) _trait.MoveNext();
 
             player.Tick(dt);
-            for (int i = 0; i < Enemies.Count; i++) if (Enemies[i].Alive) Enemies[i].Tick(dt);
+            for (int i = 0; i < Enemies.Count; i++)
+            {
+                if (!Enemies[i].Alive) continue;
+                // 내가 던진 적은 시간이 멈춰도 날아간다
+                if (frozen && Enemies[i].ThrownTimer <= 0f) Enemies[i].Hold(); else Enemies[i].Tick(dt);
+            }
             if (Endless) BringBackEnemies();
             boss.Tick(dt);
-            spawner.Tick(dt);
+            if (!frozen) spawner.Tick(dt);
 
             ResolveContacts(dt);
             pellets.Tick(dt);
@@ -227,35 +240,49 @@ namespace CellGame
                 DashHit(mine, enemy, dir, mine.Position + dir * mine.Radius);
                 return;
             }
+            if (enemy is BossCell { Rolling: true }) return;
             if (_nextBite.TryGetValue(key, out float next) && _clock < next) return;
             _nextBite[key] = _clock + Config.biteInterval;
 
             float ratio = mine.JudgeSize / Mathf.Max(0.01f, enemy.JudgeSize);
             Vector2 point = mine.Position + dir * (mine.Radius - overlap * 0.5f);
 
-            if (ratio >= Config.evenRatio) Bite(mine, enemy, dir, point, ratio, 1f);
-            else if (CanDrain(mine, enemy, ratio))
+            if (ratio >= Config.evenRatio) { Bite(mine, enemy, dir, point, ratio, 1f); return; }
+            // 광란하는 세포는 먹을 수 없는 적에게도 한 입 물어뜯고 나서 당한다
+            if (mine.Fury > 0f)
             {
-                // 서큐버스: 큰 상대에게 닿아도 먹히지 않고 오히려 빨아들인다. 보스는 빨리는 동안 같이 뜯는다
-                Drain(mine, enemy, dir, point, 1f, float.MaxValue);
-                if (enemy is BossCell && enemy.Alive && Config.drainBossCounter > 0f) Bite(enemy, mine, -dir, point, 1f / ratio, Config.drainBossCounter / 100f);
+                Gnaw(mine, enemy, dir, point);
+                if (!mine.Alive || !enemy.Alive) return;
             }
-            else if (1f / Mathf.Max(0.01f, ratio) >= Config.evenRatio) Bite(enemy, mine, -dir, point, 1f / ratio, 1f);
+            if (enemy.Sick || Frozen) return;
+            if (1f / Mathf.Max(0.01f, ratio) >= Config.evenRatio) Bite(enemy, mine, -dir, point, 1f / ratio, 1f);
             else Clash(mine, enemy, dir, point);
         }
 
-        /// <summary>서큐버스가 자기보다 큰 상대를 빨아먹을 수 있는지. 너무 크거나, 보스가 덮쳐 오는 중이면 안 된다.</summary>
-        bool CanDrain(PlayerCell mine, EnemyCell enemy, float ratio) =>
-            ratio * Config.drainMaxRatio * mine.Stats.Multiplier(StatType.DrainReach) >= 1f && mine.Stats.Has(StatType.DrainBigger) && !(enemy is BossCell { Attacking: true });
-
-        /// <summary>큰 상대에게서 내 크기에 비례한 만큼만 빨아들인다.</summary>
-        void Drain(PlayerCell mine, EnemyCell enemy, Vector2 dir, Vector2 point, float power, float cap)
+        /// <summary>광란하는 세포가 크기와 상관없이 물어뜯는다. 뜯는 양은 내 크기를 따른다.</summary>
+        void Gnaw(PlayerCell mine, EnemyCell enemy, Vector2 dir, Vector2 point)
         {
-            float amount = (Config.drainFlat + mine.Size * Config.drainOwnPercent / 100f) * mine.Stats.Get(StatType.DrainBigger) * power;
-            amount *= mine.Stats.Multiplier(StatType.AbsorbPower) * mine.PowerAgainst(enemy);
-            if (enemy is BossCell) amount *= Config.drainBossMultiplier;
-            Absorb(mine, enemy, dir, point, Mathf.Min(amount, enemy.Size * Config.biteMaxPercent / 100f, Mathf.Min(cap, BossCap(mine, enemy, Config.biteBossMaxPercent * power))));
+            float amount = (Config.biteFlat + mine.Size * Config.furyBitePercent / 100f) * mine.Stats.Multiplier(StatType.AbsorbPower) * mine.PowerAgainst(enemy);
+            Absorb(mine, enemy, dir, point, ToBoss(Mathf.Min(amount, enemy.Size * Config.biteMaxPercent / 100f), mine, enemy, Config.biteBossMaxPercent));
         }
+
+        /// <summary>상한 살을 먹은 적은 커지지 못하고, 먹은 것보다 더 많이 잃는다.</summary>
+        void Poison(PlayerCell flesh, EnemyCell eater, Vector2 point, float taken, float venom)
+        {
+            eater.Sicken(Config.venomSickSeconds);
+            float damage = taken * venom / 100f;
+            if (eater is BossCell) damage = Mathf.Min(damage, boss.StartSize * Config.venomBossMaxPercent / 100f);
+            else if (eater.Giant) damage = Mathf.Min(damage, eater.BornSize * Config.venomBossMaxPercent / 100f);
+            float lost = eater.TakeDamage(damage, flesh);
+            if (lost <= 0f) return;
+            player.GainXp(eater.XpFor(lost));
+            eater.Visual.Flash(VenomColor, 0.2f);
+            eater.Visual.Punch(-0.35f);
+            pellets.Burst(point, Mathf.Clamp(Mathf.RoundToInt(lost / Config.pelletSize * 0.2f), 1, 8), 6f);
+            Feel.Instance.Splash(point, VenomColor, 6, 5f, 0.22f);
+            Feel.Instance.Number(eater.Position, "-" + Mathf.CeilToInt(lost), VenomColor, 1f);
+        }
+        static readonly Color VenomColor = new Color(0.62f, 0.95f, 0.25f);
 
         /// <summary>
         /// 대쉬로 부딪혔을 때. 먹을 수 있는 상대는 훨씬 세게 뜯고 그대로 뚫고 지나간다.
@@ -268,19 +295,17 @@ namespace CellGame
             mine.Raise(AbilityTrigger.DashHit, enemy, point, mine.Size);
             if (!enemy.Alive || !mine.Alive) return;
             float ratio = mine.JudgeSize * (1f + Config.dashJudgeBonus / 100f) / Mathf.Max(0.01f, enemy.JudgeSize);
-            float cap = BossCap(mine, enemy, Config.dashBossMaxPercent);
             enemy.Knock += dir * (Config.dashKnock * charge * (enemy.Giant ? 0.3f : 1f));
             Feel.Instance.Play(FeelEvent.DashHit, point, Mathf.Clamp(0.5f + charge * 0.25f, 0.6f, 1.5f), Palette.Paper);
 
-            if (ratio >= Config.evenRatio) { Bite(mine, enemy, dir, point, ratio, power, power, cap); return; }
-            if (CanDrain(mine, enemy, ratio)) { Drain(mine, enemy, dir, point, power, cap); return; }
+            if (ratio >= Config.evenRatio) { Bite(mine, enemy, dir, point, ratio, power, power); return; }
 
             float boost = power * mine.Stats.Multiplier(StatType.AbsorbPower) * mine.PowerAgainst(enemy) * mine.ImpactAt(mine.Velocity.magnitude);
             float damage = mine.Size * Config.dashRamPercent / 100f * boost;
             // 거대 적은 내 크기로는 간지럽지도 않으므로, 처음 크기의 비율로 깎는다. 나뉘어 있으면 나눠서 깎는다
             if (enemy.Giant) damage = Mathf.Max(damage, enemy.BornSize * enemy.Data.ramPercent / 100f * boost / Config.dashAttackMax * Mathf.Min(1f, mine.Size / player.TotalSize * 1.3f));
             else if (enemy is BossCell) damage = Mathf.Max(damage, boss.StartSize * Config.dashBossMinPercent / 100f * BossEase * boost / Config.dashAttackMax * Mathf.Min(1f, mine.Size / player.TotalSize * 1.3f));
-            float lost = enemy.TakeDamage(Mathf.Min(damage, cap), mine);
+            float lost = enemy.TakeDamage(ToBoss(damage, mine, enemy, Config.dashBossMaxPercent), mine);
             enemy.Visual.Punch(-0.4f);
             enemy.Visual.Flash(Color.white, 0.14f);
             if (lost > 0f)
@@ -298,10 +323,18 @@ namespace CellGame
         /// <summary>초반 보스일수록 한 방에 더 많이 깎인다. 몸이 여러 개면 한꺼번에 맞으므로 몸마다 덜 깎인다.</summary>
         public float BossEase => Level.bossEase / Mathf.Sqrt(Mathf.Max(1, boss.Data.bodyCount));
 
-        /// <summary>한 방에 보스가 잃는 최대치. 보스 피해 능력치가 있으면 그만큼 올라간다. 보스가 아니면 제한이 없다.</summary>
-        float BossCap(PlayerCell from, EnemyCell victim, float percent) => victim is BossCell
-            ? boss.StartSize * percent / 100f * BossEase * (from != null ? from.Stats.Multiplier(StatType.BossPower) : 1f)
-            : float.MaxValue;
+        /// <summary>
+        /// 보스가 한 방에 실제로 잃는 양. 처음 크기의 percent%까지는 그대로 들어가고, 넘친 만큼은 덜 들어간다.
+        /// 딱 잘라 막지 않으므로 급소나 피해 증가가 보스에게도 언제나 통한다. 보스가 아니면 그대로다.
+        /// </summary>
+        float ToBoss(float damage, PlayerCell from, EnemyCell victim, float percent) =>
+            victim is BossCell ? Soften(damage, boss.StartSize * BossEase, from, percent) : damage;
+
+        float Soften(float damage, float start, PlayerCell from, float percent)
+        {
+            float line = start * percent / 100f * (from != null ? from.Stats.Multiplier(StatType.BossPower) : 1f);
+            return damage <= line || line <= 0f ? damage : line * Mathf.Pow(damage / line, Config.bossSoftness);
+        }
 
         /// <summary>비슷한 크기끼리는 튕겨 나가기만 한다.</summary>
         void Clash(Cell a, Cell b, Vector2 dir, Vector2 point)
@@ -314,8 +347,9 @@ namespace CellGame
         }
 
         /// <summary>한 번 뜯기. 큰 쪽이 작은 쪽을 조금 흡수하고, 둘 다 살짝 튕긴다.</summary>
-        void Bite(Cell attacker, Cell victim, Vector2 dirToVictim, Vector2 point, float ratio, float multiplier, float limitScale = 1f, float cap = float.MaxValue)
+        void Bite(Cell attacker, Cell victim, Vector2 dirToVictim, Vector2 point, float ratio, float multiplier, float limitScale = 1f)
         {
+            float cap = float.MaxValue;
             float amount = Config.biteFlat
                          + victim.Size * Config.biteVictimPercent / 100f
                          + attacker.Size * Config.biteAttackerPercent / 100f;
@@ -323,7 +357,7 @@ namespace CellGame
             if (attacker is PlayerCell mine)
             {
                 amount *= mine.PowerAgainst((EnemyCell)victim) * mine.ImpactAt((mine.Velocity + mine.Knock - victim.Velocity).magnitude);
-                cap = Mathf.Min(cap, BossCap(mine, (EnemyCell)victim, Config.biteBossMaxPercent * limitScale));
+                amount = ToBoss(amount, mine, (EnemyCell)victim, Config.biteBossMaxPercent * limitScale);
             }
             // 거대 적은 내 몸에 비해 너무 커서, 뜯는 양을 내 크기로 막아 두지 않으면 두 입에 죽는다
             else if (attacker is EnemyCell { Giant: true }) cap = Mathf.Min(cap, victim.Size * Config.giantBitePercent / 100f);
@@ -341,10 +375,12 @@ namespace CellGame
             bool playerAttacks = attacker.Team == Team.Player;
             float infect = victim.Stats.Get(StatType.InfectPower);
             float infectTime = victim.Stats.Get(StatType.InfectDuration);
+            float venom = playerAttacks ? 0f : victim.Stats.Get(StatType.Venom);
 
             float taken = victim.TakeDamage(amount, attacker);
             if (taken <= 0f) return;
-            attacker.Grow(taken * Config.absorbEfficiency * (victim is EnemyCell { Giant: true } ? Config.giantGrowth : 1f));
+            float before = attacker.Size;
+            if (venom <= 0f) attacker.Grow(taken * Config.absorbEfficiency * (victim is EnemyCell { Giant: true } ? Config.giantGrowth : 1f));
 
             float bump = attacker.Stats.Multiplier(StatType.BumpForce);
             victim.Knock += dirToVictim * (Config.bumpVictim * bump * Mathf.Clamp(attacker.Size / Mathf.Max(1f, victim.Size), 0.25f, 1.2f) * (attacker is EnemyCell { Giant: true } ? 3f : 1f));
@@ -356,13 +392,15 @@ namespace CellGame
             {
                 var enemy = (EnemyCell)victim;
                 player.GainXp(enemy.XpFor(taken));
-                Feel.Instance.Bite(attacker, victim, point, dirToVictim, taken, true);
+                Feel.Instance.Bite(attacker, victim, point, dirToVictim, taken, true, attacker.Size - before);
+                ((PlayerCell)attacker).Freshen();
                 ((PlayerCell)attacker).Raise(AbilityTrigger.Bite, enemy, point, taken);
                 return;
             }
 
             // 좀비 세포를 먹으면 먹은 쪽이 감염된다
             if (infect > 0f) ((EnemyCell)attacker).InfectFrom(infect, infectTime);
+            if (venom > 0f) Poison((PlayerCell)victim, (EnemyCell)attacker, point, taken, venom);
             Feel.Instance.Bite(attacker, victim, point, dirToVictim, taken, false);
             ((PlayerCell)victim).Raise(AbilityTrigger.Bitten, attacker, point, taken);
         }
@@ -402,14 +440,14 @@ namespace CellGame
         public void HitByThrow(EnemyCell victim, float damage, Vector2 dir, Vector2 point, PlayerCell by, float speed)
         {
             if (by != null) damage *= by.PowerAgainst(victim) * by.ImpactAt(speed);
-            if (victim is BossCell) damage = Mathf.Min(damage, BossCap(by, victim, Config.throwBossMaxPercent));
+            damage = ToBoss(damage, by, victim, Config.throwBossMaxPercent);
             float lost = victim.TakeDamage(damage, by);
             victim.Knock += dir * (victim.Giant || victim is BossCell ? 3f : 11f);
             victim.Visual.Punch(-0.45f);
             victim.Visual.Flash(Color.white, 0.14f);
             player.GainXp(victim.XpFor(lost));
             pellets.Burst(point, Mathf.Clamp(Mathf.RoundToInt(lost / Config.pelletSize * 0.35f), 2, 14), 7f);
-            Feel.Instance.Play(FeelEvent.ThrowHit, point, Mathf.Clamp(lost / 25f, 0.6f, 1.8f), Palette.Amber);
+            Feel.Instance.ThrowHit(point, lost);
             Feel.Instance.Number(victim.Position, "-" + Mathf.CeilToInt(lost), Palette.Amber, 1.1f);
             if (by != null && by.Alive) by.Raise(AbilityTrigger.ThrowHit, victim, point, lost);
         }
@@ -420,12 +458,12 @@ namespace CellGame
         public float Hit(PlayerCell from, EnemyCell victim, float damage, Vector2 push, Color color, bool showNumber = true)
         {
             if (!victim.Alive || victim is BossCell { Ghost: true }) return 0f;
-            if (from != null) damage *= from.PowerAgainst(victim);
+            if (from != null) damage *= from.PowerAgainst(victim) * from.Stats.Multiplier(StatType.AbilityPower);
             bool heavy = victim is BossCell || victim.Giant;
             if (heavy)
             {
                 float start = victim is BossCell ? boss.StartSize * BossEase : victim.BornSize;
-                damage = Mathf.Min(damage * Config.abilityBossMultiplier, start * Config.abilityBossMaxPercent / 100f * (from != null ? from.Stats.Multiplier(StatType.BossPower) : 1f));
+                damage = Soften(damage * Config.abilityBossMultiplier, start, from, Config.abilityBossMaxPercent);
             }
             victim.Knock += push * (heavy ? 0.15f : 1f);
             float lost = victim.TakeDamage(damage, from);
@@ -491,12 +529,95 @@ namespace CellGame
             });
         }
 
+        /// <summary>계속 켜져 있는 광선. 세포마다 every초에 한 번만 데인다.</summary>
+        public void Burn(Vector2 a, Vector2 b, float halfWidth, float hurtPercent, float every)
+        {
+            for (int i = player.Cells.Count - 1; i >= 0; i--)
+            {
+                if (i >= player.Cells.Count) continue;
+                var cell = player.Cells[i];
+                Vector2 away = cell.Position - ClosestOnLine(a, b, cell.Position);
+                if (away.magnitude < halfWidth + cell.Radius * 0.75f) Scorch(cell, away, hurtPercent, every);
+            }
+        }
+
+        /// <summary>여러 번 닿아도 every초에 한 번만 다친다.</summary>
+        public void Scorch(PlayerCell cell, Vector2 away, float hurtPercent, float every)
+        {
+            long key = (long)cell.Id << 32;
+            if (_nextBite.TryGetValue(key, out float next) && _clock < next) return;
+            _nextBite[key] = _clock + every;
+            HurtByField(cell, away, hurtPercent);
+        }
+
         void HurtByField(PlayerCell cell, Vector2 away, float percent)
         {
             float lost = cell.TakeDamage(cell.Size * percent / 100f, null);
             if (lost <= 0f) return;
             cell.Knock += away.normalized * 10f;
             Feel.Instance.PlayerHit(cell, cell.Position, away.normalized, lost);
+        }
+
+        // ───────────────────────── 보스의 몸 공격과 마지막 폭발 ─────────────────────────
+
+        /// <summary>보스가 내리꽂혔을 때. radius 안쪽은 크게 다치고, 몸에 겹친 나머지는 밀려나기만 한다.</summary>
+        public void Crush(BossCell body, float radius, float hurtPercent)
+        {
+            for (int i = player.Cells.Count - 1; i >= 0; i--)
+            {
+                if (i >= player.Cells.Count) continue;
+                var cell = player.Cells[i];
+                Vector2 away = cell.Position - body.Position;
+                float gap = away.magnitude;
+                if (gap > body.Radius + cell.Radius) continue;
+                // 떨어지는 데 깔린 것과 물린 것이 한꺼번에 들어오지 않게 한다
+                _nextBite[((long)cell.Id << 32) | (uint)body.Id] = _clock + 0.6f;
+                Vector2 dir = gap > 0.01f ? away / gap : Random.insideUnitCircle.normalized;
+                if (gap < radius + cell.Radius * 0.5f) HurtByField(cell, dir, hurtPercent);
+                if (cell.Alive) cell.Knock += dir * (10f * ViewScale);
+            }
+        }
+
+        /// <summary>구르는 보스에게 치였는지 본다. 한 번 구를 때 세포마다 한 번만 다친다.</summary>
+        public void RunOver(BossCell body, Vector2 dir, float share, float hurtPercent, float every)
+        {
+            for (int i = player.Cells.Count - 1; i >= 0; i--)
+            {
+                if (i >= player.Cells.Count) continue;
+                var cell = player.Cells[i];
+                Vector2 away = cell.Position - body.Position;
+                if (away.magnitude > body.Radius * share + cell.Radius * 0.5f) continue;
+                Vector2 side = away - dir * Vector2.Dot(away, dir);
+                if (side.sqrMagnitude < 0.01f) side = new Vector2(-dir.y, dir.x);
+                Scorch(cell, side, hurtPercent, every);
+            }
+        }
+
+        /// <summary>더 좀비의 세포가 죽으면서 터진다. 크게 자란 몸일수록 크게 터지고, 보스에게는 이 보스전을 시작할 때의 몸에 비해 얼마나 큰 세포였는지로 잰다.</summary>
+        public void LastBurst(PlayerCell cell)
+        {
+            float power = cell.Stats.Get(StatType.LastBurst) / 100f, size = cell.PeakSize;
+            float radius = cell.Radius + Config.lastBurstRadius * ViewScale;
+            Vector2 at = cell.Position;
+            // 나뉜 세포가 잇따라 터질 때는 번쩍임과 물결을 빼고 숫자도 띄엄띄엄 띄운다
+            bool many = player.Cells.Count > 1;
+            ForEnemiesNear(at, radius, enemy =>
+            {
+                float damage = size * power;
+                if (enemy is BossCell) damage = Mathf.Max(damage, boss.StartSize * Config.lastBurstBossPercent / 100f * power * Mathf.Min(1f, size / Mathf.Max(1f, boss.EntrySize)));
+                float lost = enemy.TakeDamage(damage, cell);
+                enemy.Knock += (enemy.Position - at).normalized * (enemy is BossCell || enemy.Giant ? 2f : 9f);
+                if (lost <= 0f) return;
+                player.GainXp(enemy.XpFor(lost));
+                enemy.Visual.Punch(many ? -0.2f : -0.4f);
+                if (!many) enemy.Visual.Flash(Color.white, 0.16f);
+                else if (_numberTimer > 0f) return;
+                _numberTimer = 0.12f;
+                Feel.Instance.Number(enemy.Position, "-" + Mathf.CeilToInt(lost), VenomColor, many ? 0.8f : 1.2f);
+            });
+            if (many) return;
+            Feel.Instance.Shockwave(at, radius, VenomColor, 0.35f);
+            Feel.Instance.Play(FeelEvent.Explode, at, 0.8f, VenomColor);
         }
 
         /// <summary>delay초 뒤 그 자리에 무언가 떨어져 터진다.</summary>
@@ -643,7 +764,11 @@ namespace CellGame
             Feel.Instance.Devour(enemy, killer);
             if (enemy.Giant) { if (run != null) run.giants++; Feel.Instance.GiantDied(enemy); }
 
-            if (killer is PlayerCell mine && mine.Alive) mine.Raise(AbilityTrigger.Kill, enemy, enemy.Position, enemy.BornSize);
+            if (killer is PlayerCell mine && mine.Alive)
+            {
+                mine.HealFromKill();
+                mine.Raise(AbilityTrigger.Kill, enemy, enemy.Position, enemy.BornSize);
+            }
             else if (killer == null && enemy.Infected) player.GainXp(enemy.XpFor(enemy.BornSize * 0.2f));
             if (enemy.Infected && player.Biggest != null && player.Biggest.Alive) player.Biggest.Raise(AbilityTrigger.InfectedDeath, enemy, enemy.Position, enemy.BornSize);
         }
@@ -702,13 +827,12 @@ namespace CellGame
             if (biggest == null) return;
             float judge = biggest.JudgeSize;
             float pulse = 0.55f + Mathf.Sin(Time.time * 6f) * 0.25f;
-            Color danger = new Color(1f, 0.16f, 0.12f, pulse), drainable = new Color(1f, 0.25f, 0.65f, pulse);
+            Color danger = new Color(1f, 0.16f, 0.12f, pulse);
             for (int i = 0; i < Enemies.Count; i++) Enemies[i].Visual.SetRim(RimOf(Enemies[i], Color.clear));
             foreach (var body in boss.Bodies) body.Visual.SetRim(RimOf(body, Palette.Amber.WithAlpha(0.8f)));
 
-            // 붉은색 = 먹힌다, 분홍색 = 서큐버스가 빨아먹을 수 있다
-            Color RimOf(EnemyCell enemy, Color edible) =>
-                enemy.JudgeSize <= judge * Config.evenRatio ? edible : CanDrain(biggest, enemy, judge / enemy.JudgeSize) ? drainable : danger;
+            // 붉은색 = 먹힌다
+            Color RimOf(EnemyCell enemy, Color edible) => enemy.JudgeSize <= judge * Config.evenRatio ? edible : danger;
         }
     }
 }

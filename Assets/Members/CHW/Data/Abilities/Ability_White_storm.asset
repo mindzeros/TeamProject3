@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Ability_White_storm
   m_EditorClassIdentifier: Assembly-CSharp::CellGame.ShootAbility
   isPlaceholder: 0
-  interval: 2.2
+  interval: 1.8
   onlyBiggest: 0
   trigger: 0
   chance: 100
@@ -27,4 +27,4 @@ MonoBehaviour:
   bulletRadius: 0.2
   life: 1.4
   damage: 2
-  ownPercent: 8
+  ownPercent: 16

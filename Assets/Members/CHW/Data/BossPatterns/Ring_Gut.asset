@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CellGame.BulletRingPattern
   isPlaceholder: 1
   allBodies: 0
-  count: 16
-  rings: 2
+  count: 20
+  rings: 3
   interval: 0.6
   angleStep: 11
   gaps: 0

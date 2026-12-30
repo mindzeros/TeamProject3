@@ -20,7 +20,9 @@ Shader "CellGame/CellBall"
         _Wobble ("Wobble", Float) = 0.03
         _Phase ("Phase", Float) = 0
         _Infect ("Infect", Range(0,1)) = 0
+        _Gaze ("Small glint for eyes", Range(0,1)) = 0
         _Boost ("Brightness", Float) = 1
+        _Clock ("Menu clock", Float) = 0
         [HideInInspector] _Color ("Tint", Color) = (1,1,1,1)
         [HideInInspector] _ClipRect ("Clip", Vector) = (-32767,-32767,32767,32767)
     }
@@ -34,6 +36,7 @@ Shader "CellGame/CellBall"
         {
             HLSLPROGRAM
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Dots.hlsl"
             #pragma target 3.5
             #pragma vertex Vert
             #pragma fragment Frag
@@ -41,16 +44,15 @@ Shader "CellGame/CellBall"
             #pragma multi_compile_local _ UNITY_UI_CLIP_RECT
 
             struct Attributes { float3 positionOS : POSITION; float2 uv : TEXCOORD0; half4 color : COLOR; };
-            struct Varyings { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; half4 color : COLOR; float2 local : TEXCOORD1; };
+            struct Varyings { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; half4 color : COLOR; float2 local : TEXCOORD1; nointerpolation float2 center : TEXCOORD2; };
 
             TEXTURE2D(_CoreTex); SAMPLER(sampler_CoreTex);
-            float _CellGameDot;
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _MainTex_ST;
                 half4 _Inner, _Outer, _Spike, _Flash, _RimColor, _Color;
                 float4 _SpikeShape, _Rot0, _Rot1, _Rot2, _Lag, _Bulge, _ClipRect;
-                float _Wobble, _Phase, _Infect, _Boost;
+                float _Wobble, _Phase, _Infect, _Gaze, _Boost, _Clock;
             CBUFFER_END
 
             // CellVisual.SpriteFill과 같은 값
@@ -64,8 +66,15 @@ Shader "CellGame/CellBall"
                 o.local = v.positionOS.xy;
                 #if defined(CELL_PORTRAIT)
                     o.color = v.color;
+                    o.center = 0;
                 #else
                     o.color = v.color * _Color * unity_SpriteColor;
+                    float4 mid = TransformObjectToHClip(float3(0, 0, 0));
+                    float2 at = mid.xy / mid.w * 0.5 + 0.5;
+                    #if UNITY_UV_STARTS_AT_TOP
+                        at.y = 1 - at.y;
+                    #endif
+                    o.center = at * _ScaledScreenParams.xy;
                 #endif
                 return o;
             }
@@ -78,11 +87,13 @@ Shader "CellGame/CellBall"
                 return lerp(lerp(Hash(i), Hash(i + float2(1,0)), f.x), lerp(Hash(i + float2(0,1)), Hash(i + float2(1,1)), f.x), f.y);
             }
 
-            // 빛을 네 단계로 끊는다
+            static float gate = 0.5;
+
+            // 빛을 네 단계로 끊는다. 단계가 바뀌는 곳은 점무늬로 이어진다
             float Band(float3 n)
             {
                 float d = saturate(dot(n, normalize(float3(-0.48, 0.62, 0.62))) * 0.62 + 0.38);
-                float b = min(3, floor(d * 4));
+                float b = min(3, floor(d * 4 + (gate - 0.5) * 0.9));
                 return b < 1 ? 0.38 : b < 2 ? 0.66 : b < 3 ? 1.0 : 1.3;
             }
 
@@ -101,7 +112,14 @@ Shader "CellGame/CellBall"
                     clip(inClip.x * inClip.y - 0.5);
                 #endif
 
-                float t = _Time.y;
+                // 점무늬는 세포에 붙어서 같이 움직인다. 화면에 붙이면 세포가 지나갈 때마다 어른거린다
+                gate = DotGate(DotCell(i.positionCS.xy) - DotCell(i.center));
+
+                #if defined(CELL_PORTRAIT)
+                    float t = _Clock;
+                #else
+                    float t = _Time.y;
+                #endif
                 float3x3 rot = float3x3(_Rot0.xyz, _Rot1.xyz, _Rot2.xyz);
                 #if defined(CELL_PORTRAIT)
                     float ca = cos(t * 0.7 + _Phase), sa = sin(t * 0.7 + _Phase), cb = 0.921, sb = 0.389;
@@ -184,7 +202,7 @@ Shader "CellGame/CellBall"
                     col = gel * band;
 
                     float3 h = normalize(float3(-0.42, 0.55, 1.35));
-                    if (dot(n, h) > 0.972) col = lerp(col, 1, 0.8);
+                    if (dot(n, h) > lerp(0.972, 0.996, _Gaze)) col = lerp(col, 1, 0.8);
 
                     // 감염: 초록 반점
                     if (_Infect > 0.001)

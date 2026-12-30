@@ -62,7 +62,7 @@ namespace CellGame
                 var at = d.Position;
                 if (!d.Flying && World.Wrap(ref at)) d.Position = at;
                 if (d.Flying) { if (HitSomething(d)) Break(i); }
-                else if (wasFlying && d.Temporary) Break(i);
+                else if (wasFlying && (d.Temporary || d.Worn)) Break(i);
                 else PushedByCells(d, dt);
             }
 
@@ -151,6 +151,15 @@ namespace CellGame
                 to /= distance;
                 d.Velocity += (to + new Vector2(-to.y, to.x) * 0.7f) * amount;
             }
+        }
+
+        /// <summary>붙잡고 있던 것이 부서졌을 때.</summary>
+        public void Shatter(Debris d)
+        {
+            int i = Items.IndexOf(d);
+            if (i < 0) return;
+            Feel.Instance.Play(FeelEvent.Pop, d.Position, 0.8f, Palette.PaperShade);
+            Break(i);
         }
 
         void Break(int index)

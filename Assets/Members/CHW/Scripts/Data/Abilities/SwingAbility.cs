@@ -14,7 +14,7 @@ namespace CellGame
         public float push = 10f;
 
         [Header("막기")]
-        [Tooltip("붙잡은 것에 닿은 적의 탄이 사라진다")] public bool blockBullets;
+        [Tooltip("붙잡은 것에 닿은 적의 탄이 사라진다. 그만큼 붙잡은 것이 깎인다 (GameConfig의 guardWear)")] public bool blockBullets;
         [Tooltip("막는 넓이: 붙잡은 것 반지름의 배수")] public float blockRadius = 1.5f;
 
         [System.NonSerialized] Dictionary<int, float> _next;
@@ -27,7 +27,12 @@ namespace CellGame
             Vector2 at = thrower.HeldPosition;
             float r = thrower.HeldRadius;
 
-            if (blockBullets) world.Bullets.Erase(at, r * blockRadius + 0.3f, world.Player.CellColor);
+            if (blockBullets)
+            {
+                // 막을 때마다 붙잡은 것이 깎이고, 다 깎이면 부서진다
+                thrower.Wear(world.Bullets.Erase(at, r * blockRadius + 0.3f, world.Player.CellColor));
+                if (thrower.Hand != cell) return;
+            }
             if (damage <= 0f && ownPercent <= 0f) return;
 
             _next ??= new Dictionary<int, float>();

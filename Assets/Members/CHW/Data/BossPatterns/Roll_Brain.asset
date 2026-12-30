@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ca49ad5cc32a35c27d2ecd56c2ae0da, type: 3}
+  m_Name: Roll_Brain
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.RollPattern
+  isPlaceholder: 0
+  allBodies: 0
+  times: 2
+  warnTime: 0.9
+  rollTime: 0.8
+  beyond: 1.4
+  hitShare: 0.72
+  hurtPercent: 19
+  dazed: 0.9
+  trailInterval: 0.09
+  trailSpeed: 1.6
+  bulletRadius: 0.24
+  damage: 8
+  life: 2.2

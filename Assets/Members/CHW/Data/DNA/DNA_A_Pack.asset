@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a58162101e502fd4090b62158d106597, type: 3}
+  m_Name: DNA_A_Pack
+  m_EditorClassIdentifier: Assembly-CSharp::CellGame.DnaData
+  isPlaceholder: 0
+  displayName: "\uBB34\uB9AC \uBCF8\uB2A5"
+  grade: 2
+  description: "\uB0B4 \uC138\uD3EC \uD558\uB098\uB9C8\uB2E4 \uD53C\uD574 +{a0.perCell}%, \uCD5C\uB300 {a0.perCellMax}%"
+  icon: {fileID: 21300000, guid: 078baa24cfcc3da4a97e15307eeb33c5, type: 3}
+  recommended: 3
+  only: 3
+  uselessFor: 
+  inGacha: 1
+  weight: 1.6
+  scene: Zombie.pack
+  stats: []
+  abilities:
+  - {fileID: 11400000, guid: 49afee5baf62d4c44b695132a1be20e5, type: 2}

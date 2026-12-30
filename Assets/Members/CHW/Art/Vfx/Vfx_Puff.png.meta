@@ -1,0 +1,718 @@
+fileFormatVersion: 2
+guid: 98ae12f9f47583448bec54b5d5d58f1b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5975106124188137599
+    second: Vfx_Puff_0
+  - first:
+      213: -747342668121531085
+    second: Vfx_Puff_1
+  - first:
+      213: 4119207700614074029
+    second: Vfx_Puff_2
+  - first:
+      213: -3832990926700128829
+    second: Vfx_Puff_3
+  - first:
+      213: 4057858202747934151
+    second: Vfx_Puff_4
+  - first:
+      213: -3689358551884911123
+    second: Vfx_Puff_5
+  - first:
+      213: -4346936092031163695
+    second: Vfx_Puff_6
+  - first:
+      213: -6382525523326315626
+    second: Vfx_Puff_7
+  - first:
+      213: -6112545639881704552
+    second: Vfx_Puff_8
+  - first:
+      213: -4786439429474267316
+    second: Vfx_Puff_9
+  - first:
+      213: -4268544881570141374
+    second: Vfx_Puff_10
+  - first:
+      213: -1162512294107036853
+    second: Vfx_Puff_11
+  - first:
+      213: -3653827744039176734
+    second: Vfx_Puff_12
+  - first:
+      213: -194493586856624832
+    second: Vfx_Puff_13
+  - first:
+      213: 4673865594504796159
+    second: Vfx_Puff_14
+  - first:
+      213: -8236930116552803105
+    second: Vfx_Puff_15
+  - first:
+      213: 4865513615329373607
+    second: Vfx_Puff_16
+  - first:
+      213: 2963570509481882095
+    second: Vfx_Puff_17
+  - first:
+      213: -7438257271722029805
+    second: Vfx_Puff_18
+  - first:
+      213: -5737201162360066010
+    second: Vfx_Puff_19
+  - first:
+      213: 825967256816053129
+    second: Vfx_Puff_20
+  - first:
+      213: -8049584677159762623
+    second: Vfx_Puff_21
+  - first:
+      213: -1932954269029054294
+    second: Vfx_Puff_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Vfx_Puff_0
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 152
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f78be7bcc57dbe250800000000000000
+      internalID: 5975106124188137599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Puff_1
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 145
+        width: 25
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33d9f1d8dc7e0a5f0800000000000000
+      internalID: -747342668121531085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Puff_2
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 142
+        width: 34
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daec727449d5a2930800000000000000
+      internalID: 4119207700614074029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Puff_3
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 82
+        width: 36
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c55eba6f0b7ecac0800000000000000
+      internalID: -3832990926700128829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Puff_4
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 93
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c512b33988605830800000000000000
+      internalID: 4057858202747934151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Puff_5
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 87
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deda9d1b1f3ccccc0800000000000000
+      internalID: -3689358551884911123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Puff_6
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 102
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d26825c7a49ca3c0800000000000000
+      internalID: -4346936092031163695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Puff_7
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 89
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69355444ad6bc67a0800000000000000
+      internalID: -6382525523326315626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Puff_8
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 95
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89bfc7d4020eb2ba0800000000000000
+      internalID: -6112545639881704552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Puff_9
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 102
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4f4343d2b6239db0800000000000000
+      internalID: -4786439429474267316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Puff_10
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 100
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24b2332cb0513c4c0800000000000000
+      internalID: -4268544881570141374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Puff_11
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 94
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b43c9be4a3deddfe0800000000000000
+      internalID: -1162512294107036853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Puff_12
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 11
+        width: 38
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e5f31e860ffa4dc0800000000000000
+      internalID: -3653827744039176734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Puff_13
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 80
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04db15cfc150d4df0800000000000000
+      internalID: -194493586856624832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Puff_14
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 15
+        width: 37
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff7d068bef7ecd040800000000000000
+      internalID: 4673865594504796159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Puff_15
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 82
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdc372b33bb80bd80800000000000000
+      internalID: -8236930116552803105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Puff_16
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 89
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ada883cad6c58340800000000000000
+      internalID: 4865513615329373607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Puff_17
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 80
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe1bd7c3da7b02920800000000000000
+      internalID: 2963570509481882095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Puff_18
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 77
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31dca03cb6006c890800000000000000
+      internalID: -7438257271722029805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Puff_19
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 79
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 620f19890fd5160b0800000000000000
+      internalID: -5737201162360066010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Puff_20
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 80
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98bef9a08dc667b00800000000000000
+      internalID: 825967256816053129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Puff_21
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 11
+        width: 35
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 145077872612a4090800000000000000
+      internalID: -8049584677159762623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Puff_22
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 26
+        width: 6
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa8c2736554cc25e0800000000000000
+      internalID: -1932954269029054294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Vfx_Puff_0: 5975106124188137599
+      Vfx_Puff_1: -747342668121531085
+      Vfx_Puff_10: -4268544881570141374
+      Vfx_Puff_11: -1162512294107036853
+      Vfx_Puff_12: -3653827744039176734
+      Vfx_Puff_13: -194493586856624832
+      Vfx_Puff_14: 4673865594504796159
+      Vfx_Puff_15: -8236930116552803105
+      Vfx_Puff_16: 4865513615329373607
+      Vfx_Puff_17: 2963570509481882095
+      Vfx_Puff_18: -7438257271722029805
+      Vfx_Puff_19: -5737201162360066010
+      Vfx_Puff_2: 4119207700614074029
+      Vfx_Puff_20: 825967256816053129
+      Vfx_Puff_21: -8049584677159762623
+      Vfx_Puff_22: -1932954269029054294
+      Vfx_Puff_3: -3832990926700128829
+      Vfx_Puff_4: 4057858202747934151
+      Vfx_Puff_5: -3689358551884911123
+      Vfx_Puff_6: -4346936092031163695
+      Vfx_Puff_7: -6382525523326315626
+      Vfx_Puff_8: -6112545639881704552
+      Vfx_Puff_9: -4786439429474267316
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

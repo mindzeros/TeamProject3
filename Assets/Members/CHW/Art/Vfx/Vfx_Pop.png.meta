@@ -1,0 +1,900 @@
+fileFormatVersion: 2
+guid: 0d86f425c30895d4582114b768e33314
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1683466552080266744
+    second: Vfx_Pop_0
+  - first:
+      213: -240391991675720435
+    second: Vfx_Pop_1
+  - first:
+      213: 6814203623838495360
+    second: Vfx_Pop_2
+  - first:
+      213: -6221670010302388683
+    second: Vfx_Pop_3
+  - first:
+      213: 1721339433439028036
+    second: Vfx_Pop_4
+  - first:
+      213: 3667997076032940149
+    second: Vfx_Pop_5
+  - first:
+      213: 2506869404339184714
+    second: Vfx_Pop_6
+  - first:
+      213: -6799871276406672156
+    second: Vfx_Pop_7
+  - first:
+      213: 3504723713735787427
+    second: Vfx_Pop_8
+  - first:
+      213: -5724806677546024375
+    second: Vfx_Pop_9
+  - first:
+      213: 595374541554621272
+    second: Vfx_Pop_10
+  - first:
+      213: 7166691714386728285
+    second: Vfx_Pop_11
+  - first:
+      213: 3055130754112619007
+    second: Vfx_Pop_12
+  - first:
+      213: 4101036268820990100
+    second: Vfx_Pop_13
+  - first:
+      213: 701175803344331416
+    second: Vfx_Pop_14
+  - first:
+      213: 5214475896396208040
+    second: Vfx_Pop_15
+  - first:
+      213: 2962213751507751276
+    second: Vfx_Pop_16
+  - first:
+      213: 4591091601943346343
+    second: Vfx_Pop_17
+  - first:
+      213: 6721403445531286999
+    second: Vfx_Pop_18
+  - first:
+      213: -6632465923878347217
+    second: Vfx_Pop_19
+  - first:
+      213: 5151372052462555742
+    second: Vfx_Pop_20
+  - first:
+      213: 2120623612617894852
+    second: Vfx_Pop_21
+  - first:
+      213: -5322643363958404499
+    second: Vfx_Pop_22
+  - first:
+      213: 1289439763696032370
+    second: Vfx_Pop_23
+  - first:
+      213: -6094720671577177860
+    second: Vfx_Pop_24
+  - first:
+      213: -2039654335885602319
+    second: Vfx_Pop_25
+  - first:
+      213: -2173582632582443157
+    second: Vfx_Pop_26
+  - first:
+      213: 3283352802985226419
+    second: Vfx_Pop_27
+  - first:
+      213: 8421589648802779509
+    second: Vfx_Pop_28
+  - first:
+      213: 6733011956077669369
+    second: Vfx_Pop_29
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Vfx_Pop_0
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 157
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f5fef3e8efdc5710800000000000000
+      internalID: 1683466552080266744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Pop_1
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 153
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0de159d1c4f9acf0800000000000000
+      internalID: -240391991675720435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Pop_2
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 150
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 082b21ab71ae09e50800000000000000
+      internalID: 6814203623838495360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Pop_3
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 145
+        width: 28
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 536a936e61038a9a0800000000000000
+      internalID: -6221670010302388683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Pop_4
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 75
+        width: 42
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 443610c381d63e710800000000000000
+      internalID: 1721339433439028036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Pop_5
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 74
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5786d1228e757e230800000000000000
+      internalID: 3667997076032940149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Pop_6
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 5
+        width: 52
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a44aee7f0703ac220800000000000000
+      internalID: 2506869404339184714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Pop_7
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 83
+        width: 38
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e4f563f91102a1a0800000000000000
+      internalID: -6799871276406672156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Pop_8
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 99
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a30c1916a743a030800000000000000
+      internalID: 3504723713735787427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Pop_9
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 97
+        width: 14
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 942c51978a66d80b0800000000000000
+      internalID: -5724806677546024375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Pop_10
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 109
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85b9ca9bdf1334800800000000000000
+      internalID: 595374541554621272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Pop_11
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 102
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5591cab424357360800000000000000
+      internalID: 7166691714386728285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Pop_12
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 89
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff1014deb31066a20800000000000000
+      internalID: 3055130754112619007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Pop_13
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 77
+        width: 18
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 498811e12cec9e830800000000000000
+      internalID: 4101036268820990100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Pop_14
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 91
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 892207b9da31bb900800000000000000
+      internalID: 701175803344331416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Pop_15
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 83
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a75886433a8d5840800000000000000
+      internalID: 5214475896396208040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Pop_16
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 70
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c61956766b5eb1920800000000000000
+      internalID: 2962213751507751276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Pop_17
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 73
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7acbc11cc75d6bf30800000000000000
+      internalID: 4591091601943346343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Pop_18
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 20
+        width: 15
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dd9afa72d8374d50800000000000000
+      internalID: 6721403445531286999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Pop_19
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 42
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2e195ee16fb4f3a0800000000000000
+      internalID: -6632465923878347217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Pop_20
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 6
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e52d7eca6995d7740800000000000000
+      internalID: 5151372052462555742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Pop_21
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 27
+        width: 24
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cb256ca0f7fd6d10800000000000000
+      internalID: 2120623612617894852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Pop_22
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 11
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6a4b21af0c2226b0800000000000000
+      internalID: -5322643363958404499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Pop_23
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 47
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27a9d5222a205e110800000000000000
+      internalID: 1289439763696032370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Pop_24
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 8
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf0896527d33b6ba0800000000000000
+      internalID: -6094720671577177860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Pop_25
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 46
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f114f42031b1b3e0800000000000000
+      internalID: -2039654335885602319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Pop_26
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 15
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6f07fe9c12e5d1e0800000000000000
+      internalID: -2173582632582443157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Pop_27
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 27
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b0b7367affc09d20800000000000000
+      internalID: 3283352802985226419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Pop_28
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 5
+        width: 52
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5711ff48a2f7fd470800000000000000
+      internalID: 8421589648802779509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Pop_29
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 7
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fba77673b6707d50800000000000000
+      internalID: 6733011956077669369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Vfx_Pop_0: 1683466552080266744
+      Vfx_Pop_1: -240391991675720435
+      Vfx_Pop_10: 595374541554621272
+      Vfx_Pop_11: 7166691714386728285
+      Vfx_Pop_12: 3055130754112619007
+      Vfx_Pop_13: 4101036268820990100
+      Vfx_Pop_14: 701175803344331416
+      Vfx_Pop_15: 5214475896396208040
+      Vfx_Pop_16: 2962213751507751276
+      Vfx_Pop_17: 4591091601943346343
+      Vfx_Pop_18: 6721403445531286999
+      Vfx_Pop_19: -6632465923878347217
+      Vfx_Pop_2: 6814203623838495360
+      Vfx_Pop_20: 5151372052462555742
+      Vfx_Pop_21: 2120623612617894852
+      Vfx_Pop_22: -5322643363958404499
+      Vfx_Pop_23: 1289439763696032370
+      Vfx_Pop_24: -6094720671577177860
+      Vfx_Pop_25: -2039654335885602319
+      Vfx_Pop_26: -2173582632582443157
+      Vfx_Pop_27: 3283352802985226419
+      Vfx_Pop_28: 8421589648802779509
+      Vfx_Pop_29: 6733011956077669369
+      Vfx_Pop_3: -6221670010302388683
+      Vfx_Pop_4: 1721339433439028036
+      Vfx_Pop_5: 3667997076032940149
+      Vfx_Pop_6: 2506869404339184714
+      Vfx_Pop_7: -6799871276406672156
+      Vfx_Pop_8: 3504723713735787427
+      Vfx_Pop_9: -5724806677546024375
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

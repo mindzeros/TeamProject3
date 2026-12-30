@@ -19,6 +19,6 @@ MonoBehaviour:
   chance: 100
   cooldown: 0
   atTarget: 1
-  sizePercent: 60
-  maxCells: 30
-  biggestPercent: 70
+  sizePercent: 85
+  maxCells: 50
+  biggestPercent: 80

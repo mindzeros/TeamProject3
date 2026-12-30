@@ -13,17 +13,17 @@ MonoBehaviour:
   m_Name: Ability_Red_meteor
   m_EditorClassIdentifier: Assembly-CSharp::CellGame.MeteorAbility
   isPlaceholder: 0
-  interval: 1.6
+  interval: 1.2
   onlyBiggest: 1
   trigger: 0
   chance: 100
   cooldown: 0
   atTarget: 0
-  count: 4
+  count: 6
   radius: 2.4
   delay: 0.7
   damage: 6
-  ownPercent: 20
+  ownPercent: 32
   leaveDebris: 1
   look: {fileID: 11400000, guid: 6f0bde5aceb3e3c47995bfd52e912dda, type: 2}
   color: {r: 1, g: 0.55, b: 0.2, a: 1}

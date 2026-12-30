@@ -21,7 +21,7 @@ MonoBehaviour:
   followPlayerSize: 0.95
   playerSizeRatio: {x: 7.5, y: 10}
   giant: 1
-  ramPercent: 10
+  ramPercent: 5
   speed: 0.36
   ignoreSizeSlow: 1
   sight: 30
@@ -33,5 +33,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a986201e0ab7e9348bb873ceb8154bfd, type: 2}
   xp: 90
   pelletDrop: 46
-  ticketChance: 100
+  ticketChance: 35
   stats: []

@@ -14,6 +14,9 @@ namespace CellGame
         [Tooltip("적이 1초에 잃는 크기 (%)")] public float hurtEnemyPercent = 14f;
         public Color color = new Color(0.72f, 0.85f, 0.15f);
 
+        // 잠깐씩 여러 번 닳으므로 한 방 상한에 걸리지 않는다
+        protected override float HurtAt(StageLevel level, float percent) => percent * (1f + level.damage / 100f);
+
         public override IEnumerator Run(CellWorld world)
         {
             while (true)

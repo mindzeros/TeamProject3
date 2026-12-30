@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CellGame.OrbitAbility
   isPlaceholder: 0
   interval: 0
-  onlyBiggest: 0
-  count: 6
+  onlyBiggest: 1
+  count: 8
   distance: 1.7
   ballRadius: 0.5
   spin: 190
   hitInterval: 0.35
   damage: 4
-  ownPercent: 13
+  ownPercent: 20
   push: 7
   look: {fileID: 11400000, guid: ee1c8ead595f57741bfd40d6eca7f25a, type: 2}

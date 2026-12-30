@@ -16,7 +16,7 @@ MonoBehaviour:
   allBodies: 0
   shots: 4
   interval: 0.32
-  perShot: 5
+  perShot: 4
   spread: 50
   windup: 0.45
   speed: 7

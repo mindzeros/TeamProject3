@@ -60,6 +60,7 @@ namespace CellGame
         void Update()
         {
             if (Run != null && world.Running && !Paused) Run.playTime += Time.deltaTime;
+            if (State == GameState.Title) KeepTitleClear(Time.deltaTime);
             var keyboard = Keyboard.current;
             if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame) Back();
         }
@@ -68,13 +69,14 @@ namespace CellGame
         void Back()
         {
             if (ui.Fader.Closing) return;
-            if (ui.Codex.Visible) ui.Codex.Hide();
+            if (ui.Codex.Visible) ui.Codex.Back();
             else if (State == GameState.Title) ui.Title.Back();
             else TogglePause();
         }
 
         public void ApplyVolumes()
         {
+            AudioListener.volume = Save.masterVolume;
             Feel.Instance.Sound.BgmVolume = Save.bgmVolume;
             Feel.Instance.Sound.SfxVolume = Save.sfxVolume;
         }
@@ -120,7 +122,19 @@ namespace CellGame
             var giants = kinds.FindAll(k => k.giant);
             kinds.RemoveAll(k => k.giant);
             if (giants.Count > 0) world.SpawnEnemy(giants[Random.Range(0, giants.Count)], new Vector2(5f, 0.5f), Random.Range(900f, 1400f));
-            for (int i = 0; i < titleCells && kinds.Count > 0; i++) world.SpawnEnemy(kinds[Random.Range(0, kinds.Count)], Random.insideUnitCircle * 15f, Random.Range(25f, 260f));
+            for (int i = 0; i < titleCells && kinds.Count > 0; i++) world.SpawnEnemy(kinds[Random.Range(0, kinds.Count)], new Vector2(Random.Range(1f, 14f), Random.Range(-9f, 9f)), Random.Range(25f, 260f));
+        }
+
+        /// <summary>제목과 메뉴 뒤로는 세포가 지나가지 않게 오른쪽으로 밀어낸다.</summary>
+        void KeepTitleClear(float dt)
+        {
+            var cam = CameraRig.Instance;
+            float edge = cam.Position.x - 24f * cam.DotSize;
+            foreach (var e in world.Enemies)
+            {
+                float over = edge + e.Radius * 1.3f - e.Position.x;
+                if (over > 0f) e.Position += new Vector2(Mathf.Min(over, 4f * dt), 0f);
+            }
         }
 
         /// <summary>메인 화면 배경은 켤 때마다 다른 맵이다.</summary>
@@ -141,7 +155,7 @@ namespace CellGame
                 Feel.Instance.ClearWorldEffects();
                 world.Player.BeginRun();
                 Run.nodePoints = database.config.startNodePoints + Mathf.RoundToInt(world.Player.SharedStats.Get(StatType.StartNodePoints));
-                Run.tickets = database.config.startPulls + Mathf.RoundToInt(world.Player.SharedStats.Get(StatType.StartTickets)) + Save.TakeTickets();
+                Run.AddTickets(database.config.startPulls + Mathf.RoundToInt(world.Player.SharedStats.Get(StatType.StartTickets)) + Save.TakeTickets());
                 Prepare();
                 ui.Gacha.Open();
             });
@@ -156,6 +170,28 @@ namespace CellGame
             Feel.Instance.Sound.Music(database.feel.menuMusic);
             ui.ShowOnly(ui.Maintenance);
         }
+
+        /// <summary>맵 하나를 끝까지 깼을 때 받는 것. 맵 고르기 화면에 적는다.</summary>
+        public struct Reward { public int tickets, points, data; }
+
+        public Reward RewardOf(StageData stage)
+        {
+            var c = database.config;
+            var stats = world.Player.SharedStats;
+            var reward = new Reward { tickets = stage.rounds.Count * c.ticketsPerRound };
+            float data = c.rewardPerStage + (stage.boss != null ? c.rewardPerBoss : 0);
+            // 마지막 맵을 깨면 판이 끝나서 뽑기권과 성장 포인트를 쓸 곳이 없다
+            if (stage.isFinal) data += c.rewardForClear;
+            else
+            {
+                reward.points = c.pointsPerStage;
+                reward.tickets += TicketsFor(stage, Run.cleared.Count == 0);
+            }
+            reward.data = Mathf.RoundToInt(data * stats.Multiplier(StatType.RewardGain));
+            return reward;
+        }
+
+        int TicketsFor(StageData stage, bool first) => stage.clearTickets + (first ? Mathf.RoundToInt(world.Player.SharedStats.Get(StatType.StageTickets)) : 0);
 
         void OpenMap()
         {
@@ -210,6 +246,7 @@ namespace CellGame
                 world.Player.CancelActions();
                 world.Running = false;
                 Feel.Instance.Play(FeelEvent.RoundEnd, world.Player.Center, 1f, Palette.Amber);
+                Run.AddTickets(database.config.ticketsPerRound);
                 State = GameState.Maintenance;
                 Feel.Instance.Sound.Music(database.feel.menuMusic);
                 // 시간이 끝나면 곧장 정비로 넘어간다. 남은 적과 탄은 화면이 덮인 사이에 조용히 치운다
@@ -225,7 +262,7 @@ namespace CellGame
             Run.cleared.Add(stage);
             Run.nodePoints += database.config.pointsPerStage;
             world.Player.RebuildStats();
-            Run.tickets += stage.clearTickets + Mathf.RoundToInt(world.Player.SharedStats.Get(StatType.StageTickets));
+            Run.AddTickets(TicketsFor(stage, Run.cleared.Count == 1));
             Feel.Instance.Play(FeelEvent.StageClear, world.Player.Center, 1f, Palette.Amber);
             ui.Banner.Show(stage.displayName + " 정복", 2.6f);
             yield return new WaitForSeconds(3.2f);
@@ -241,7 +278,7 @@ namespace CellGame
             State = GameState.Boss;
             _bossDead = false;
             world.Running = true;
-            Feel.Instance.Sound.Music(database.feel.bossMusic);
+            Feel.Instance.Sound.Music(database.feel.bossMusic, database.feel.bossLoopEnd);
             world.Boss.Begin(stage.boss);
             world.Spawner.Begin(stage.bossSpawns);
             ui.Banner.ShowBoss(stage.boss.displayName, 1.7f);
@@ -257,6 +294,15 @@ namespace CellGame
         }
 
         public void OnBossDead() => _bossDead = true;
+
+        /// <summary>쓰러진 보스가 새 모습으로 다시 일어났을 때.</summary>
+        public void OnBossRisen(BossData form)
+        {
+            Feel.Instance.Sound.Music(database.feel.bossMusic, database.feel.bossLoopEnd);
+            world.Spawner.Begin(Stage.bossSpawns);
+            ui.Banner.ShowBoss(form.displayName, 1.9f);
+            ui.Hud.StepAside(1.9f);
+        }
 
         public void AnnounceGiant(EnemyCell giant) => ui.Hud.Announce(giant);
         public void OpenGacha() => ui.Gacha.Open();

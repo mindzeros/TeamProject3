@@ -1,0 +1,874 @@
+fileFormatVersion: 2
+guid: e46d761ef4d19c74b985bcd81387cc99
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5807918877299585206
+    second: Vfx_Ooze_0
+  - first:
+      213: -7410466517351587864
+    second: Vfx_Ooze_1
+  - first:
+      213: -3311600399971674619
+    second: Vfx_Ooze_2
+  - first:
+      213: -3485055110960075053
+    second: Vfx_Ooze_3
+  - first:
+      213: -8402144644004842113
+    second: Vfx_Ooze_4
+  - first:
+      213: 7217238913627920601
+    second: Vfx_Ooze_5
+  - first:
+      213: 4955838137495444310
+    second: Vfx_Ooze_6
+  - first:
+      213: 6158258558714757804
+    second: Vfx_Ooze_7
+  - first:
+      213: -1895822769836913127
+    second: Vfx_Ooze_8
+  - first:
+      213: 4509940718593690627
+    second: Vfx_Ooze_9
+  - first:
+      213: -3665544960270923355
+    second: Vfx_Ooze_10
+  - first:
+      213: -5346638209661787344
+    second: Vfx_Ooze_11
+  - first:
+      213: 188684752988386392
+    second: Vfx_Ooze_12
+  - first:
+      213: -4762605517246703293
+    second: Vfx_Ooze_13
+  - first:
+      213: 7992168135109290153
+    second: Vfx_Ooze_14
+  - first:
+      213: -6112984280782143196
+    second: Vfx_Ooze_15
+  - first:
+      213: -6063539081413766515
+    second: Vfx_Ooze_16
+  - first:
+      213: -9031062233408380571
+    second: Vfx_Ooze_17
+  - first:
+      213: 360181464261251051
+    second: Vfx_Ooze_18
+  - first:
+      213: 1532833292407538677
+    second: Vfx_Ooze_19
+  - first:
+      213: -2144160449767711720
+    second: Vfx_Ooze_20
+  - first:
+      213: -3243423652935731812
+    second: Vfx_Ooze_21
+  - first:
+      213: -5139081747209009603
+    second: Vfx_Ooze_22
+  - first:
+      213: 5810725677462574905
+    second: Vfx_Ooze_23
+  - first:
+      213: 3843980778130992492
+    second: Vfx_Ooze_24
+  - first:
+      213: 4004094984293574366
+    second: Vfx_Ooze_25
+  - first:
+      213: 8682932829783379910
+    second: Vfx_Ooze_26
+  - first:
+      213: -6535804386982989488
+    second: Vfx_Ooze_27
+  - first:
+      213: -3356616868662830368
+    second: Vfx_Ooze_28
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Vfx_Ooze_0
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 135
+        width: 42
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4fc5428d80266fa0800000000000000
+      internalID: -5807918877299585206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Ooze_1
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 134
+        width: 46
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ef155df6fbb82990800000000000000
+      internalID: -7410466517351587864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Ooze_2
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 135
+        width: 46
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50695a95bf4da02d0800000000000000
+      internalID: -3311600399971674619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Ooze_3
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 134
+        width: 48
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dea09857d892afc0800000000000000
+      internalID: -3485055110960075053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Ooze_4
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 70
+        width: 50
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f75f3a676f5956b80800000000000000
+      internalID: -8402144644004842113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Ooze_5
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 69
+        width: 31
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d81be9ad88c82460800000000000000
+      internalID: 7217238913627920601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Ooze_6
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 76
+        width: 31
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65bdfb5678ca6c440800000000000000
+      internalID: 4955838137495444310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Ooze_7
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 113
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca2c3330887867550800000000000000
+      internalID: 6158258558714757804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Ooze_8
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 94
+        width: 18
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91e06ce3c3fa0b5e0800000000000000
+      internalID: -1895822769836913127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Ooze_9
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 115
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30cc8d95037869e30800000000000000
+      internalID: 4509940718593690627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Ooze_10
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 95
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a904de874e512dc0800000000000000
+      internalID: -3665544960270923355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Ooze_11
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 87
+        width: 35
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 033249240ececc5b0800000000000000
+      internalID: -5346638209661787344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Ooze_12
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 83
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 854b76c78c75e9200800000000000000
+      internalID: 188684752988386392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Ooze_13
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 87
+        width: 33
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 349d133f383d7edb0800000000000000
+      internalID: -4762605517246703293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Ooze_14
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 97
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a8a2661392e9ee60800000000000000
+      internalID: 7992168135109290153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Ooze_15
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 84
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4210f624f215a2ba0800000000000000
+      internalID: -6112984280782143196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Ooze_16
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 73
+        width: 18
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8252aad45bf9dba0800000000000000
+      internalID: -6063539081413766515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Ooze_17
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 73
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5616f315fb83ba280800000000000000
+      internalID: -9031062233408380571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Ooze_18
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 89
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: befc8f7222f9ff400800000000000000
+      internalID: 360181464261251051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Ooze_19
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 7
+        width: 52
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f308d512c7b54510800000000000000
+      internalID: 1532833292407538677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Ooze_20
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 70
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81c57226e696e32e0800000000000000
+      internalID: -2144160449767711720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Ooze_21
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 52
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c957aae3f5b0df2d0800000000000000
+      internalID: -3243423652935731812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Ooze_22
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 28
+        width: 35
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d36c9e101605ea8b0800000000000000
+      internalID: -5139081747209009603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Ooze_23
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 26
+        width: 22
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 937d5649738d3a050800000000000000
+      internalID: 5810725677462574905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Ooze_24
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 31
+        width: 20
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6d6de3c620985530800000000000000
+      internalID: 3843980778130992492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Ooze_25
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 28
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed6edb17c27619730800000000000000
+      internalID: 4004094984293574366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Ooze_26
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 7
+        width: 26
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cfc0df8769ff7870800000000000000
+      internalID: 8682932829783379910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Ooze_27
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 16
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0517078c9882c45a0800000000000000
+      internalID: -6535804386982989488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Ooze_28
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 6
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ea9448fdb6ea61d0800000000000000
+      internalID: -3356616868662830368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Vfx_Ooze_0: -5807918877299585206
+      Vfx_Ooze_1: -7410466517351587864
+      Vfx_Ooze_10: -3665544960270923355
+      Vfx_Ooze_11: -5346638209661787344
+      Vfx_Ooze_12: 188684752988386392
+      Vfx_Ooze_13: -4762605517246703293
+      Vfx_Ooze_14: 7992168135109290153
+      Vfx_Ooze_15: -6112984280782143196
+      Vfx_Ooze_16: -6063539081413766515
+      Vfx_Ooze_17: -9031062233408380571
+      Vfx_Ooze_18: 360181464261251051
+      Vfx_Ooze_19: 1532833292407538677
+      Vfx_Ooze_2: -3311600399971674619
+      Vfx_Ooze_20: -2144160449767711720
+      Vfx_Ooze_21: -3243423652935731812
+      Vfx_Ooze_22: -5139081747209009603
+      Vfx_Ooze_23: 5810725677462574905
+      Vfx_Ooze_24: 3843980778130992492
+      Vfx_Ooze_25: 4004094984293574366
+      Vfx_Ooze_26: 8682932829783379910
+      Vfx_Ooze_27: -6535804386982989488
+      Vfx_Ooze_28: -3356616868662830368
+      Vfx_Ooze_3: -3485055110960075053
+      Vfx_Ooze_4: -8402144644004842113
+      Vfx_Ooze_5: 7217238913627920601
+      Vfx_Ooze_6: 4955838137495444310
+      Vfx_Ooze_7: 6158258558714757804
+      Vfx_Ooze_8: -1895822769836913127
+      Vfx_Ooze_9: 4509940718593690627
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

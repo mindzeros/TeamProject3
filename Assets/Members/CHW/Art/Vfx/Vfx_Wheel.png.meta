@@ -1,0 +1,1550 @@
+fileFormatVersion: 2
+guid: 448b21cb9aac1224cbe2c73ba40bb155
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4659896090952176598
+    second: Vfx_Wheel_0
+  - first:
+      213: 1460474424289533936
+    second: Vfx_Wheel_1
+  - first:
+      213: -5738588727968628490
+    second: Vfx_Wheel_2
+  - first:
+      213: 3013315785572403646
+    second: Vfx_Wheel_3
+  - first:
+      213: -4805256307362400947
+    second: Vfx_Wheel_4
+  - first:
+      213: -2288087905775090546
+    second: Vfx_Wheel_5
+  - first:
+      213: -455659564639929378
+    second: Vfx_Wheel_6
+  - first:
+      213: 2979290720836697131
+    second: Vfx_Wheel_7
+  - first:
+      213: -3653819003510842829
+    second: Vfx_Wheel_8
+  - first:
+      213: 170025727044598518
+    second: Vfx_Wheel_9
+  - first:
+      213: 1461259861719211024
+    second: Vfx_Wheel_10
+  - first:
+      213: 7542508534995024180
+    second: Vfx_Wheel_11
+  - first:
+      213: 3824307246411561883
+    second: Vfx_Wheel_12
+  - first:
+      213: 150595256835185186
+    second: Vfx_Wheel_13
+  - first:
+      213: -1548653407650675003
+    second: Vfx_Wheel_14
+  - first:
+      213: 254800881152824024
+    second: Vfx_Wheel_15
+  - first:
+      213: -4191242469315536470
+    second: Vfx_Wheel_16
+  - first:
+      213: -2262260721647994087
+    second: Vfx_Wheel_17
+  - first:
+      213: 2447499494398833511
+    second: Vfx_Wheel_18
+  - first:
+      213: 4195955670618751836
+    second: Vfx_Wheel_19
+  - first:
+      213: 2574433336232273057
+    second: Vfx_Wheel_20
+  - first:
+      213: -4611122453888290306
+    second: Vfx_Wheel_21
+  - first:
+      213: 7526004859463442103
+    second: Vfx_Wheel_22
+  - first:
+      213: -1660733171288779624
+    second: Vfx_Wheel_23
+  - first:
+      213: 3328743720343613235
+    second: Vfx_Wheel_24
+  - first:
+      213: 2161607011026652465
+    second: Vfx_Wheel_25
+  - first:
+      213: -2077970429837462172
+    second: Vfx_Wheel_26
+  - first:
+      213: -5621726200480848892
+    second: Vfx_Wheel_27
+  - first:
+      213: 187342327261142339
+    second: Vfx_Wheel_28
+  - first:
+      213: -2376974585137945938
+    second: Vfx_Wheel_29
+  - first:
+      213: 2207311951234433339
+    second: Vfx_Wheel_30
+  - first:
+      213: 7616075220283608096
+    second: Vfx_Wheel_31
+  - first:
+      213: 7362558708609509660
+    second: Vfx_Wheel_32
+  - first:
+      213: 3919072098867510030
+    second: Vfx_Wheel_33
+  - first:
+      213: -8933907698836851219
+    second: Vfx_Wheel_34
+  - first:
+      213: -7925047595374964186
+    second: Vfx_Wheel_35
+  - first:
+      213: -852766889047823483
+    second: Vfx_Wheel_36
+  - first:
+      213: -4906598264994628755
+    second: Vfx_Wheel_37
+  - first:
+      213: 4947034782376706679
+    second: Vfx_Wheel_38
+  - first:
+      213: 5707153802587741579
+    second: Vfx_Wheel_39
+  - first:
+      213: -9007629564839833940
+    second: Vfx_Wheel_40
+  - first:
+      213: 6294212225001512343
+    second: Vfx_Wheel_41
+  - first:
+      213: -2355055258830909034
+    second: Vfx_Wheel_42
+  - first:
+      213: 1010767633572291405
+    second: Vfx_Wheel_43
+  - first:
+      213: -1087826707950006875
+    second: Vfx_Wheel_44
+  - first:
+      213: 1741617303113841606
+    second: Vfx_Wheel_45
+  - first:
+      213: 2820188612051464489
+    second: Vfx_Wheel_46
+  - first:
+      213: -7571793218142593135
+    second: Vfx_Wheel_47
+  - first:
+      213: -8333422025930495148
+    second: Vfx_Wheel_48
+  - first:
+      213: -930121748496770614
+    second: Vfx_Wheel_49
+  - first:
+      213: 7858483047493754071
+    second: Vfx_Wheel_50
+  - first:
+      213: -3206308768313687594
+    second: Vfx_Wheel_51
+  - first:
+      213: -8591748141488967448
+    second: Vfx_Wheel_52
+  - first:
+      213: 5199082686791757089
+    second: Vfx_Wheel_53
+  - first:
+      213: -6527762010807073957
+    second: Vfx_Wheel_54
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Vfx_Wheel_0
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 423
+        width: 107
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d39f673ec64ba040800000000000000
+      internalID: 4659896090952176598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_1
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 419
+        width: 114
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ff125f30c5a44410800000000000000
+      internalID: 1460474424289533936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_2
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 414
+        width: 126
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f08e5dc4ff6c50b0800000000000000
+      internalID: -5738588727968628490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_3
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 411
+        width: 130
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb9ce13edb271d920800000000000000
+      internalID: 3013315785572403646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 284
+        width: 135
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4575f809dc405db0800000000000000
+      internalID: -4805256307362400947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_5
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 360
+        width: 70
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8488692c241f30e0800000000000000
+      internalID: -2288087905775090546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_6
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 289
+        width: 84
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edbb0274a0c2da9f0800000000000000
+      internalID: -455659564639929378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_7
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 357
+        width: 50
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2cb61a2021985920800000000000000
+      internalID: 2979290720836697131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_8
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 372
+        width: 52
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33a1a2e99f60b4dc0800000000000000
+      internalID: -3653819003510842829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_9
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 318
+        width: 88
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fabb277f7d0c5200800000000000000
+      internalID: 170025727044598518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_10
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 318
+        width: 117
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01c5f462a10774410800000000000000
+      internalID: 1461259861719211024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_11
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 377
+        width: 50
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 439fab7fc8f5ca860800000000000000
+      internalID: 7542508534995024180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_12
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 294
+        width: 49
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9b3056bd2ba21530800000000000000
+      internalID: 3824307246411561883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_13
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 304
+        width: 40
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22a15849695071200800000000000000
+      internalID: 150595256835185186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_14
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 303
+        width: 31
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c688cc4ee3128ae0800000000000000
+      internalID: -1548653407650675003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_15
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 354
+        width: 41
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d212992d0c398300800000000000000
+      internalID: 254800881152824024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_16
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 273
+        width: 56
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa99ae82e27b5d5c0800000000000000
+      internalID: -4191242469315536470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_17
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 282
+        width: 19
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91b3ad01cd5da90e0800000000000000
+      internalID: -2262260721647994087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_18
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 272
+        width: 57
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 763379f92d347f120800000000000000
+      internalID: 2447499494398833511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_19
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 293
+        width: 19
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c53448883770b3a30800000000000000
+      internalID: 4195955670618751836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_20
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 281
+        width: 11
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a46c08ba793ab320800000000000000
+      internalID: 2574433336232273057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_21
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 273
+        width: 61
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef139281f800200c0800000000000000
+      internalID: -4611122453888290306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_22
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 292
+        width: 56
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7be9e229b8db17860800000000000000
+      internalID: 7526004859463442103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_23
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 292
+        width: 11
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 894df9acaf3e3f8e0800000000000000
+      internalID: -1660733171288779624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_24
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 282
+        width: 11
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33fa467f6c2123e20800000000000000
+      internalID: 3328743720343613235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_25
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 276
+        width: 63
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13dcc34bf129ffd10800000000000000
+      internalID: 2161607011026652465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_26
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 295
+        width: 51
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 465b5c357e09923e0800000000000000
+      internalID: -2077970429837462172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_27
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 217
+        width: 38
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40425db4ecd9bf1b0800000000000000
+      internalID: -5621726200480848892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_28
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 242
+        width: 45
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34d9bc3aad2999200800000000000000
+      internalID: 187342327261142339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_29
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 181
+        width: 86
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea2a8b4653a430fd0800000000000000
+      internalID: -2376974585137945938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_30
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 217
+        width: 53
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b318dc95682f1ae10800000000000000
+      internalID: 2207311951234433339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_31
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 160
+        width: 80
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02cc8a7af0cb1b960800000000000000
+      internalID: 7616075220283608096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_32
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 218
+        width: 50
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c19e0a013201d2660800000000000000
+      internalID: 7362558708609509660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_33
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 160
+        width: 75
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0b742e4f47536630800000000000000
+      internalID: 3919072098867510030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_34
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 179
+        width: 45
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de5b3b22842640480800000000000000
+      internalID: -8933907698836851219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_35
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 160
+        width: 68
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6229c916333940290800000000000000
+      internalID: -7925047595374964186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_36
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 168
+        width: 26
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58be616580d5a24f0800000000000000
+      internalID: -852766889047823483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_37
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 158
+        width: 9
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6b727fcfd248ebb0800000000000000
+      internalID: -4906598264994628755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_38
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 147
+        width: 13
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 772c01f8ce567a440800000000000000
+      internalID: 4947034782376706679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_39
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 141
+        width: 64
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8d13c94522e33f40800000000000000
+      internalID: 5707153802587741579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_40
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 161
+        width: 47
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cae4a6f92a87ef280800000000000000
+      internalID: -9007629564839833940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_41
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 171
+        width: 19
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79dd224aba8895750800000000000000
+      internalID: 6294212225001512343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_42
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 161
+        width: 7
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 691d7fe38b9215fd0800000000000000
+      internalID: -2355055258830909034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_43
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 151
+        width: 16
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d43e985bec7f60e00800000000000000
+      internalID: 1010767633572291405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_44
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 172
+        width: 16
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ad05776f5347e0f0800000000000000
+      internalID: -1087826707950006875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_45
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 162
+        width: 9
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cb36cea5b77b2810800000000000000
+      internalID: 1741617303113841606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_46
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 153
+        width: 16
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 921fde4c992532720800000000000000
+      internalID: 2820188612051464489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_47
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 150
+        width: 73
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19f16e76f269be690800000000000000
+      internalID: -7571793218142593135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_48
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 145
+        width: 62
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45b2ffcd1dcb95c80800000000000000
+      internalID: -8333422025930495148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_49
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 147
+        width: 60
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac91cfe923b8713f0800000000000000
+      internalID: -930121748496770614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_50
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 32
+        width: 41
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dc5b4712b0fe0d60800000000000000
+      internalID: 7858483047493754071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_51
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 15
+        width: 64
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d14178b927e083d0800000000000000
+      internalID: -3206308768313687594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_52
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 24
+        width: 69
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e07dea169af3c880800000000000000
+      internalID: -8591748141488967448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_53
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 16
+        width: 104
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12d2b10682ad62840800000000000000
+      internalID: 5199082686791757089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vfx_Wheel_54
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 27
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b530e87690bb865a0800000000000000
+      internalID: -6527762010807073957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Vfx_Wheel_0: 4659896090952176598
+      Vfx_Wheel_1: 1460474424289533936
+      Vfx_Wheel_10: 1461259861719211024
+      Vfx_Wheel_11: 7542508534995024180
+      Vfx_Wheel_12: 3824307246411561883
+      Vfx_Wheel_13: 150595256835185186
+      Vfx_Wheel_14: -1548653407650675003
+      Vfx_Wheel_15: 254800881152824024
+      Vfx_Wheel_16: -4191242469315536470
+      Vfx_Wheel_17: -2262260721647994087
+      Vfx_Wheel_18: 2447499494398833511
+      Vfx_Wheel_19: 4195955670618751836
+      Vfx_Wheel_2: -5738588727968628490
+      Vfx_Wheel_20: 2574433336232273057
+      Vfx_Wheel_21: -4611122453888290306
+      Vfx_Wheel_22: 7526004859463442103
+      Vfx_Wheel_23: -1660733171288779624
+      Vfx_Wheel_24: 3328743720343613235
+      Vfx_Wheel_25: 2161607011026652465
+      Vfx_Wheel_26: -2077970429837462172
+      Vfx_Wheel_27: -5621726200480848892
+      Vfx_Wheel_28: 187342327261142339
+      Vfx_Wheel_29: -2376974585137945938
+      Vfx_Wheel_3: 3013315785572403646
+      Vfx_Wheel_30: 2207311951234433339
+      Vfx_Wheel_31: 7616075220283608096
+      Vfx_Wheel_32: 7362558708609509660
+      Vfx_Wheel_33: 3919072098867510030
+      Vfx_Wheel_34: -8933907698836851219
+      Vfx_Wheel_35: -7925047595374964186
+      Vfx_Wheel_36: -852766889047823483
+      Vfx_Wheel_37: -4906598264994628755
+      Vfx_Wheel_38: 4947034782376706679
+      Vfx_Wheel_39: 5707153802587741579
+      Vfx_Wheel_4: -4805256307362400947
+      Vfx_Wheel_40: -9007629564839833940
+      Vfx_Wheel_41: 6294212225001512343
+      Vfx_Wheel_42: -2355055258830909034
+      Vfx_Wheel_43: 1010767633572291405
+      Vfx_Wheel_44: -1087826707950006875
+      Vfx_Wheel_45: 1741617303113841606
+      Vfx_Wheel_46: 2820188612051464489
+      Vfx_Wheel_47: -7571793218142593135
+      Vfx_Wheel_48: -8333422025930495148
+      Vfx_Wheel_49: -930121748496770614
+      Vfx_Wheel_5: -2288087905775090546
+      Vfx_Wheel_50: 7858483047493754071
+      Vfx_Wheel_51: -3206308768313687594
+      Vfx_Wheel_52: -8591748141488967448
+      Vfx_Wheel_53: 5199082686791757089
+      Vfx_Wheel_54: -6527762010807073957
+      Vfx_Wheel_6: -455659564639929378
+      Vfx_Wheel_7: 2979290720836697131
+      Vfx_Wheel_8: -3653819003510842829
+      Vfx_Wheel_9: 170025727044598518
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}
